@@ -1,0 +1,81 @@
+# .htaccess de produção — Sistema de Chamados
+# Renomear para .htaccess na raiz do projeto no servidor
+
+Options -Indexes -MultiViews
+
+# ─── 1. Forçar HTTPS ────────────────────────────────────────────────────────────
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ─── 2. Bloquear rotas de setup/debug (não usar em produção) ─────────────────
+# NOTA: login_local.php, admin_local.php e logout_local.php são as páginas
+# reais do sistema e NÃO devem ser bloqueadas.
+RewriteRule ^iniciar\.php$ - [F,L]
+RewriteRule ^diagnostico\.php$ - [F,L]
+RewriteRule ^includes/criar_db\.php$ - [F,L]
+RewriteRule ^iniciar_mysql\.bat$ - [F,L]
+RewriteRule ^deploy-vps\.sh$ - [F,L]
+RewriteRule ^subir-para-vps\.ps1$ - [F,L]
+RewriteRule ^teste_notificacoes_whatsapp\.php$ - [F,L]
+RewriteRule ^\.htaccess\. - [F,L]
+
+# Bloquear exibição de credenciais de teste no login
+# (impede que ?debug=1 exponha contas de teste)
+RewriteCond %{QUERY_STRING} debug=1 [NC]
+RewriteRule ^ - [F,L]
+
+# ─── 3. Bloquear acesso direto a arquivos sensíveis ─────────────────────────
+<FilesMatch "\.(json|bat|sh|md|txt|log)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ─── 4. Bloquear acesso à pasta data/ e includes/ ───────────────────────────
+RewriteRule ^data/ - [F,L]
+RewriteRule ^includes/ - [F,L]
+RewriteRule ^logs/ - [F,L]
+
+# ─── 5. Headers de segurança ─────────────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    # Remover versão do servidor
+    Header unset Server
+    Header unset X-Powered-By
+</IfModule>
+
+# ─── 6. PHP em modo produção ─────────────────────────────────────────────────
+# Compatível com Apache mod_php, LiteSpeed (Hostinger) e php-fpm
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value error_log logs/php_errors.log
+    php_value session.cookie_httponly 1
+    php_value session.cookie_secure 1
+    php_value session.use_strict_mode 1
+    php_value session.cookie_samesite "Strict"
+</IfModule>
+<IfModule lsapi_module>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value error_log logs/php_errors.log
+    php_value session.cookie_httponly 1
+    php_value session.cookie_secure 1
+    php_value session.use_strict_mode 1
+    php_value session.cookie_samesite "Strict"
+</IfModule>
+
+# ─── 7. Cache de assets estáticos ────────────────────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>

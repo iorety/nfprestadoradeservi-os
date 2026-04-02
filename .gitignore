@@ -1,0 +1,42 @@
+# ─── Sistema de Chamados — .gitignore ───
+
+# Dados dinâmicos (não versionar dados de produção/teste)
+data/chamados.json
+data/notificacoes_prestadores.json
+data/notificacoes_celular_historico.json
+data/alertas_equipamentos.json
+data/backup_reset_*
+
+# Logs
+logs/*.log
+logs/*.txt
+
+# Arquivos de teste
+teste_notificacoes_whatsapp.php
+
+# Scripts de empacotamento (só úteis localmente)
+empacotar_producao.ps1
+sistema_chamados_producao.zip
+sistema_chamados_hostinger.zip
+
+# Arquivos de desenvolvimento local
+.htaccess
+.htaccess.producao-exemplo
+iniciar_mysql.bat
+referencia-visual.html
+
+# Backup
+sistema_chamados_backup_*/
+
+# Sistema operacional
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace

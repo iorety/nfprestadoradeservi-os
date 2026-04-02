@@ -1,0 +1,29 @@
+[
+    {
+        "id": 1,
+        "nome": "João Técnico",
+        "email": "joao.tecnico@local.com",
+        "senha": "$2y$10$cwFuFuQn8A7tSWKlM8mqOuvk7e3aiQikzXXsHl2BrM1sgwJgqMxfu",
+        "telefone": "556684200403",
+        "especialidade": "Manutenção Elétrica",
+        "tipo": "prestador"
+    },
+    {
+        "id": 2,
+        "nome": "Maria Serviços",
+        "email": "maria.servicos@local.com",
+        "senha": "$2y$10$D2f9\/fqweuHJPPxIkBBPDOKu211XB.\/K0fCZN25e6SqyJ\/xVpI2BS",
+        "telefone": "556684200403",
+        "especialidade": "Limpeza e Higiene",
+        "tipo": "prestador"
+    },
+    {
+        "id": 3,
+        "nome": "Ricardo soares",
+        "email": "ricardoappereirasoares@gmail.com",
+        "senha": "$2y$10$THJ8frqN1e5W.A9u\/9GEHOLQoYFH\/OjcBA1b9sAPNJzkxLQmeOdJe",
+        "telefone": "556684200403",
+        "especialidade": "Iluminação Pública",
+        "tipo": "prestador"
+    }
+]

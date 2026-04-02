@@ -1,0 +1,24 @@
+[
+    {
+        "id": 1,
+        "setor": "Recepção",
+        "local": "parede centro",
+        "nome": "ar condiconado",
+        "tipo": "split",
+        "marca": "TCL",
+        "modelo": "convencional",
+        "potencia": "1500",
+        "capacidade_btu": "24000",
+        "tensao": "220",
+        "numero_serie": "",
+        "patrimonio": "",
+        "fabricante": "TCL",
+        "categoria_padrao_servico": "Manutenção Elétrica",
+        "data_instalacao": "",
+        "periodicidade_preventiva_dias": 90,
+        "status": "ativo",
+        "observacoes": "",
+        "historico_manutencao": [],
+        "data_cadastro": "2026-03-21 04:59:34"
+    }
+]

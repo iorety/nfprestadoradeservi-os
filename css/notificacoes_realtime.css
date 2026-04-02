@@ -1,0 +1,323 @@
+/* ========================================
+   NOTIFICAÇÕES EM TEMPO REAL - DESIGN MODERNO
+   ======================================== */
+
+/* Variáveis CSS */
+:root {
+    --primary: #6366f1;
+    --secondary: #ec4899;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --bg-primary: #ffffff;
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --radius-lg: 14px;
+    --radius-md: 10px;
+}
+
+/* ========================================
+   TOAST NOTIFICATIONS
+   ======================================== */
+
+.toast-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    z-index: 10000;
+    max-width: 400px;
+    transform: translateX(450px);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+}
+
+.toast-notification.show {
+    transform: translateX(0);
+}
+
+.toast-notification.hide {
+    animation: slideOutRight 0.3s ease-out forwards;
+}
+
+@keyframes slideOutRight {
+    to {
+        transform: translateX(450px);
+        opacity: 0;
+    }
+}
+
+.toast-notification.success {
+    border-left: 5px solid var(--success);
+}
+
+.toast-notification.error {
+    border-left: 5px solid var(--danger);
+}
+
+.toast-notification.warning {
+    border-left: 5px solid var(--warning);
+}
+
+.toast-notification.info {
+    border-left: 5px solid var(--primary);
+}
+
+.toast-content {
+    display: flex;
+    align-items: flex-start;
+    padding: 16px;
+    gap: 12px;
+}
+
+.toast-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.toast-notification.success .toast-icon {
+    color: var(--success);
+}
+
+.toast-notification.error .toast-icon {
+    color: var(--danger);
+}
+
+.toast-notification.warning .toast-icon {
+    color: var(--warning);
+}
+
+.toast-notification.info .toast-icon {
+    color: var(--primary);
+}
+
+.toast-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-text strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    word-break: break-word;
+}
+
+.toast-text p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.toast-close {
+    font-size: 20px;
+    cursor: pointer;
+    color: #9ca3af;
+    flex-shrink: 0;
+    padding: 4px 0 0 0;
+    background: none;
+    border: none;
+    line-height: 1;
+    transition: all 0.2s;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toast-close:hover {
+    color: var(--text-primary);
+    transform: rotate(90deg);
+}
+
+/* ========================================
+   NOTIFICATION BADGE
+   ======================================== */
+
+.notif-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: linear-gradient(135deg, var(--danger) 0%, var(--secondary) 100%);
+    color: white;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    border: 2px solid var(--bg-primary);
+    animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* ========================================
+   REALTIME INDICATOR
+   ======================================== */
+
+.realtime-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.realtime-indicator::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+    display: inline-block;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 49%, 100% {
+        opacity: 1;
+    }
+    50%, 99% {
+        opacity: 0.3;
+    }
+}
+
+/* ========================================
+   NOTIFICATION CENTER
+   ======================================== */
+
+.notification-center {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    max-width: 450px;
+    z-index: 9999;
+}
+
+.notification-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ========================================
+   TOAST TYPES
+   ======================================== */
+
+.toast-success {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(16, 185, 129, 0.02) 100%);
+}
+
+.toast-error {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(239, 68, 68, 0.02) 100%);
+}
+
+.toast-warning {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(245, 158, 11, 0.02) 100%);
+}
+
+.toast-info {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(99, 102, 241, 0.02) 100%);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 640px) {
+    .toast-notification {
+        top: auto;
+        right: 10px;
+        left: 10px;
+        bottom: 20px;
+        max-width: none;
+        transform: translateY(400px);
+    }
+    
+    .toast-notification.show {
+        transform: translateY(0);
+    }
+
+    .toast-notification.hide {
+        animation: slideOutDown 0.3s ease-out forwards;
+    }
+
+    @keyframes slideOutDown {
+        to {
+            transform: translateY(400px);
+            opacity: 0;
+        }
+    }
+    
+    .notification-center {
+        top: auto;
+        right: 10px;
+        left: 10px;
+        bottom: 10px;
+        max-width: none;
+    }
+}
+
+    padding: 6px 12px;
+    background: #e8f5e9;
+    border-radius: 20px;
+    color: #2e7d32;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.realtime-indicator::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #4caf50;
+    border-radius: 50%;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+    .toast-notification {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+}
