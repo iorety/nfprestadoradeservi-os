@@ -215,7 +215,8 @@ foreach ($todos_prestadores as $prestador_item) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gerenciar Prestadores - Solicitação de Serviços Nova⚡Fase</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dark-mode.css">
+    <!-- Dark mode consolidado em style.css -->
+    <link rel="stylesheet" href="css/app-mobile.css">
     <style>
         .admin-container {
             max-width: 1200px;
@@ -558,11 +559,11 @@ foreach ($todos_prestadores as $prestador_item) {
         }
     </style>
 </head>
-<body>
+<body data-user-type="<?php echo htmlspecialchars($_SESSION['usuario_tipo'] ?? 'admin'); ?>">
     <div class="container">
         <header class="header">
             <div class="header-content">
-                <h1>📋 Solicitação de Serviços Nova⚡Fase</h1>
+                <h1><div class="header-logo"><div class="header-logo-bg"><span class="header-logo-nf">NF</span></div><div class="header-logo-bolt">⚡</div><div class="header-logo-line"></div></div> <span class="title-nova">Nova</span><span class="title-fase">Fase</span></h1>
                 <div class="user-info">
                     <span><?php echo htmlspecialchars($usuario_nome); ?> (Admin)</span>
                     <a href="logout_local.php" class="btn-logout">Sair</a>
@@ -745,6 +746,7 @@ foreach ($todos_prestadores as $prestador_item) {
     
     <!-- Theme Manager Script -->
     <script src="js/theme-manager.js"></script>
+    <script src="js/app-mobile.js"></script>
 </body>
 </html>
 

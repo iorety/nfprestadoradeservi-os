@@ -66,11 +66,43 @@ function enviar_notificacao_celular($telefone, $mensagem, $tipo = 'whatsapp') {
         ];
     }
 
-    // Tentar envio real via CallMeBot quando ativo e credenciais configuradas
+    // ─── PRIORIDADE 1: Meta Cloud API (WhatsApp oficial) ───
+    if ($tipo === 'whatsapp') {
+        $api_file = __DIR__ . '/whatsapp_api.php';
+        if (file_exists($api_file)) {
+            require_once $api_file;
+            $api = new EvolutionWhatsAppAPI();
+            if ($api->verificar_conexao()) {
+                $resultado_api = $api->enviar_mensagem($telefone_limpo, $mensagem);
+
+                $registro = [
+                    'id'         => uniqid('cel_', true),
+                    'telefone'   => $telefone_limpo,
+                    'tipo'       => 'whatsapp_cloud_api',
+                    'mensagem'   => $mensagem,
+                    'status'     => !empty($resultado_api['sucesso']) ? 'enviado_real' : 'erro_real',
+                    'detalhe'    => $resultado_api['message_id'] ?? ($resultado_api['erro'] ?? null),
+                    'enviado_em' => date('Y-m-d H:i:s'),
+                ];
+                salvar_historico_notificacao_celular($registro);
+
+                if (!empty($resultado_api['sucesso'])) {
+                    return [
+                        'ok'     => true,
+                        'id'     => $registro['id'],
+                        'status' => 'enviado_real',
+                    ];
+                }
+                // Cloud API falhou, tentar CallMeBot como fallback
+            }
+        }
+    }
+
+    // ─── PRIORIDADE 2: CallMeBot (fallback) ───
     if ($tipo === 'whatsapp' && function_exists('carregar_configuracoes_sistema')) {
         $config = carregar_configuracoes_sistema();
-        $callmebot_ativo = !empty($config['callmebot_ativo']);
-        $apikey = trim((string)($config['callmebot_apikey'] ?? ''));
+        $callmebot_ativo = !empty($config['callmebot_ativo']) || (getenv('CALLMEBOT_ATIVO') === 'true');
+        $apikey = trim((string)($config['callmebot_apikey'] ?? getenv('CALLMEBOT_APIKEY') ?: ''));
 
         if ($callmebot_ativo && $apikey !== '') {
             $resultado_real = _enviar_callmebot($telefone_limpo, $mensagem, $apikey);
@@ -78,7 +110,7 @@ function enviar_notificacao_celular($telefone, $mensagem, $tipo = 'whatsapp') {
             $registro = [
                 'id'         => uniqid('cel_', true),
                 'telefone'   => $telefone_limpo,
-                'tipo'       => 'whatsapp',
+                'tipo'       => 'whatsapp_callmebot',
                 'mensagem'   => $mensagem,
                 'status'     => $resultado_real['ok'] ? 'enviado_real' : 'erro_real',
                 'detalhe'    => $resultado_real['detalhe'] ?? null,

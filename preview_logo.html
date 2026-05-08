@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview - Opções de Logo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #09090b;
+            color: #f4f4f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            gap: 60px;
+        }
+
+        h1 {
+            font-size: 28px;
+            text-align: center;
+            color: #a1a1aa;
+            font-weight: 400;
+        }
+
+        .options {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .option-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #71717a;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .preview-card {
+            background: #0f0f10;
+            border: 1px solid #27272a;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            width: 320px;
+        }
+
+        /* ============================================
+           OPÇÃO A: ATUAL (raio com gradiente colorido)
+           ============================================ */
+        .logo-a {
+            width: 96px;
+            height: 96px;
+            background: linear-gradient(135deg, #6366f1 0%, #ec4899 50%, #f59e0b 100%);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            position: relative;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.35), 0 2px 8px rgba(236, 72, 153, 0.2);
+            animation: logoFloat 4s ease-in-out infinite;
+        }
+        .logo-a::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, #6366f1, #ec4899, #f59e0b, #6366f1);
+            background-size: 300% 300%;
+            animation: logoBorderRotate 6s linear infinite;
+            z-index: -1;
+            opacity: 0.6;
+        }
+        .logo-a::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            background: inherit;
+            z-index: 0;
+        }
+        .logo-a i {
+            position: relative;
+            z-index: 1;
+            color: #fbbf24;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+        .logo-a .logo-badge {
+            position: absolute;
+            bottom: -6px;
+            right: -6px;
+            width: 28px;
+            height: 28px;
+            background: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            z-index: 2;
+            border: 3px solid #0f0f10;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+        }
+        .title-a {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0ff 50%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle-a {
+            opacity: 0.7;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ============================================
+           OPÇÃO B: MONOGRAMA "NF" GLASSMORPHISM
+           ============================================ */
+        .logo-b {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            margin: 0 auto 20px;
+            animation: logoFloat 4s ease-in-out infinite;
+        }
+
+        .logo-b-bg {
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            background: linear-gradient(145deg, #18181b 0%, #27272a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow:
+                0 0 0 1px rgba(99, 102, 241, 0.15),
+                0 12px 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+
+        .logo-b-bg::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -20%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, transparent 70%);
+            filter: blur(20px);
+        }
+
+        .logo-b-bg::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: -20%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.2) 0%, transparent 70%);
+            filter: blur(15px);
+        }
+
+        .logo-b-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .logo-b-nf {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1;
+            background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-b-bolt {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #1a1a2e;
+            z-index: 3;
+            border: 3px solid #0f0f10;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4);
+            animation: boltPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes boltPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4); }
+            50% { transform: scale(1.08); box-shadow: 0 4px 20px rgba(251, 191, 36, 0.6); }
+        }
+
+        .logo-b-line {
+            position: absolute;
+            bottom: 0;
+            left: 12px;
+            right: 12px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+            border-radius: 2px;
+            z-index: 2;
+            opacity: 0.7;
+        }
+
+        .title-b {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            letter-spacing: -1px;
+        }
+
+        .title-b-nova {
+            color: #ffffff;
+        }
+
+        .title-b-fase {
+            color: #fbbf24;
+        }
+
+        .subtitle-b {
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #71717a;
+            font-weight: 500;
+        }
+
+        /* ============================================
+           OPÇÃO C: HEXÁGONO PREMIUM
+           ============================================ */
+        .logo-c {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            margin: 0 auto 20px;
+            animation: logoFloat 4s ease-in-out infinite;
+        }
+
+        .logo-c-hex {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .logo-c-hex svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 8px 24px rgba(99, 102, 241, 0.25));
+        }
+
+        .logo-c-icon {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .logo-c-icon i {
+            font-size: 36px;
+            color: #fbbf24;
+            filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.4));
+        }
+
+        .logo-c-ring {
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: rgba(99, 102, 241, 0.4);
+            border-right-color: rgba(251, 191, 36, 0.3);
+            animation: ringRotate 8s linear infinite;
+        }
+
+        @keyframes ringRotate {
+            to { transform: rotate(360deg); }
+        }
+
+        .title-c {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .title-c span {
+            position: relative;
+        }
+
+        .title-c .accent {
+            color: #fbbf24;
+            font-weight: 800;
+        }
+
+        .subtitle-c {
+            font-size: 13px;
+            color: #a1a1aa;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* Shared */
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes logoBorderRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .choice-label {
+            padding: 8px 20px;
+            border-radius: 8px;
+            border: 1px solid #3f3f46;
+            color: #a1a1aa;
+            font-size: 16px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <h1>Escolha a opção de logo para a tela de login</h1>
+
+    <div class="options">
+        <!-- OPÇÃO A: Atual -->
+        <div class="option">
+            <span class="option-label">Opção A — Atual</span>
+            <div class="preview-card">
+                <div class="logo-a">
+                    <i class="fas fa-bolt"></i>
+                    <span class="logo-badge">⚡</span>
+                </div>
+                <h2 class="title-a">Nova⚡Fase</h2>
+                <p class="subtitle-a">Solicitação de Serviços</p>
+            </div>
+            <span class="choice-label">A</span>
+        </div>
+
+        <!-- OPÇÃO B: Monograma NF -->
+        <div class="option">
+            <span class="option-label">Opção B — Monograma NF</span>
+            <div class="preview-card">
+                <div class="logo-b">
+                    <div class="logo-b-bg"></div>
+                    <div class="logo-b-text">
+                        <span class="logo-b-nf">NF</span>
+                    </div>
+                    <div class="logo-b-bolt">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="logo-b-line"></div>
+                </div>
+                <h2 class="title-b">
+                    <span class="title-b-nova">Nova</span><span class="title-b-fase">Fase</span>
+                </h2>
+                <p class="subtitle-b">Solicitação de Serviços</p>
+            </div>
+            <span class="choice-label">B</span>
+        </div>
+
+        <!-- OPÇÃO C: Hexágono -->
+        <div class="option">
+            <span class="option-label">Opção C — Hexágono Premium</span>
+            <div class="preview-card">
+                <div class="logo-c">
+                    <div class="logo-c-hex">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#1e1b4b"/>
+                                    <stop offset="50%" style="stop-color:#312e81"/>
+                                    <stop offset="100%" style="stop-color:#1e1b4b"/>
+                                </linearGradient>
+                                <linearGradient id="hexStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#6366f1;stop-opacity:0.6"/>
+                                    <stop offset="50%" style="stop-color:#fbbf24;stop-opacity:0.8"/>
+                                    <stop offset="100%" style="stop-color:#6366f1;stop-opacity:0.4"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon points="50,3 93,25 93,75 50,97 7,75 7,25" fill="url(#hexGrad)" stroke="url(#hexStroke)" stroke-width="2"/>
+                            <polygon points="50,12 84,30 84,70 50,88 16,70 16,30" fill="none" stroke="rgba(99,102,241,0.15)" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <div class="logo-c-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="logo-c-ring"></div>
+                </div>
+                <h2 class="title-c">Nova<span class="accent">⚡</span>Fase</h2>
+                <p class="subtitle-c">Solicitação de Serviços</p>
+            </div>
+            <span class="choice-label">C</span>
+        </div>
+    </div>
+</body>
+</html>

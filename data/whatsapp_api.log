@@ -1,0 +1,641 @@
+[2026-04-12 14:54:26] 📤 Tentando enviar para 11987654321
+[2026-04-12 14:54:31] ❌ Evolution API não está acessível
+[2026-04-12 14:54:31] 📤 Tentando enviar para 11987654321
+[2026-04-12 14:54:36] ❌ Evolution API não está acessível
+[2026-04-12 14:54:37] 📤 Tentando enviar para 11 9 8765-4322
+[2026-04-12 14:54:42] ❌ Evolution API não está acessível
+[2026-04-12 14:54:42] 📤 Tentando enviar para (11) 98765-4323
+[2026-04-12 14:54:47] ❌ Evolution API não está acessível
+[2026-04-12 14:54:48] 📤 Tentando enviar para +55 11 98765-4324
+[2026-04-12 15:02:58] 📤 Tentando enviar para 66984200403
+[2026-04-12 15:03:03] ❌ Evolution API não está acessível
+[2026-04-12 15:08:44] 📤 Tentando enviar para 66984200403
+[2026-04-12 15:08:49] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:13:12] 📤 Tentando enviar para 66984200403
+[2026-04-12 15:13:17] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:16:18] 📤 Tentando enviar para 66984200403
+[2026-04-12 15:16:23] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:16:49] 📤 Tentando enviar para 66984200403
+[2026-04-12 15:16:54] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:57:02] 📤 Tentando enviar para (19) 98815-5184
+[2026-04-12 15:57:07] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:57:07] 📤 Tentando enviar para 66984200403
+[2026-04-12 15:57:12] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:57:12] 📤 Tentando enviar para 11987654321
+[2026-04-12 15:57:17] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:57:17] 📤 Tentando enviar para +55 19 98815-5184
+[2026-04-12 15:57:22] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:57:22] 📤 Tentando enviar para (66) 9 8420-0403
+[2026-04-12 15:57:27] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:57:27] 📤 Tentando enviar para 19988155184
+[2026-04-12 15:57:32] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:57:32] 📤 Tentando enviar para +5519988155184
+[2026-04-12 15:57:37] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:57:50] 📤 Tentando enviar para (19) 98815-5184
+[2026-04-12 15:57:55] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:57:55] 📤 Tentando enviar para 66984200403
+[2026-04-12 15:58:00] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:58:00] 📤 Tentando enviar para 11987654321
+[2026-04-12 15:58:05] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:58:05] 📤 Tentando enviar para +55 19 98815-5184
+[2026-04-12 15:58:10] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:58:10] 📤 Tentando enviar para (66) 9 8420-0403
+[2026-04-12 15:58:15] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:58:15] 📤 Tentando enviar para 19988155184
+[2026-04-12 15:58:20] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 15:58:20] 📤 Tentando enviar para +5519988155184
+[2026-04-12 15:58:25] ⚠️ Evolution API não está acessível, usando fallback wa.me
+[2026-04-12 18:17:12] 📤 Enviando template 'hello_world' para 5566984200403
+[2026-04-12 18:17:13] 📡 Template HTTP 400: {"error":{"message":"(#131058) Hello World templates can only be sent from the Public Test Numbers","type":"OAuthException","code":131058,"fbtrace_id":"A34PhT7K5a5aPzNEHclfLhi"}}
+[2026-04-12 18:17:44] 📤 Tentando enviar para 5566984200403
+[2026-04-12 18:17:45] 🔄 Tentativa 1/3
+[2026-04-12 18:17:46] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSREI2N0JERjUzOEY3OTlCMEM2AA=="}]}
+[2026-04-12 18:17:46] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-14 03:45:19] 📢 Notificando admin (5566984200403)
+[2026-04-14 03:45:19] 📤 Tentando enviar para 5566984200403
+[2026-04-14 03:45:19] 🔄 Tentativa 1/3 - texto livre
+[2026-04-14 03:45:20] 📡 HTTP 400: {"error":{"message":"API access blocked.","type":"OAuthException","code":200,"fbtrace_id":"AghUCpAWI-5l6H7pwATZ6ZE"}}
+[2026-04-14 03:45:20] ⚠️ Texto livre falhou, tentando via template...
+[2026-04-14 03:45:20] 📋 Usando template: atualizacao_chamado
+[2026-04-14 03:45:20] 📤 Enviando template 'atualizacao_chamado' para 5566984200403
+[2026-04-14 03:45:20] 📡 Template HTTP 400: {"error":{"message":"API access blocked.","type":"OAuthException","code":200,"fbtrace_id":"AIw56SzckgBXwN4Hed-Nc1H"}}
+[2026-04-14 03:45:20] 🔄 Tentativa 2/3
+[2026-04-14 03:45:22] 📡 HTTP 400: {"error":{"message":"API access blocked.","type":"OAuthException","code":200,"fbtrace_id":"A6K2hZrn8kj05Bw6AcYfQsB"}}
+[2026-04-14 03:45:22] 🔄 Tentativa 3/3
+[2026-04-14 03:45:25] 📡 HTTP 400: {"error":{"message":"API access blocked.","type":"OAuthException","code":200,"fbtrace_id":"Ame2cX-cYQPlTV7DvxOw70t"}}
+[2026-04-14 03:45:25] 📤 Enviando template 'hello_world' para 5566984200403
+[2026-04-14 03:45:25] 📡 Template HTTP 400: {"error":{"message":"API access blocked.","type":"OAuthException","code":200,"fbtrace_id":"AM7qwA4Tyf2ViMXfj39hNAK"}}
+[2026-04-14 03:48:21] 📢 Notificando admin (5566984200403)
+[2026-04-14 03:48:21] 📤 Tentando enviar para 5566984200403
+[2026-04-14 03:48:21] 🔄 Tentativa 1/3 - texto livre
+[2026-04-14 03:48:21] 📡 HTTP 400: {"error":{"message":"API access blocked.","type":"OAuthException","code":200,"fbtrace_id":"AiB4L_toAJj9kvl9sA_h256"}}
+[2026-04-14 03:48:21] ⚠️ Texto livre falhou, tentando via template...
+[2026-04-14 03:48:21] 📋 Usando template: atualizacao_chamado
+[2026-04-14 03:48:21] 📤 Enviando template 'atualizacao_chamado' para 5566984200403
+[2026-04-14 03:48:21] 📡 Template HTTP 400: {"error":{"message":"API access blocked.","type":"OAuthException","code":200,"fbtrace_id":"AEpZrNbG589fU75kh8_SHVL"}}
+[2026-04-14 03:48:21] 🔄 Tentativa 2/3
+[2026-04-14 03:48:25] 📡 HTTP 400: {"error":{"message":"API access blocked.","type":"OAuthException","code":200,"fbtrace_id":"ApnxG1HNX6UScMAjA0v_1jl"}}
+[2026-04-14 03:48:25] 🔄 Tentativa 3/3
+[2026-04-14 03:48:27] 📡 HTTP 400: {"error":{"message":"API access blocked.","type":"OAuthException","code":200,"fbtrace_id":"Au7ruuj5SCX7zf9KScI7GD_"}}
+[2026-04-14 03:48:27] 📤 Enviando template 'hello_world' para 5566984200403
+[2026-04-14 03:48:28] 📡 Template HTTP 400: {"error":{"message":"API access blocked.","type":"OAuthException","code":200,"fbtrace_id":"AKMDtc4D80CuVnfcPAZGpXS"}}
+[2026-04-14 04:15:55] 📢 Notificando admin (5566984200403)
+[2026-04-14 04:15:55] 📤 Tentando enviar para 5566984200403
+[2026-04-14 04:15:55] 🔄 Tentativa 1/3 - texto livre
+[2026-04-14 04:15:56] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSQzUxMkQ2QjRFQ0I0MzdEMTk5AA=="}]}
+[2026-04-14 04:15:56] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-14 04:27:09] 📢 Notificando admin (5566984200403)
+[2026-04-14 04:27:09] 📤 Tentando enviar para 5566984200403
+[2026-04-14 04:27:09] 🔄 Tentativa 1/3 - texto livre
+[2026-04-14 04:27:10] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSOTJGMzQ3RUVGMzIzQ0FDMTZGAA=="}]}
+[2026-04-14 04:27:10] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-21 10:26:40] 📤 Tentando enviar para 5566984200403
+[2026-04-21 10:26:40] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:26:41] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSQjBGMDAyMzYyQTNGRUNCNDZGAA=="}]}
+[2026-04-21 10:26:41] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-21 10:26:41] 📤 Tentando enviar para 556684200403
+[2026-04-21 10:26:41] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:26:42] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNDAwOEE2NjVFM0REOTZFNUE3AA=="}]}
+[2026-04-21 10:26:42] ✅ Mensagem enviada com sucesso para 556684200403
+[2026-04-21 10:26:42] 📤 Tentando enviar para 5566984200403
+[2026-04-21 10:26:42] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:26:43] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSRDFGOEIxMjU1MjU1Q0MwNTQ4AA=="}]}
+[2026-04-21 10:26:43] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-21 10:26:43] 📤 Tentando enviar para 5566984200403
+[2026-04-21 10:26:43] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:26:43] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMzMzNDcyODMzMjI1OTE4QzM0AA=="}]}
+[2026-04-21 10:26:43] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-21 10:26:43] 📤 Tentando enviar para 556684200403
+[2026-04-21 10:26:43] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:26:44] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSQ0Y0RDA2N0ZGOUI5RDkyNEM4AA=="}]}
+[2026-04-21 10:26:44] ✅ Mensagem enviada com sucesso para 556684200403
+[2026-04-21 10:26:44] 📤 Tentando enviar para 5519988155184
+[2026-04-21 10:26:44] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:26:45] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjBEOEVENTlERkNCMTE0OUI2OQA="}]}
+[2026-04-21 10:26:45] ✅ Mensagem enviada com sucesso para 5519988155184
+[2026-04-21 10:26:45] 📢 Notificando admin (5566984200403)
+[2026-04-21 10:26:45] 📤 Tentando enviar para 5566984200403
+[2026-04-21 10:26:45] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:26:46] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMEE5Q0I1ODgwOUU1MjM1QjU1AA=="}]}
+[2026-04-21 10:26:46] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-21 10:28:59] 📤 Tentando enviar para 5566984200403
+[2026-04-21 10:28:59] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:29:00] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNEI1Q0ExMTQwM0I3MkM3MjZEAA=="}]}
+[2026-04-21 10:29:00] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-21 10:29:00] 📤 Tentando enviar para 556684200403
+[2026-04-21 10:29:00] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:29:01] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNTQ3RDk0OUJBQTlEQjU3RjIyAA=="}]}
+[2026-04-21 10:29:01] ✅ Mensagem enviada com sucesso para 556684200403
+[2026-04-21 10:29:01] 📤 Tentando enviar para 5566984200403
+[2026-04-21 10:29:01] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:29:01] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNTM1NzdGQ0FEQTBFQjBCNUY5AA=="}]}
+[2026-04-21 10:29:01] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-21 10:29:01] 📤 Tentando enviar para 5566984200403
+[2026-04-21 10:29:01] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:29:02] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSRTBGMTJEMjBDMUQ3RDM1M0E1AA=="}]}
+[2026-04-21 10:29:02] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-21 10:29:02] 📤 Tentando enviar para 556684200403
+[2026-04-21 10:29:02] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:29:02] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSQzM0OTk3MzkzMzUzMEJDQTI2AA=="}]}
+[2026-04-21 10:29:02] ✅ Mensagem enviada com sucesso para 556684200403
+[2026-04-21 10:29:02] 📤 Tentando enviar para 5519988155184
+[2026-04-21 10:29:02] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:29:03] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjUzMTA1RUVEOTk5QjRDQUZDQgA="}]}
+[2026-04-21 10:29:03] ✅ Mensagem enviada com sucesso para 5519988155184
+[2026-04-21 10:29:03] 📢 Notificando admin (5566984200403)
+[2026-04-21 10:29:03] 📤 Tentando enviar para 5566984200403
+[2026-04-21 10:29:03] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:29:04] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMUIwQjE1MkI1Q0E5OTI0ODZEAA=="}]}
+[2026-04-21 10:29:04] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-21 10:32:22] 📤 Tentando enviar para 5566984200403
+[2026-04-21 10:32:22] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:32:22] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNDA3N0VGOTc5QTkyQjZCNTM1AA=="}]}
+[2026-04-21 10:32:22] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-21 10:32:22] 📤 Tentando enviar para 556684200403
+[2026-04-21 10:32:22] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:32:23] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSQTZDMUUyMkExQTU2MDlDQ0M3AA=="}]}
+[2026-04-21 10:32:23] ✅ Mensagem enviada com sucesso para 556684200403
+[2026-04-21 10:32:23] 📤 Tentando enviar para 5566984200403
+[2026-04-21 10:32:23] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:32:23] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSQzU1RTc1NzVFMzdEOTNBQTI5AA=="}]}
+[2026-04-21 10:32:23] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-21 10:32:23] 📤 Tentando enviar para 5566984200403
+[2026-04-21 10:32:23] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:32:24] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMzQ3MzRBM0ZFNjhEMjlFMkY3AA=="}]}
+[2026-04-21 10:32:24] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-21 10:32:24] 📤 Tentando enviar para 556684200403
+[2026-04-21 10:32:24] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:32:25] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMTNFODMxMTg3MENDMDhFQjBCAA=="}]}
+[2026-04-21 10:32:25] ✅ Mensagem enviada com sucesso para 556684200403
+[2026-04-21 10:32:25] 📤 Tentando enviar para 5519988155184
+[2026-04-21 10:32:25] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:32:25] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjFFOUUzRUNGQTcwOTA3REREOQA="}]}
+[2026-04-21 10:32:25] ✅ Mensagem enviada com sucesso para 5519988155184
+[2026-04-21 10:32:25] 📢 Notificando admin (5566984200403)
+[2026-04-21 10:32:25] 📤 Tentando enviar para 5566984200403
+[2026-04-21 10:32:25] 🔄 Tentativa 1/3 - texto livre
+[2026-04-21 10:32:26] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSQTk5MTEzNjUyOEJDMjU5RjEzAA=="}]}
+[2026-04-21 10:32:26] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-25 15:41:17] 📤 Tentando enviar para 5566984200403
+[2026-04-25 15:41:17] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 15:41:18] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSQUQ3QTk1QkM4QUM2RUVBNTYzAA=="}]}
+[2026-04-25 15:41:18] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-25 15:41:20] 📤 Tentando enviar para 5566984200403
+[2026-04-25 15:41:20] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 15:41:21] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMEIzRTZBQ0UzRjNBRjU4NTdCAA=="}]}
+[2026-04-25 15:41:21] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-25 15:42:10] 📤 Tentando enviar para 5566984200403
+[2026-04-25 15:42:10] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 15:42:11] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSREE5REJCNzlFRTE4Q0Q0NjI4AA=="}]}
+[2026-04-25 15:42:11] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-25 15:44:22] 📤 Tentando enviar para 5566992558737
+[2026-04-25 15:44:22] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 15:44:23] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSMDhDRTA0RDQxRjkyRjU5QURGAA=="}]}
+[2026-04-25 15:44:23] ✅ Mensagem enviada com sucesso para 5566992558737
+[2026-04-25 15:44:30] 📤 Tentando enviar para 5566992558737
+[2026-04-25 15:44:30] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 15:44:31] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSMEY2RTk1OEFCOUQ4MjUxRkRDAA=="}]}
+[2026-04-25 15:44:31] ✅ Mensagem enviada com sucesso para 5566992558737
+[2026-04-25 15:44:40] 📤 Tentando enviar para 5566992558737
+[2026-04-25 15:44:40] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 15:44:40] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSRkFERDBGRTFFMjk5RUM0RTc5AA=="}]}
+[2026-04-25 15:44:40] ✅ Mensagem enviada com sucesso para 5566992558737
+[2026-04-25 15:45:24] 📤 Tentando enviar para 5519988155184
+[2026-04-25 15:45:24] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 15:45:25] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEkExMzY2OEE3QzIwNEQ2QUNGMwA="}]}
+[2026-04-25 15:45:25] ✅ Mensagem enviada com sucesso para 5519988155184
+[2026-04-25 15:55:08] 📤 Enviando template 'notificacao_admin' para 5519988155184
+[2026-04-25 15:55:08] 📡 Template HTTP 400: {"error":{"message":"(#132000) Number of parameters does not match the expected number of params","code":132000,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"body: number of localizable_params (1) does not match the expected number of params (3)"},"fbtrace_id":"A5L5vV_Drc0dqxwYcKyE_Sy"}}
+[2026-04-25 15:55:14] 📤 Enviando template 'notificacao_admin' para 5519988155184
+[2026-04-25 15:55:14] 📡 Template HTTP 400: {"error":{"message":"(#132000) Number of parameters does not match the expected number of params","code":132000,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"body: number of localizable_params (1) does not match the expected number of params (3)"},"fbtrace_id":"AgZMGC8xvBtbDx02q6ZWpDO"}}
+[2026-04-25 15:57:12] 📤 Enviando template 'notificacao_chamado' para 5519988155184
+[2026-04-25 15:57:12] 📡 Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEkIwN0NFRDRGRTRCQkYzMDAzMwA=","message_status":"accepted"}]}
+[2026-04-25 15:57:25] 📤 Enviando template 'notificacao_chamado' para 5519988155184
+[2026-04-25 15:57:26] 📡 Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjQzQkRCQzFGM0ZENkFCMjExNwA=","message_status":"accepted"}]}
+[2026-04-25 17:02:47] 📤 Tentando enviar para 5566992558737
+[2026-04-25 17:02:47] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:02:48] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSRUI3Qzk4RDI0RDk4NDQwOTBBAA=="}]}
+[2026-04-25 17:02:48] ✅ Mensagem enviada com sucesso para 5566992558737
+[2026-04-25 17:02:48] 📤 Tentando enviar para 5566984200403
+[2026-04-25 17:02:48] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:02:49] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNDYzOThGMDhFNEI5OTRGRTczAA=="}]}
+[2026-04-25 17:02:49] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-25 17:02:49] 📤 Tentando enviar para 5566992558737
+[2026-04-25 17:02:49] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:02:50] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSNkE0NTYwNjc4QUU1QTYzM0I2AA=="}]}
+[2026-04-25 17:02:50] ✅ Mensagem enviada com sucesso para 5566992558737
+[2026-04-25 17:02:50] 📤 Tentando enviar para 5566984200403
+[2026-04-25 17:02:50] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:02:50] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNjkzNDVBMjk3QTZGMDJCMkM5AA=="}]}
+[2026-04-25 17:02:50] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-25 17:03:28] 📤 Tentando enviar para 5519988155184
+[2026-04-25 17:03:28] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:03:29] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjRGNTVERjRCRDYyMUIyQ0JGRQA="}]}
+[2026-04-25 17:03:29] ✅ Mensagem enviada com sucesso para 5519988155184
+[2026-04-25 17:24:30] 📤 Tentando enviar para 5519988155184
+[2026-04-25 17:24:30] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:24:31] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjc0QkMwMTMzOTZERTZGQTMwQwA="}]}
+[2026-04-25 17:24:31] ✅ Mensagem enviada com sucesso para 5519988155184
+[2026-04-25 17:25:01] 📤 Tentando enviar para 5566984200403
+[2026-04-25 17:25:01] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:25:01] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSQzlCNDVEREI5MUQyOEUyNDQxAA=="}]}
+[2026-04-25 17:25:01] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-25 17:25:26] 📤 Tentando enviar para 5566984200403
+[2026-04-25 17:25:26] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:25:26] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSRkY0ODI5OENFQzE1QzE4OERGAA=="}]}
+[2026-04-25 17:25:26] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-25 17:26:12] 📤 Tentando enviar para 5519988155184
+[2026-04-25 17:26:12] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:26:12] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjBEN0E4ODVERURFRDg2QzI1NQA="}]}
+[2026-04-25 17:26:12] ✅ Mensagem enviada com sucesso para 5519988155184
+[2026-04-25 17:31:37] 📤 Tentando enviar para 5566992558737
+[2026-04-25 17:31:37] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:31:38] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSMzhBNDZCMUYwQjA0MzMyRUU3AA=="}]}
+[2026-04-25 17:31:38] ✅ Mensagem enviada com sucesso para 5566992558737
+[2026-04-25 17:31:38] 📤 Tentando enviar para 5566984200403
+[2026-04-25 17:31:38] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:31:39] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSQjYxM0RBNDg2MTRBMTIwQTA0AA=="}]}
+[2026-04-25 17:31:39] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-25 17:32:07] 📤 Tentando enviar para 5519988155184
+[2026-04-25 17:32:07] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:32:08] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjcxRTkwRTBDODBGRUE2NkY5QwA="}]}
+[2026-04-25 17:32:08] ✅ Mensagem enviada com sucesso para 5519988155184
+[2026-04-25 17:32:34] 📤 Tentando enviar para 5566984200403
+[2026-04-25 17:32:34] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:32:35] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNzU5QUQ4M0RGMTE5ODEwNUUyAA=="}]}
+[2026-04-25 17:32:35] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-25 17:32:48] 📤 Tentando enviar para 5519988155184
+[2026-04-25 17:32:48] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:32:48] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjVGRjBENEQzNkVDOEY3OUZFOQA="}]}
+[2026-04-25 17:32:48] ✅ Mensagem enviada com sucesso para 5519988155184
+[2026-04-25 17:32:58] 📤 Tentando enviar para 5519988155184
+[2026-04-25 17:32:58] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:32:59] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEkNEM0QyMTUxNEU5RENBQzZCOAA="}]}
+[2026-04-25 17:32:59] ✅ Mensagem enviada com sucesso para 5519988155184
+[2026-04-25 17:33:30] 📤 Tentando enviar para 5519988155184
+[2026-04-25 17:33:30] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:33:31] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjNFNjQ2RERCQkFGMzA3NTlGMQA="}]}
+[2026-04-25 17:33:31] ✅ Mensagem enviada com sucesso para 5519988155184
+[2026-04-25 17:33:38] 📤 Tentando enviar para 5566984200403
+[2026-04-25 17:33:38] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:33:39] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNzJGN0M0M0YxNzYxODFCRkQwAA=="}]}
+[2026-04-25 17:33:39] ✅ Mensagem enviada com sucesso para 5566984200403
+[2026-04-25 17:33:56] 📤 Tentando enviar para 5519988155184
+[2026-04-25 17:33:56] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 17:33:56] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjI3QTIxQkM3MEEyQ0IxNDgyMgA="}]}
+[2026-04-25 17:33:56] ✅ Mensagem enviada com sucesso para 5519988155184
+[2026-04-25 18:07:45] 📤 Tentando enviar para 5511999887766
+[2026-04-25 18:07:45] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 18:07:45] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5511999887766","wa_id":"5511999887766"}],"messages":[{"id":"wamid.HBgNNTUxMTk5OTg4Nzc2NhUCABEYEjIzRDA4MjBBOTFEMzVBMjVEQQA="}]}
+[2026-04-25 18:07:45] ✅ Mensagem enviada com sucesso para 5511999887766
+[2026-04-25 18:07:48] 📤 Tentando enviar para 5511999887766
+[2026-04-25 18:07:48] 🔄 Tentativa 1/3 - texto livre
+[2026-04-25 18:07:49] 📡 HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5511999887766","wa_id":"5511999887766"}],"messages":[{"id":"wamid.HBgNNTUxMTk5OTg4Nzc2NhUCABEYEkUyOTg3OEM2OTY5MjRFMzQyRQA="}]}
+[2026-04-25 18:07:49] ✅ Mensagem enviada com sucesso para 5511999887766
+[2026-04-25 19:46:21] Criar template nf_notificacao HTTP 0: 
+[2026-04-25 21:15:05] Criar template nf_notificacao HTTP 400: {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":2388047,"is_transient":false,"error_user_title":"O formato do corpo da mensagem est\u00e1 incorreto","error_user_msg":"The message body can't have more than two consecutive newline characters, only have parameters, or have more than 10 emojis.","fbtrace_id":"At52b84UGKU5n_w8sfk3RcU"}}
+[2026-04-25 21:22:41] Criar template nf_notificacao HTTP 0: 
+[2026-04-25 21:27:45] Criar template nf_notificacao HTTP 400: {"error":{"message":"Invalid parameter","type":"OAuthException","code":100,"error_subcode":2388293,"is_transient":false,"error_user_title":"A propor\u00e7\u00e3o entre palavras e par\u00e2metros excede o limite","error_user_msg":"Esse modelo cont\u00e9m muitas vari\u00e1veis para sua extens\u00e3o. Reduza o n\u00famero de vari\u00e1veis ou aumente a extens\u00e3o da mensagem.","fbtrace_id":"Awaie2sZdc7Kbd_B72ug0gs"}}
+[2026-04-25 21:28:31] Template nf_notificacao para 65984352040
+[2026-04-25 21:28:32] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"ASGEADTsCHw68WLPSx6eA6L"}}
+[2026-04-25 21:38:38] Template nf_notificacao para 65984352040
+[2026-04-25 21:38:39] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"Ain8uOMsvEaLj5uaOPn10BQ"}}
+[2026-04-25 21:38:43] Template nf_notificacao para 65984352040
+[2026-04-25 21:38:43] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"AGECLrAw892vAMrcUcDoqMU"}}
+[2026-04-26 10:32:19] Contato frio 5566992558737 - tentando template
+[2026-04-26 10:32:19] Template nf_notificacao para 5566992558737
+[2026-04-26 10:32:20] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"AaM2pTkBYBL8XKOcZ8YA7OL"}}
+[2026-04-26 10:32:20] Template falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado.
+[2026-04-26 10:32:20] Texto livre para 5566992558737
+[2026-04-26 10:32:21] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSNUEwRDM1RjY2N0Y1NjBGMDdBAA=="}]}
+[2026-04-26 10:32:21] Contato frio 5566984200403 - tentando template
+[2026-04-26 10:32:21] Template nf_notificacao para 5566984200403
+[2026-04-26 10:32:21] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"AUFOA6CmLWLbj3BRAPkaelD"}}
+[2026-04-26 10:32:21] Template falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado.
+[2026-04-26 10:32:21] Texto livre para 5566984200403
+[2026-04-26 10:32:22] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNzREMDQ3OUMyM0MzMjBDQjU1AA=="}]}
+[2026-04-26 10:33:24] Contato frio 5566999761606 - tentando template
+[2026-04-26 10:33:24] Template nf_notificacao para 5566999761606
+[2026-04-26 10:33:25] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"AZ1GS_yKLwbfbwYmbKgk7eW"}}
+[2026-04-26 10:33:25] Template falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado.
+[2026-04-26 10:33:25] Texto livre para 5566999761606
+[2026-04-26 10:33:26] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566999761606","wa_id":"556699761606"}],"messages":[{"id":"wamid.HBgMNTU2Njk5NzYxNjA2FQIAERgSMkI2MzBBRDdFMzlEODI5QzlEAA=="}]}
+[2026-04-26 10:33:47] Contato frio 5566999761606 - tentando template
+[2026-04-26 10:33:47] Template nf_notificacao para 5566999761606
+[2026-04-26 10:33:48] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"AxXKWhZErE6xUTigAEDHvyq"}}
+[2026-04-26 10:33:48] Template falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado.
+[2026-04-26 10:33:48] Texto livre para 5566999761606
+[2026-04-26 10:33:48] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566999761606","wa_id":"556699761606"}],"messages":[{"id":"wamid.HBgMNTU2Njk5NzYxNjA2FQIAERgSN0Q0QTI2MEEwOTBFRUFBQTQ4AA=="}]}
+[2026-04-26 10:34:17] Contato frio 5566992558737 - tentando template
+[2026-04-26 10:34:17] Template nf_notificacao para 5566992558737
+[2026-04-26 10:34:18] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"ACFcrPry6NtZlcMzNqJIfgS"}}
+[2026-04-26 10:34:18] Template falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado.
+[2026-04-26 10:34:18] Texto livre para 5566992558737
+[2026-04-26 10:34:18] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSRkRDMjRCRUZCQkVFNkREMDVFAA=="}]}
+[2026-04-26 10:34:18] Contato frio 5566984200403 - tentando template
+[2026-04-26 10:34:18] Template nf_notificacao para 5566984200403
+[2026-04-26 10:34:19] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"AJv7TXACuoTupwYpspr5sJZ"}}
+[2026-04-26 10:34:19] Template falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado.
+[2026-04-26 10:34:19] Texto livre para 5566984200403
+[2026-04-26 10:34:19] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSRUVFQTQzODc2NDBEOERBNkM4AA=="}]}
+[2026-04-26 10:34:19] Contato frio 5566992558737 - tentando template
+[2026-04-26 10:34:19] Template nf_notificacao para 5566992558737
+[2026-04-26 10:34:20] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"AgIfwyBQYC9BTliVSukb3Gn"}}
+[2026-04-26 10:34:20] Template falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado.
+[2026-04-26 10:34:20] Texto livre para 5566992558737
+[2026-04-26 10:34:20] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSQjFDOTRDQ0MxNjM4NEUxNUJCAA=="}]}
+[2026-04-26 10:34:20] Contato frio 5566984200403 - tentando template
+[2026-04-26 10:34:20] Template nf_notificacao para 5566984200403
+[2026-04-26 10:34:21] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"A1xmaPRcTYG3EYUCSYz-aq4"}}
+[2026-04-26 10:34:21] Template falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado.
+[2026-04-26 10:34:21] Texto livre para 5566984200403
+[2026-04-26 10:34:21] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNDJCOEFGMjVDQ0RCMUYwMTBDAA=="}]}
+[2026-04-26 10:34:28] Contato frio 5566992558737 - tentando template
+[2026-04-26 10:34:28] Template nf_notificacao para 5566992558737
+[2026-04-26 10:34:28] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"AAbGG6OJmc803ijgPro2moO"}}
+[2026-04-26 10:34:28] Template falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado.
+[2026-04-26 10:34:28] Texto livre para 5566992558737
+[2026-04-26 10:34:29] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSN0E3NTUyNzM3OTZBNTM0OUNCAA=="}]}
+[2026-04-26 10:34:29] Contato frio 5566984200403 - tentando template
+[2026-04-26 10:34:29] Template nf_notificacao para 5566984200403
+[2026-04-26 10:34:29] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"AMAbIzkFFMeUDGLTyGR9C54"}}
+[2026-04-26 10:34:29] Template falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado.
+[2026-04-26 10:34:29] Texto livre para 5566984200403
+[2026-04-26 10:34:30] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSRjRBQTY4RDQwMDEzNzlFN0JBAA=="}]}
+[2026-04-27 12:40:01] Contato frio 5566984200403 - tentando template
+[2026-04-27 12:40:01] Template nf_notificacao para 5566984200403
+[2026-04-27 12:40:01] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"AviCGoC9G6sQaWlD_ztVk0c"}}
+[2026-04-27 12:40:01] Template falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado.
+[2026-04-27 12:40:01] Texto livre para 5566984200403
+[2026-04-27 12:40:02] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMUFFQzA4Nzk3RDM3OTEwQzRGAA=="}]}
+[2026-04-27 12:47:51] Texto livre para 5566984200403
+[2026-04-27 12:47:52] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNkNGNEUwMEJDNjJDMzkwNUIwAA=="}]}
+[2026-04-27 13:00:41] Template atualizacao_chamado para 556684200403
+[2026-04-27 13:00:41] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSRUQ5RjlGMzUxQjYzQUVGNzNCAA==","message_status":"accepted"}]}
+[2026-04-27 12:15:01] Template atualizacao_chamado para 556684200403
+[2026-04-27 12:15:02] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNDU0MDZGN0Y2MUNEOERCQTdBAA==","message_status":"accepted"}]}
+[2026-04-27 12:35:01] Template atualizacao_chamado para 556684200403
+[2026-04-27 12:35:01] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSRDM2OUQ4QzIyNEQ5MTJFNUNGAA==","message_status":"accepted"}]}
+[2026-04-28 06:55:01] Template atualizacao_chamado para 556684200403
+[2026-04-28 06:55:01] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSRThCNjc4RTUyRTA2OUUwMDYwAA==","message_status":"accepted"}]}
+[2026-04-28 07:25:01] Template atualizacao_chamado para 556684200403
+[2026-04-28 07:25:01] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNEYwN0UxN0JGNzlFMDcwNDk5AA==","message_status":"accepted"}]}
+[2026-04-28 08:05:01] Template atualizacao_chamado para 556684200403
+[2026-04-28 08:05:01] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMjk0NERDQUMzMjI3NDY1OTc5AA==","message_status":"accepted"}]}
+[2026-04-28 08:07:15] Contato frio 556692558737 - tentando template
+[2026-04-28 08:07:15] Template nf_notificacao para 556692558737
+[2026-04-28 08:07:15] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"Ap40chj_viTm7bpm5Pe57yM"}}
+[2026-04-28 08:07:15] Template falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado.
+[2026-04-28 08:07:15] Texto livre para 556692558737
+[2026-04-28 08:07:16] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556692558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSN0NFRTJERDQ2RkQ0NEI1RDdEAA=="}]}
+[2026-04-28 08:07:16] Texto livre para 556684200403
+[2026-04-28 08:07:16] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNzU3NDQ2M0M0MDJGRUI2NjZGAA=="}]}
+[2026-04-28 08:07:41] Contato frio 556696656510 - tentando template
+[2026-04-28 08:07:41] Template nf_notificacao para 556696656510
+[2026-04-28 08:07:41] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"AOhWkcgpQZEMyzRQnZ47UWZ"}}
+[2026-04-28 08:07:42] Template falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado.
+[2026-04-28 08:07:42] Texto livre para 556696656510
+[2026-04-28 08:07:42] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556696656510","wa_id":"556696656510"}],"messages":[{"id":"wamid.HBgMNTU2Njk2NjU2NTEwFQIAERgSQTRFODg3RTYwNDRDRUI3Q0YzAA=="}]}
+[2026-04-28 08:07:58] Texto livre para 556696656510
+[2026-04-28 08:07:59] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556696656510","wa_id":"556696656510"}],"messages":[{"id":"wamid.HBgMNTU2Njk2NjU2NTEwFQIAERgSNTEwNTIxMEMxRTk5M0UyNTY5AA=="}]}
+[2026-04-28 08:08:16] Texto livre para 556692558737
+[2026-04-28 08:08:17] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556692558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSNDRCNkVDMzU1NEIzODhERTdFAA=="}]}
+[2026-04-28 08:08:17] Texto livre para 556684200403
+[2026-04-28 08:08:18] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMDg2NDFBMUJDOTc2MzUwRUI0AA=="}]}
+[2026-04-28 09:16:52] Contato frio 556696656510 - tentando template nf_notificacao
+[2026-04-28 09:16:52] Template nf_notificacao para 556696656510
+[2026-04-28 09:16:53] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"A112aXgP6h-vT0XW0Wz0NWP"}}
+[2026-04-28 09:16:53] nf_notificacao falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado. - tentando atualizacao_chamado
+[2026-04-28 09:16:53] Template atualizacao_chamado para 556696656510
+[2026-04-28 09:16:53] Template HTTP 400: {"error":{"message":"(#132018) There’s an issue with the parameters in your template","code":132018,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"Param text cannot have new-line/tab characters or more than 4 consecutive spaces"},"fbtrace_id":"Aa36-tdArDW0K30DTQqdLmR"}}
+[2026-04-28 09:16:53] Todos os templates falharam para 556696656510: HTTP 400: (#132018) There’s an issue with the parameters in your template
+[2026-04-28 09:16:53] Texto livre para 556696656510
+[2026-04-28 09:16:54] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556696656510","wa_id":"556696656510"}],"messages":[{"id":"wamid.HBgMNTU2Njk2NjU2NTEwFQIAERgSNkI1NzI1NzYzMUIyMzZCNDNDAA=="}]}
+[2026-04-28 09:18:04] Contato frio 556696656510 - tentando template nf_notificacao
+[2026-04-28 09:18:04] Template nf_notificacao para 556696656510
+[2026-04-28 09:18:05] Template HTTP 404: {"error":{"message":"(#132001) Template name does not exist in the translation","code":132001,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"template name (nf_notificacao) does not exist in pt_BR"},"fbtrace_id":"A7Qbfa8lOpbUUC-mhZMgyg5"}}
+[2026-04-28 09:18:05] nf_notificacao falhou: Template 'nf_notificacao' ainda nao foi aprovado pela Meta. Aguarde a aprovacao ou use outro template aprovado. - tentando atualizacao_chamado
+[2026-04-28 09:18:05] Template atualizacao_chamado para 556696656510
+[2026-04-28 09:18:05] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556696656510","wa_id":"556696656510"}],"messages":[{"id":"wamid.HBgMNTU2Njk2NjU2NTEwFQIAERgSMThDNUM0QTY4QzlCOTFBN0I3AA==","message_status":"accepted"}]}
+[2026-04-28 09:18:05] Fallback atualizacao_chamado OK para 556696656510
+[2026-04-28 08:55:01] Template atualizacao_chamado para 556684200403
+[2026-04-28 08:55:02] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMzREMTA3MzBDREI4NzMyMTlFAA==","message_status":"accepted"}]}
+[2026-04-28 09:15:01] Template atualizacao_chamado para 556684200403
+[2026-04-28 09:15:02] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSODVFRkU3NEM1OUYzRTMxMUMyAA==","message_status":"accepted"}]}
+[2026-04-28 09:55:01] Template atualizacao_chamado para 556684200403
+[2026-04-28 09:55:01] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMTU0QkIxQjQxQTE3MUQzQkJCAA==","message_status":"accepted"}]}
+[2026-04-28 10:25:01] Template atualizacao_chamado para 556684200403
+[2026-04-28 10:25:02] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSODZDQkE1M0VENkFDMzVFRUM0AA==","message_status":"accepted"}]}
+[2026-04-29 09:30:01] Template atualizacao_chamado para 556684200403
+[2026-04-29 09:30:01] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMDI1QUY2NUZCMTU1OTc3RTc1AA==","message_status":"accepted"}]}
+[2026-04-29 09:35:01] Template atualizacao_chamado para 556684200403
+[2026-04-29 09:35:02] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSODQ0QTM5ODJGODJDMUZBMUM2AA==","message_status":"accepted"}]}
+[2026-04-29 09:45:01] Template atualizacao_chamado para 556684200403
+[2026-04-29 09:45:01] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMDlDRDM3NzBCRDgzMTRGMUQ4AA==","message_status":"accepted"}]}
+[2026-04-29 09:50:01] Template atualizacao_chamado para 556684200403
+[2026-04-29 09:50:02] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSRTAwMjM3MUYwMTgxOEE5RkU4AA==","message_status":"accepted"}]}
+[2026-04-30 19:56:45] Contato frio 556696656510 - tentando template nf_notificacao
+[2026-04-30 19:56:45] Template nf_notificacao para 556696656510
+[2026-04-30 19:56:46] Template HTTP 400: {"error":{"message":"(#132018) There’s an issue with the parameters in your template","code":132018,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"Param text cannot have new-line/tab characters or more than 4 consecutive spaces"},"fbtrace_id":"At7PMR2jdMqeuLv8by5Mt1c"}}
+[2026-04-30 19:56:46] nf_notificacao falhou: HTTP 400: (#132018) There’s an issue with the parameters in your template - tentando atualizacao_chamado
+[2026-04-30 19:56:46] Template atualizacao_chamado para 556696656510
+[2026-04-30 19:56:46] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556696656510","wa_id":"556696656510"}],"messages":[{"id":"wamid.HBgMNTU2Njk2NjU2NTEwFQIAERgSRkU5NDU0NkM2OEU4NjdCOEYwAA==","message_status":"accepted"}]}
+[2026-04-30 19:56:46] Fallback atualizacao_chamado OK para 556696656510
+[2026-04-30 19:56:55] Texto livre para 556696656510
+[2026-04-30 19:56:56] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556696656510","wa_id":"556696656510"}],"messages":[{"id":"wamid.HBgMNTU2Njk2NjU2NTEwFQIAERgSNjlBNUE2OUM0RUEyNTA1ODUyAA=="}]}
+[2026-05-01 10:50:02] Contato frio 556692558737 - tentando template nf_notificacao
+[2026-05-01 10:50:02] Template nf_notificacao para 556692558737
+[2026-05-01 10:50:03] Template HTTP 400: {"error":{"message":"(#132018) There’s an issue with the parameters in your template","code":132018,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"Param text cannot have new-line/tab characters or more than 4 consecutive spaces"},"fbtrace_id":"AJH1psSgvC_FQBK6Xp7j4MX"}}
+[2026-05-01 10:50:03] nf_notificacao falhou: HTTP 400: (#132018) There’s an issue with the parameters in your template - tentando atualizacao_chamado
+[2026-05-01 10:50:03] Template atualizacao_chamado para 556692558737
+[2026-05-01 10:50:03] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556692558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSNjZDMjlDODM4NjIzMTk4QTRFAA==","message_status":"accepted"}]}
+[2026-05-01 10:50:03] Fallback atualizacao_chamado OK para 556692558737
+[2026-05-01 10:50:03] Contato frio 556684200403 - tentando template nf_notificacao
+[2026-05-01 10:50:03] Template nf_notificacao para 556684200403
+[2026-05-01 10:50:03] Template HTTP 400: {"error":{"message":"(#132018) There’s an issue with the parameters in your template","code":132018,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"Param text cannot have new-line/tab characters or more than 4 consecutive spaces"},"fbtrace_id":"AVL6x1Sh6bWB_8uNGuDMB1Y"}}
+[2026-05-01 10:50:03] nf_notificacao falhou: HTTP 400: (#132018) There’s an issue with the parameters in your template - tentando atualizacao_chamado
+[2026-05-01 10:50:03] Template atualizacao_chamado para 556684200403
+[2026-05-01 10:50:04] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSRTlBREQzODczNEJEQUVDQzNDAA==","message_status":"accepted"}]}
+[2026-05-01 10:50:04] Fallback atualizacao_chamado OK para 556684200403
+[2026-05-01 10:50:04] Texto livre para 556692558737
+[2026-05-01 10:50:06] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556692558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSNDNBQkExQjU1NzY4NTRCNzQwAA=="}]}
+[2026-05-01 10:50:06] Texto livre para 556684200403
+[2026-05-01 10:50:06] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNEU0REM0MzNCMkQ3RkIwNkYwAA=="}]}
+[2026-05-01 10:50:40] Contato frio 556584558622 - tentando template nf_notificacao
+[2026-05-01 10:50:40] Template nf_notificacao para 556584558622
+[2026-05-01 10:50:40] Template HTTP 400: {"error":{"message":"(#132018) There’s an issue with the parameters in your template","code":132018,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"Param text cannot have new-line/tab characters or more than 4 consecutive spaces"},"fbtrace_id":"AH2KgBoQZdim1uk2mSJNj5z"}}
+[2026-05-01 10:50:40] nf_notificacao falhou: HTTP 400: (#132018) There’s an issue with the parameters in your template - tentando atualizacao_chamado
+[2026-05-01 10:50:40] Template atualizacao_chamado para 556584558622
+[2026-05-01 10:50:40] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556584558622","wa_id":"556584558622"}],"messages":[{"id":"wamid.HBgMNTU2NTg0NTU4NjIyFQIAERgSMDNBQTE0Q0VDNkQ1NkY1RTIxAA==","message_status":"accepted"}]}
+[2026-05-01 10:50:40] Fallback atualizacao_chamado OK para 556584558622
+[2026-05-01 10:50:49] Texto livre para 556584558622
+[2026-05-01 10:50:50] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556584558622","wa_id":"556584558622"}],"messages":[{"id":"wamid.HBgMNTU2NTg0NTU4NjIyFQIAERgSNDBBNDhBQUVBMDE5MDZGQUQ3AA=="}]}
+[2026-05-01 10:50:57] Texto livre para 556584558622
+[2026-05-01 10:50:58] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556584558622","wa_id":"556584558622"}],"messages":[{"id":"wamid.HBgMNTU2NTg0NTU4NjIyFQIAERgSODA2MDgwNjM2QzdGQ0FERDRGAA=="}]}
+[2026-05-01 10:51:05] Texto livre para 556584558622
+[2026-05-01 10:51:06] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556584558622","wa_id":"556584558622"}],"messages":[{"id":"wamid.HBgMNTU2NTg0NTU4NjIyFQIAERgSODc4NjA1MTY1NTUzRDQ4NTMxAA=="}]}
+[2026-05-01 10:52:08] Texto livre para 556584558622
+[2026-05-01 10:52:09] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556584558622","wa_id":"556584558622"}],"messages":[{"id":"wamid.HBgMNTU2NTg0NTU4NjIyFQIAERgSRjdFRTZCRDE2RTVFREI5Q0JFAA=="}]}
+[2026-05-01 11:07:21] Texto livre para 556584558622
+[2026-05-01 11:07:22] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556584558622","wa_id":"556584558622"}],"messages":[{"id":"wamid.HBgMNTU2NTg0NTU4NjIyFQIAERgSOTkzMjlFOTQwQTYxMjQyQkQ4AA=="}]}
+[2026-05-01 11:07:28] Texto livre para 556584558622
+[2026-05-01 11:07:29] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556584558622","wa_id":"556584558622"}],"messages":[{"id":"wamid.HBgMNTU2NTg0NTU4NjIyFQIAERgSNUNEMDE2RDAyM0UyRjA0QzVBAA=="}]}
+[2026-05-01 11:08:45] Texto livre para 556692558737
+[2026-05-01 11:08:46] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556692558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSRDJGQjI5QkFCOUY4MEMxNTc3AA=="}]}
+[2026-05-01 11:08:46] Texto livre para 556684200403
+[2026-05-01 11:08:46] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSOTZDNTc2QkM0NTMzQUUxNkMwAA=="}]}
+[2026-05-01 11:09:05] Contato frio 551988155184 - tentando template nf_notificacao
+[2026-05-01 11:09:05] Template nf_notificacao para 551988155184
+[2026-05-01 11:09:05] Template HTTP 400: {"error":{"message":"(#132018) There’s an issue with the parameters in your template","code":132018,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"Param text cannot have new-line/tab characters or more than 4 consecutive spaces"},"fbtrace_id":"AjybmEkSHyMQoJXsFLGtK4W"}}
+[2026-05-01 11:09:05] nf_notificacao falhou: HTTP 400: (#132018) There’s an issue with the parameters in your template - tentando atualizacao_chamado
+[2026-05-01 11:09:05] Template atualizacao_chamado para 551988155184
+[2026-05-01 11:09:06] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"551988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjREOEMyQ0Q0MDIyREVCRjA4NwA=","message_status":"accepted"}]}
+[2026-05-01 11:09:06] Fallback atualizacao_chamado OK para 551988155184
+[2026-05-01 11:15:06] Texto livre para 551988155184
+[2026-05-01 11:15:07] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"551988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjFGRDEwQzg2NEVBNERFOUI0OQA="}]}
+[2026-05-01 11:15:43] Texto livre para 556692558737
+[2026-05-01 11:15:43] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556692558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSODY4NzJCMTRBMzEyMjlDMDhCAA=="}]}
+[2026-05-01 11:15:43] Texto livre para 556684200403
+[2026-05-01 11:15:44] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSODYxQzYwRkJGRTAxMUY5Qzc1AA=="}]}
+[2026-05-01 11:16:14] Texto livre para 551988155184
+[2026-05-01 11:16:15] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"551988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjMzNzVBQjAyRjlBOENCRjE2MwA="}]}
+[2026-05-01 11:16:36] Texto livre para 551988155184
+[2026-05-01 11:16:36] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"551988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEkZBMjM3QjUwNjk0RDAzRTg5QwA="}]}
+[2026-05-01 12:19:58] Texto livre para 556684200403
+[2026-05-01 12:19:59] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"556684200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMkVGNkU1OUVBREQ5ODMxNEE1AA=="}]}
+[2026-05-01 11:20:33] Texto livre para 551988155184
+[2026-05-01 11:20:34] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"551988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEkNFM0Q3QkFFNEVGRkE1NUZCRgA="}]}
+[2026-05-01 12:24:02] Texto livre para 551988155184
+[2026-05-01 12:24:03] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"551988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjk3ODg0QUU0RDE2OEI3M0U0QQA="}]}
+[2026-05-01 12:24:05] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEkZDRUU2QTRFMjdCRjY0RTZENgA="}]}
+[2026-05-01 12:25:57] Contato frio 5519988155184 - tentando template nf_notificacao
+[2026-05-01 12:25:57] Template nf_notificacao para 5519988155184
+[2026-05-01 12:25:58] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEkVBOEQxRjcwQUU2NUZGMzA2MQA=","message_status":"accepted"}]}
+[2026-05-01 12:25:58] Contato frio 5566984200403 - tentando template nf_notificacao
+[2026-05-01 12:25:58] Template nf_notificacao para 5566984200403
+[2026-05-01 12:25:59] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSODg1NDU0QzQ5MUFCM0FENzJDAA==","message_status":"accepted"}]}
+[2026-05-01 11:28:43] Texto livre para 5519988155184
+[2026-05-01 11:28:44] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjNDNjIwQzYzMUFFREZCQjQ3OQA="}]}
+[2026-05-01 11:29:22] Contato frio 5566992558737 - tentando template nf_notificacao
+[2026-05-01 11:29:22] Template nf_notificacao para 5566992558737
+[2026-05-01 11:29:22] Template HTTP 400: {"error":{"message":"(#132018) There’s an issue with the parameters in your template","code":132018,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"Param text cannot have new-line/tab characters or more than 4 consecutive spaces"},"fbtrace_id":"A4HIRrWSvh6VCGXs6iIgUFm"}}
+[2026-05-01 11:29:22] nf_notificacao falhou: HTTP 400: (#132018) There’s an issue with the parameters in your template - tentando atualizacao_chamado
+[2026-05-01 11:29:22] Template atualizacao_chamado para 5566992558737
+[2026-05-01 11:29:22] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSNEY2QjREQjNBODQ2QkQxOTg0AA==","message_status":"accepted"}]}
+[2026-05-01 11:29:22] Fallback atualizacao_chamado OK para 5566992558737
+[2026-05-01 11:29:22] Texto livre para 5566984200403
+[2026-05-01 11:29:23] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSQzlFRTE5OTAzRDdDNEIyOTNDAA=="}]}
+[2026-05-01 12:36:41] Contato frio 5566999761606 - tentando template nf_notificacao
+[2026-05-01 12:36:41] Template nf_notificacao para 5566999761606
+[2026-05-01 12:36:41] Template HTTP 400: {"error":{"message":"(#132018) There’s an issue with the parameters in your template","code":132018,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"Param text cannot have new-line/tab characters or more than 4 consecutive spaces"},"fbtrace_id":"AJLam9Jq_Xv7nmiKRghFgYy"}}
+[2026-05-01 12:36:41] nf_notificacao falhou: HTTP 400: (#132018) There’s an issue with the parameters in your template - tentando atualizacao_chamado
+[2026-05-01 12:36:41] Template atualizacao_chamado para 5566999761606
+[2026-05-01 12:36:42] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566999761606","wa_id":"556699761606"}],"messages":[{"id":"wamid.HBgMNTU2Njk5NzYxNjA2FQIAERgSOUIxM0FCNDg1MjlFQ0EwMDRDAA==","message_status":"accepted"}]}
+[2026-05-01 12:36:42] Fallback atualizacao_chamado OK para 5566999761606
+[2026-05-01 12:36:42] Texto livre para 5566992558737
+[2026-05-01 12:36:43] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSOTU1NTE2MTg4MDU2RkNDQUFBAA=="}]}
+[2026-05-01 12:36:43] Texto livre para 5566984200403
+[2026-05-01 12:36:43] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNjkxNjUyQkYwMDcwMkUzMzFBAA=="}]}
+[2026-05-01 12:38:33] Texto livre para 5566999761606
+[2026-05-01 12:38:34] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566999761606","wa_id":"556699761606"}],"messages":[{"id":"wamid.HBgMNTU2Njk5NzYxNjA2FQIAERgSNUMzODhBMENFQjQ4ODhGQkQ3AA=="}]}
+[2026-05-01 12:38:34] Texto livre para 5566992558737
+[2026-05-01 12:38:35] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSOEU1NUYxOEQzQjZCOTIwNzY5AA=="}]}
+[2026-05-01 12:38:35] Texto livre para 5566984200403
+[2026-05-01 12:38:35] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNTg3Njg0NDFEQzBCM0FCMUZCAA=="}]}
+[2026-05-01 12:42:07] Contato frio 5566999761606 - tentando template nf_notificacao
+[2026-05-01 12:42:07] Template nf_notificacao para 5566999761606
+[2026-05-01 12:42:08] Template HTTP 400: {"error":{"message":"(#132018) There’s an issue with the parameters in your template","code":132018,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"Param text cannot have new-line/tab characters or more than 4 consecutive spaces"},"fbtrace_id":"A_pw2G8StM14WL3XS0OHia8"}}
+[2026-05-01 12:42:08] nf_notificacao falhou: HTTP 400: (#132018) There’s an issue with the parameters in your template - tentando atualizacao_chamado
+[2026-05-01 12:42:08] Template atualizacao_chamado para 5566999761606
+[2026-05-01 12:42:08] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566999761606","wa_id":"556699761606"}],"messages":[{"id":"wamid.HBgMNTU2Njk5NzYxNjA2FQIAERgSQkVDNUVFQjU0M0U1RTczRjVEAA==","message_status":"accepted"}]}
+[2026-05-01 12:42:08] Fallback atualizacao_chamado OK para 5566999761606
+[2026-05-01 12:42:08] Contato frio 5566992558737 - tentando template nf_notificacao
+[2026-05-01 12:42:08] Template nf_notificacao para 5566992558737
+[2026-05-01 12:42:08] Template HTTP 400: {"error":{"message":"(#132018) There’s an issue with the parameters in your template","code":132018,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"Param text cannot have new-line/tab characters or more than 4 consecutive spaces"},"fbtrace_id":"AgFZoaLtYvRE02XMbXNqxob"}}
+[2026-05-01 12:42:08] nf_notificacao falhou: HTTP 400: (#132018) There’s an issue with the parameters in your template - tentando atualizacao_chamado
+[2026-05-01 12:42:08] Template atualizacao_chamado para 5566992558737
+[2026-05-01 12:42:09] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSQjM3MDc0QUJBREE2Qzg4RTIwAA==","message_status":"accepted"}]}
+[2026-05-01 12:42:09] Fallback atualizacao_chamado OK para 5566992558737
+[2026-05-01 12:42:09] Contato frio 5566984200403 - tentando template nf_notificacao
+[2026-05-01 12:42:09] Template nf_notificacao para 5566984200403
+[2026-05-01 12:42:09] Template HTTP 400: {"error":{"message":"(#132018) There’s an issue with the parameters in your template","code":132018,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"Param text cannot have new-line/tab characters or more than 4 consecutive spaces"},"fbtrace_id":"AFEgDPGV2bHFP07EH8BmEYD"}}
+[2026-05-01 12:42:09] nf_notificacao falhou: HTTP 400: (#132018) There’s an issue with the parameters in your template - tentando atualizacao_chamado
+[2026-05-01 12:42:09] Template atualizacao_chamado para 5566984200403
+[2026-05-01 12:42:10] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSRTcwMjYyQUMxM0NCRUNCQUE0AA==","message_status":"accepted"}]}
+[2026-05-01 12:42:10] Fallback atualizacao_chamado OK para 5566984200403
+[2026-05-01 11:43:55] Contato frio 5519988155184 - tentando template nf_notificacao
+[2026-05-01 11:43:55] Template nf_notificacao para 5519988155184
+[2026-05-01 11:43:55] Template HTTP 400: {"error":{"message":"(#132018) There’s an issue with the parameters in your template","code":132018,"type":"OAuthException","error_data":{"messaging_product":"whatsapp","details":"Param text cannot have new-line/tab characters or more than 4 consecutive spaces"},"fbtrace_id":"Ad7EvjUj1lBFmj4--dpz5dc"}}
+[2026-05-01 11:43:55] nf_notificacao falhou: HTTP 400: (#132018) There’s an issue with the parameters in your template - tentando atualizacao_chamado
+[2026-05-01 11:43:55] Template atualizacao_chamado para 5519988155184
+[2026-05-01 11:43:55] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjg4M0I4QzQxRERCNzZDRjlBOQA=","message_status":"accepted"}]}
+[2026-05-01 11:43:55] Fallback atualizacao_chamado OK para 5519988155184
+[2026-05-01 12:47:26] Texto livre para 5519988155184
+[2026-05-01 12:47:27] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEkVDQkRCRUM0OUIyRTdDNzkyRAA="}]}
+[2026-05-01 12:00:01] Texto livre para 5519988155184
+[2026-05-01 12:00:02] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjk3NEI0RTE2QjA1QkQ5NDc2MgA="}]}
+[2026-05-01 12:04:57] Texto livre para 5566999761606
+[2026-05-01 12:04:58] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566999761606","wa_id":"556699761606"}],"messages":[{"id":"wamid.HBgMNTU2Njk5NzYxNjA2FQIAERgSQTczNEFDN0E4MDJDQTNDNkQyAA=="}]}
+[2026-05-01 12:04:58] Texto livre para 5566992558737
+[2026-05-01 12:04:59] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSMjdBQ0U5MDBBMDQ0NzU0MkU2AA=="}]}
+[2026-05-01 12:04:59] Texto livre para 5566984200403
+[2026-05-01 12:04:59] HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMDFBODA5MzA0RTFDMjJDNThBAA=="}]}
+[2026-05-01 13:06:46] Contato frio 5566999761606 - tentando template nf_notificacao
+[2026-05-01 13:06:46] Template nf_notificacao para 5566999761606
+[2026-05-01 13:06:47] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566999761606","wa_id":"556699761606"}],"messages":[{"id":"wamid.HBgMNTU2Njk5NzYxNjA2FQIAERgSMjMyQkJDQTkyRDBDN0Y4RkNFAA==","message_status":"accepted"}]}
+[2026-05-01 13:06:47] Contato frio 5566992558737 - tentando template nf_notificacao
+[2026-05-01 13:06:47] Template nf_notificacao para 5566992558737
+[2026-05-01 13:06:47] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSN0U3MUZCODlDQTU4NUQ4Njg3AA==","message_status":"accepted"}]}
+[2026-05-01 13:06:47] Contato frio 5566984200403 - tentando template nf_notificacao
+[2026-05-01 13:06:47] Template nf_notificacao para 5566984200403
+[2026-05-01 13:06:48] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNERGNzVDN0REMEJDQjg4NzQ4AA==","message_status":"accepted"}]}
+[2026-05-01 12:07:12] Contato frio 5519988155184 - tentando template nf_notificacao
+[2026-05-01 12:07:12] Template nf_notificacao para 5519988155184
+[2026-05-01 12:07:13] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjI0OEEzQTYyNDkxNjhFQTQ4RQA=","message_status":"accepted"}]}
+[2026-05-01 12:07:28] Contato frio 5566984200403 - tentando template nf_notificacao
+[2026-05-01 12:07:28] Template nf_notificacao para 5566984200403
+[2026-05-01 12:07:29] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSRjYwODQ4RDk3QzVGQUJBQzRGAA==","message_status":"accepted"}]}
+[2026-05-01 12:07:55] Contato frio 5519988155184 - tentando template nf_notificacao
+[2026-05-01 12:07:55] Template nf_notificacao para 5519988155184
+[2026-05-01 12:07:56] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5519988155184","wa_id":"5519988155184"}],"messages":[{"id":"wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEkJEQTdGREI3RjMwMTg4MThDMAA=","message_status":"accepted"}]}
+[2026-05-01 12:08:56] Contato frio 5566999761606 - tentando template nf_notificacao
+[2026-05-01 12:08:56] Template nf_notificacao para 5566999761606
+[2026-05-01 12:08:57] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566999761606","wa_id":"556699761606"}],"messages":[{"id":"wamid.HBgMNTU2Njk5NzYxNjA2FQIAERgSNkU0RDUxNkUzQ0MxOTUxMjQ0AA==","message_status":"accepted"}]}
+[2026-05-01 12:08:57] Contato frio 5566992558737 - tentando template nf_notificacao
+[2026-05-01 12:08:57] Template nf_notificacao para 5566992558737
+[2026-05-01 12:08:57] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566992558737","wa_id":"556692558737"}],"messages":[{"id":"wamid.HBgMNTU2NjkyNTU4NzM3FQIAERgSMjZGMUIyRTM0QzhCMUU2MDREAA==","message_status":"accepted"}]}
+[2026-05-01 12:08:57] Contato frio 5566984200403 - tentando template nf_notificacao
+[2026-05-01 12:08:57] Template nf_notificacao para 5566984200403
+[2026-05-01 12:08:58] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSOUJENDI3RTQyNUZENzMxMDAyAA==","message_status":"accepted"}]}
+[2026-05-01 12:09:11] Contato frio 5566984432529 - tentando template nf_notificacao
+[2026-05-01 12:09:11] Template nf_notificacao para 5566984432529
+[2026-05-01 12:09:12] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984432529","wa_id":"556684432529"}],"messages":[{"id":"wamid.HBgMNTU2Njg0NDMyNTI5FQIAERgSRkVBMkI4MkQ1NEEyREJGMjlCAA==","message_status":"accepted"}]}
+[2026-05-01 12:09:34] Contato frio 5566984432529 - tentando template nf_notificacao
+[2026-05-01 12:09:34] Template nf_notificacao para 5566984432529
+[2026-05-01 12:09:34] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984432529","wa_id":"556684432529"}],"messages":[{"id":"wamid.HBgMNTU2Njg0NDMyNTI5FQIAERgSQ0E0Nzk2Njg1OUNERkJDNTlBAA==","message_status":"accepted"}]}
+[2026-05-01 12:09:50] Contato frio 5566984200403 - tentando template nf_notificacao
+[2026-05-01 12:09:50] Template nf_notificacao para 5566984200403
+[2026-05-01 12:09:51] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSN0UyQkFBQzA0NUI2RkY4NzRGAA==","message_status":"accepted"}]}
+[2026-05-01 12:10:53] Contato frio 5566984432529 - tentando template nf_notificacao
+[2026-05-01 12:10:53] Template nf_notificacao para 5566984432529
+[2026-05-01 12:10:54] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984432529","wa_id":"556684432529"}],"messages":[{"id":"wamid.HBgMNTU2Njg0NDMyNTI5FQIAERgSRTcxQkZGNjlGNEY0MTcxODE0AA==","message_status":"accepted"}]}
+[2026-05-02 04:55:01] Template atualizacao_chamado para 5566984200403
+[2026-05-02 04:55:02] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMkVCMkIxQjExMDQxRkE5ODg2AA==","message_status":"accepted"}]}
+[2026-05-02 23:35:09] Contato frio 5566984200403 - tentando template nf_notificacao
+[2026-05-02 23:35:09] Template nf_notificacao para 5566984200403
+[2026-05-02 23:35:11] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSQjQzNjY0NEFGQkI2Q0I0NjdFAA==","message_status":"accepted"}]}
+[2026-05-02 23:35:11] Contato frio 5566984200403 - tentando template nf_notificacao
+[2026-05-02 23:35:11] Template nf_notificacao para 5566984200403
+[2026-05-02 23:35:11] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNjRBMENCMzI3NzQwMTNDNkQ0AA==","message_status":"accepted"}]}
+[2026-05-02 23:35:11] Contato frio 5566984200403 - tentando template nf_notificacao
+[2026-05-02 23:35:11] Template nf_notificacao para 5566984200403
+[2026-05-02 23:35:12] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNjlFQURDNTIzN0UxQTgyNUMzAA==","message_status":"accepted"}]}
+[2026-05-02 23:35:12] Contato frio 5566984200403 - tentando template nf_notificacao
+[2026-05-02 23:35:12] Template nf_notificacao para 5566984200403
+[2026-05-02 23:35:13] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNzk1MkZCQTcwRDE4Q0RGMzU4AA==","message_status":"accepted"}]}
+[2026-05-02 23:35:13] Contato frio 5566984200403 - tentando template nf_notificacao
+[2026-05-02 23:35:13] Template nf_notificacao para 5566984200403
+[2026-05-02 23:35:14] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSQjQxQjgwRkZDN0U3REUzN0I5AA==","message_status":"accepted"}]}
+[2026-05-08 16:06:41] Contato frio 5566984200403 - tentando template nf_notificacao
+[2026-05-08 16:06:41] Template nf_notificacao para 5566984200403
+[2026-05-08 16:06:43] Template HTTP 200: {"messaging_product":"whatsapp","contacts":[{"input":"5566984200403","wa_id":"556684200403"}],"messages":[{"id":"wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMjhGQzM1RkZDMkQ5MkNFOTUyAA==","message_status":"accepted"}]}

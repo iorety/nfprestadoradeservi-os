@@ -127,6 +127,7 @@ foreach ($chamados_filtrados as $item) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Relatório de Chamados</title>
+    <link rel="stylesheet" href="css/app-mobile.css">
     <style>
         body {
             margin: 0;
@@ -274,10 +275,10 @@ foreach ($chamados_filtrados as $item) {
         }
     </style>
 </head>
-<body>
+<body data-user-type="<?php echo htmlspecialchars($_SESSION['usuario_tipo'] ?? 'admin'); ?>">
     <div class="wrapper">
         <div class="header">
-            <h1>Relatório de Chamados</h1>
+            <h1><div class="header-logo"><div class="header-logo-bg"><span class="header-logo-nf">NF</span></div><div class="header-logo-bolt">⚡</div><div class="header-logo-line"></div></div> Relatório de Chamados</h1>
             <div class="meta">
                 <strong>Gerado em:</strong> <?php echo date('d/m/Y H:i:s'); ?><br>
                 <strong>Filtro de status:</strong> <?php echo htmlspecialchars($status_filtro === 'todos' ? 'Todos' : obterStatusPT($status_filtro)); ?><br>
@@ -352,5 +353,6 @@ foreach ($chamados_filtrados as $item) {
             <?php endif; ?>
         </div>
     </div>
+    <script src="js/app-mobile.js"></script>
 </body>
 </html>

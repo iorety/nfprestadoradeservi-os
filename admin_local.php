@@ -140,6 +140,91 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao'])) {
         }
     }
 
+    if ($acao === 'editar_usuario') {
+        $usuario_id = intval($_POST['usuario_id'] ?? 0);
+        $nome = trim($_POST['nome'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $tipo = $_POST['tipo'] ?? 'usuario';
+
+        if (empty($nome) || empty($email)) {
+            $erro = "Nome e email são obrigatórios!";
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $erro = "Email inválido!";
+        } elseif (!in_array($tipo, ['admin', 'usuario'], true)) {
+            $erro = "Tipo de usuário inválido!";
+        } else {
+            $encontrado = false;
+            foreach ($usuarios_local as &$u) {
+                if (intval($u['id']) === $usuario_id) {
+                    // Verificar se email já existe em outro usuário
+                    $email_duplicado = false;
+                    foreach ($usuarios_local as $outro) {
+                        if (intval($outro['id']) !== $usuario_id && $outro['email'] === $email) {
+                            $email_duplicado = true;
+                            break;
+                        }
+                    }
+                    if ($email_duplicado) {
+                        $erro = "Este email já está registrado por outro usuário!";
+                    } else {
+                        $u['nome'] = $nome;
+                        $u['email'] = $email;
+                        $u['tipo'] = $tipo;
+                        $encontrado = true;
+
+                        // Atualizar sessão se editou o próprio usuário
+                        if ($usuario_id === intval($_SESSION['usuario_id'])) {
+                            $_SESSION['usuario_nome'] = $nome;
+                            $_SESSION['usuario_email'] = $email;
+                            $_SESSION['usuario_tipo'] = $tipo;
+                            $usuario_nome = $nome;
+                        }
+                    }
+                    break;
+                }
+            }
+            unset($u);
+
+            if ($encontrado) {
+                salvar_usuarios($usuarios_local);
+                $sucesso = "✅ Usuário atualizado com sucesso!";
+                $todos_usuarios = $usuarios_local;
+            } elseif (empty($erro)) {
+                $erro = "Usuário não encontrado.";
+            }
+        }
+    }
+
+    if ($acao === 'alterar_senha') {
+        $usuario_id = intval($_POST['usuario_id'] ?? 0);
+        $nova_senha = $_POST['nova_senha'] ?? '';
+        $confirmar_nova_senha = $_POST['confirmar_nova_senha'] ?? '';
+
+        if (strlen($nova_senha) < 6) {
+            $erro = "A nova senha deve ter pelo menos 6 caracteres!";
+        } elseif ($nova_senha !== $confirmar_nova_senha) {
+            $erro = "As senhas não correspondem!";
+        } else {
+            $encontrado = false;
+            foreach ($usuarios_local as &$u) {
+                if (intval($u['id']) === $usuario_id) {
+                    $u['senha'] = password_hash($nova_senha, PASSWORD_BCRYPT);
+                    $encontrado = true;
+                    break;
+                }
+            }
+            unset($u);
+
+            if ($encontrado) {
+                salvar_usuarios($usuarios_local);
+                $sucesso = "✅ Senha alterada com sucesso!";
+                $todos_usuarios = $usuarios_local;
+            } else {
+                $erro = "Usuário não encontrado.";
+            }
+        }
+    }
+
     if ($acao === 'excluir_usuario') {
         $usuario_id = intval($_POST['usuario_id']);
 
@@ -456,7 +541,7 @@ $todos_usuarios = $usuarios_local;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Administração - Solicitação de Serviços Nova⚡Fase</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/app-mobile.css">
     <style>
         .admin-container {
             max-width: 1200px;
@@ -905,6 +990,26 @@ $todos_usuarios = $usuarios_local;
             color: var(--text-secondary);
         }
 
+        [data-theme="dark"] #modalEditarUsuario > div,
+        [data-theme="dark"] #modalAlterarSenha > div {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+        }
+
+        [data-theme="dark"] #modalEditarUsuario h3,
+        [data-theme="dark"] #modalAlterarSenha h3 {
+            color: var(--text-primary);
+        }
+
+        [data-theme="dark"] #modalEditarUsuario button[onclick*="fecharModal"],
+        [data-theme="dark"] #modalAlterarSenha button[onclick*="fecharModal"] {
+            color: var(--text-secondary);
+        }
+
+        [data-theme="dark"] #senha_usuario_nome {
+            color: var(--text-secondary);
+        }
+
         [data-theme="dark"] .admin-system-warning strong,
         [data-theme="dark"] .admin-box-orange strong,
         [data-theme="dark"] .admin-box-blue strong,
@@ -921,13 +1026,93 @@ $todos_usuarios = $usuarios_local;
                 grid-template-columns: 1fr;
             }
         }
+
+        @media (max-width: 768px) {
+            .usuarios-table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                font-size: 12px;
+            }
+
+            .usuarios-table th,
+            .usuarios-table td {
+                padding: 8px;
+                white-space: nowrap;
+            }
+
+            .form-card,
+            .usuarios-card,
+            .admin-system-panel {
+                padding: 14px;
+            }
+
+            .admin-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .admin-actions a {
+                flex: 1 1 calc(50% - 4px);
+                text-align: center;
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 12px;
+                padding: 8px;
+            }
+
+            .admin-header h2 {
+                font-size: 18px;
+            }
+
+            .admin-compat-form {
+                flex-direction: column;
+            }
+
+            .admin-field-inline.flex,
+            .admin-field-inline.fixed {
+                min-width: unset;
+                width: 100%;
+            }
+
+            .admin-system-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-report-filters {
+                grid-template-columns: 1fr;
+            }
+
+            #modalEditarUsuario > div,
+            #modalAlterarSenha > div {
+                width: min(95vw, 500px);
+                padding: 16px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .admin-actions a {
+                flex: 1 1 100%;
+                font-size: 13px;
+            }
+
+            .form-card h3,
+            .usuarios-card h3 {
+                font-size: 16px;
+            }
+        }
     </style>
 </head>
-<body>
+<body data-user-type="<?php echo htmlspecialchars($_SESSION['usuario_tipo'] ?? 'admin'); ?>">
     <div class="container">
         <header class="header">
             <div class="header-content">
-                <h1>📋 Solicitação de Serviços Nova⚡Fase</h1>
+                <h1><div class="header-logo"><div class="header-logo-bg"><span class="header-logo-nf">NF</span></div><div class="header-logo-bolt">⚡</div><div class="header-logo-line"></div></div> <span class="title-nova">Nova</span><span class="title-fase">Fase</span></h1>
                 <div class="user-info">
                     <span><?php echo htmlspecialchars($usuario_nome); ?> (Admin)</span>
                     <a href="logout_local.php" class="btn-logout">Sair</a>
@@ -1075,16 +1260,18 @@ $todos_usuarios = $usuarios_local;
                                         📄 Persistente (data/usuarios.json)
                                     </td>
                                     <td>
-                                        <?php if (intval($u['id']) !== intval($_SESSION['usuario_id'])): ?>
-                                            <form method="POST" style="display:inline;" onsubmit="return confirm('Tem certeza que deseja excluir este usuário e todos os seus chamados?');">
-                                                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8'); ?>">
-                                                <input type="hidden" name="acao" value="excluir_usuario">
-                                                <input type="hidden" name="usuario_id" value="<?php echo htmlspecialchars($u['id']); ?>">
-                                                <button type="submit" class="form-button" style="background:#d32f2f; padding:4px 8px; font-size:12px; font-weight:600;">Excluir</button>
-                                            </form>
-                                        <?php else: ?>
-                                            <span class="admin-soft-note">Usuário atual</span>
-                                        <?php endif; ?>
+                                        <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                                            <button type="button" class="form-button" style="background:#1976d2; padding:4px 8px; font-size:12px; font-weight:600;" onclick="abrirModalEditar(<?php echo intval($u['id']); ?>, <?php echo htmlspecialchars(json_encode($u['nome']), ENT_QUOTES, 'UTF-8'); ?>, <?php echo htmlspecialchars(json_encode($u['email']), ENT_QUOTES, 'UTF-8'); ?>, <?php echo htmlspecialchars(json_encode($u['tipo']), ENT_QUOTES, 'UTF-8'); ?>)">✏️ Editar</button>
+                                            <button type="button" class="form-button" style="background:#ff9800; padding:4px 8px; font-size:12px; font-weight:600;" onclick="abrirModalSenha(<?php echo intval($u['id']); ?>, <?php echo htmlspecialchars(json_encode($u['nome']), ENT_QUOTES, 'UTF-8'); ?>)">🔑 Senha</button>
+                                            <?php if (intval($u['id']) !== intval($_SESSION['usuario_id'])): ?>
+                                                <form method="POST" style="display:inline;" onsubmit="return confirm('Tem certeza que deseja excluir este usuário e todos os seus chamados?');">
+                                                    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8'); ?>">
+                                                    <input type="hidden" name="acao" value="excluir_usuario">
+                                                    <input type="hidden" name="usuario_id" value="<?php echo htmlspecialchars($u['id']); ?>">
+                                                    <button type="submit" class="form-button" style="background:#d32f2f; padding:4px 8px; font-size:12px; font-weight:600;">🗑️ Excluir</button>
+                                                </form>
+                                            <?php endif; ?>
+                                        </div>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -1426,9 +1613,94 @@ $todos_usuarios = $usuarios_local;
             </div>
         </div>
     </div>
-    
+
+    <!-- Modal Editar Usuário -->
+    <div id="modalEditarUsuario" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:white; border-radius:10px; padding:25px; max-width:450px; width:90%; max-height:90vh; overflow-y:auto; position:relative;">
+            <button type="button" onclick="fecharModal('modalEditarUsuario')" style="position:absolute; top:10px; right:15px; background:none; border:none; font-size:22px; cursor:pointer; color:#666;">✕</button>
+            <h3 style="margin-top:0; margin-bottom:20px; color:#333; border-bottom:2px solid #1976d2; padding-bottom:10px;">✏️ Editar Usuário</h3>
+            <form method="POST" action="">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8'); ?>">
+                <input type="hidden" name="acao" value="editar_usuario">
+                <input type="hidden" name="usuario_id" id="editar_usuario_id">
+                <div class="form-group">
+                    <label for="editar_nome">📝 Nome Completo *</label>
+                    <input type="text" id="editar_nome" name="nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="editar_email">📧 Email *</label>
+                    <input type="email" id="editar_email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="editar_tipo">👤 Tipo de Usuário *</label>
+                    <select id="editar_tipo" name="tipo" required>
+                        <option value="usuario">👤 Usuário (Comum)</option>
+                        <option value="admin">⚙️ Admin (Administrador)</option>
+                    </select>
+                </div>
+                <button type="submit" class="form-button" style="background:#1976d2;">💾 Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Alterar Senha -->
+    <div id="modalAlterarSenha" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:white; border-radius:10px; padding:25px; max-width:450px; width:90%; max-height:90vh; overflow-y:auto; position:relative;">
+            <button type="button" onclick="fecharModal('modalAlterarSenha')" style="position:absolute; top:10px; right:15px; background:none; border:none; font-size:22px; cursor:pointer; color:#666;">✕</button>
+            <h3 style="margin-top:0; margin-bottom:20px; color:#333; border-bottom:2px solid #ff9800; padding-bottom:10px;">🔑 Alterar Senha</h3>
+            <p id="senha_usuario_nome" style="margin-bottom:15px; color:#555;"></p>
+            <form method="POST" action="">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8'); ?>">
+                <input type="hidden" name="acao" value="alterar_senha">
+                <input type="hidden" name="usuario_id" id="senha_usuario_id">
+                <div class="form-group">
+                    <label for="nova_senha">🔐 Nova Senha *</label>
+                    <input type="password" id="nova_senha" name="nova_senha" required placeholder="Mínimo 6 caracteres" minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="confirmar_nova_senha">🔐 Confirmar Nova Senha *</label>
+                    <input type="password" id="confirmar_nova_senha" name="confirmar_nova_senha" required placeholder="Repita a nova senha" minlength="6">
+                </div>
+                <button type="submit" class="form-button" style="background:#ff9800;">🔑 Alterar Senha</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function abrirModalEditar(id, nome, email, tipo) {
+            document.getElementById('editar_usuario_id').value = id;
+            document.getElementById('editar_nome').value = nome;
+            document.getElementById('editar_email').value = email;
+            document.getElementById('editar_tipo').value = tipo;
+            var modal = document.getElementById('modalEditarUsuario');
+            modal.style.display = 'flex';
+        }
+
+        function abrirModalSenha(id, nome) {
+            document.getElementById('senha_usuario_id').value = id;
+            document.getElementById('senha_usuario_nome').innerHTML = 'Alterando senha de: <strong>' + nome + '</strong>';
+            document.getElementById('nova_senha').value = '';
+            document.getElementById('confirmar_nova_senha').value = '';
+            var modal = document.getElementById('modalAlterarSenha');
+            modal.style.display = 'flex';
+        }
+
+        function fecharModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // Fechar modal ao clicar fora
+        document.getElementById('modalEditarUsuario').addEventListener('click', function(e) {
+            if (e.target === this) fecharModal('modalEditarUsuario');
+        });
+        document.getElementById('modalAlterarSenha').addEventListener('click', function(e) {
+            if (e.target === this) fecharModal('modalAlterarSenha');
+        });
+    </script>
+
     <!-- Theme Manager Script -->
     <script src="js/theme-manager.js"></script>
+    <script src="js/app-mobile.js"></script>
 </body>
 </html>
 

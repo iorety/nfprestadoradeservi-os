@@ -44,7 +44,7 @@ function classe_status_publico($status) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Consultar Protocolo - Solicitação de Serviços Nova⚡Fase</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/app-mobile.css">
     <style>
         .public-page {
             max-width: 980px;
@@ -218,7 +218,7 @@ function classe_status_publico($status) {
     <div class="container">
         <header class="header">
             <div class="header-content">
-                <h1>Solicitação de Serviços Nova⚡Fase</h1>
+                <h1><div class="header-logo"><div class="header-logo-bg"><span class="header-logo-nf">NF</span></div><div class="header-logo-bolt">⚡</div><div class="header-logo-line"></div></div> <span class="title-nova">Nova</span><span class="title-fase">Fase</span></h1>
                 <div class="user-info">
                     <a href="iluminacao_publica.php" class="theme-toggle">Abrir chamado público</a>
                     <a href="login_local.php" class="theme-toggle">Entrar</a>
@@ -323,5 +323,6 @@ function classe_status_publico($status) {
     </div>
 
     <script src="js/theme-manager.js"></script>
+    <script src="js/app-mobile.js"></script>
 </body>
 </html>

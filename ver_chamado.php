@@ -1,5 +1,6 @@
 <?php
 require_once 'includes/auth_local.php';
+require_once 'includes/notificacoes_whatsapp_clientes.php';
 
 verificar_login();
 
@@ -38,6 +39,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao'])) {
         if (atualizar_status_chamado($chamado_id, $novo_status)) {
             $sucesso = "Status atualizado com sucesso!";
             $chamado = obter_chamado($chamado_id);
+            
+            // Notificar cliente via WhatsApp (se for chamado público)
+            try {
+                if (!empty($chamado['solicitante_publico']['telefone'])) {
+                    $tel = $chamado['solicitante_publico']['telefone'];
+                    $nome = $chamado['solicitante_publico']['nome'] ?? 'Cliente';
+                    $tipo_msg = ($novo_status === 'resolvido' || $novo_status === 'fechado') ? 'concluido' : 'aceite';
+                    $msg = construir_mensagem_notificacao($tipo_msg, [
+                        'protocolo' => $chamado_id,
+                        'prestador_nome' => $_SESSION['usuario_nome'] ?? 'Equipe'
+                    ]);
+                    enviar_notificacao_whatsapp_cliente($tel, $msg, $nome, $chamado_id);
+                }
+            } catch (\Throwable $e) {
+                error_log('Erro notificação status change: ' . $e->getMessage());
+            }
         } else {
             $erro = "Erro ao atualizar status.";
         }
@@ -66,9 +83,13 @@ $comentarios = obter_comentarios($chamado_id);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
     <title>Chamado #<?php echo $chamado_id; ?></title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/app-mobile.css">
     <style>
         .detail-caption {
             margin-top: 8px;
@@ -138,11 +159,11 @@ $comentarios = obter_comentarios($chamado_id);
         }
     </style>
 </head>
-<body>
+<body data-user-type="<?php echo htmlspecialchars($_SESSION['usuario_tipo'] ?? 'usuario'); ?>">
     <div class="container">
         <header class="header">
             <div class="header-content">
-                <h1>📋 Solicitação de Serviços Nova⚡Fase</h1>
+                <h1><div class="header-logo"><div class="header-logo-bg"><span class="header-logo-nf">NF</span></div><div class="header-logo-bolt">⚡</div><div class="header-logo-line"></div></div> <span class="title-nova">Nova</span><span class="title-fase">Fase</span></h1>
                 <div class="user-info">
                     <span><?php echo htmlspecialchars($usuario_nome); ?></span>
                     <a href="logout_local.php" class="btn-logout">Sair</a>
@@ -428,6 +449,8 @@ $comentarios = obter_comentarios($chamado_id);
             document.getElementById('comentarios-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
     </script>
+    <script src="js/pwa-install.js"></script>
+    <script src="js/app-mobile.js"></script>
 </body>
 </html>
 

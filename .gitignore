@@ -1,11 +1,16 @@
 # ─── Sistema de Chamados — .gitignore ───
 
+# Arquivo de ambiente (NUNCA versionar!)
+.env
+
 # Dados dinâmicos (não versionar dados de produção/teste)
 data/chamados.json
 data/notificacoes_prestadores.json
 data/notificacoes_celular_historico.json
 data/alertas_equipamentos.json
 data/backup_reset_*
+data/usuarios.json
+data/configuracoes.json
 
 # Logs
 logs/*.log
@@ -16,6 +21,9 @@ teste_notificacoes_whatsapp.php
 
 # Scripts de empacotamento (só úteis localmente)
 empacotar_producao.ps1
+subir-para-hostinger.ps1
+subir-para-vps.ps1
+deploy-vps.sh
 sistema_chamados_producao.zip
 sistema_chamados_hostinger.zip
 

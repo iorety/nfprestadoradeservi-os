@@ -1,0 +1,32 @@
+[
+    {
+        "timestamp": "2026-04-12 15:13:17",
+        "numero": "66984200403",
+        "mensagem": "✅ *Solicitação Registrada!*\n\nProtocolo: 998467\nEndereço: Avenida Principal, 245\nDescrição: Po",
+        "tipo": "criacao",
+        "sucesso": 1,
+        "message_id": null,
+        "erro": null,
+        "tentativas": 1
+    },
+    {
+        "timestamp": "2026-04-12 15:16:23",
+        "numero": "66984200403",
+        "mensagem": "✅ *Solicitação Registrada!*\n\nProtocolo: 492000\nEndereço: Avenida Principal, 245\nDescrição: Po",
+        "tipo": "criacao",
+        "sucesso": 1,
+        "message_id": null,
+        "erro": null,
+        "tentativas": 1
+    },
+    {
+        "timestamp": "2026-04-12 15:16:54",
+        "numero": "66984200403",
+        "mensagem": "✅ *Solicitação Registrada!*\n\nProtocolo: 501922\nEndereço: Avenida Principal, 245\nDescrição: Po",
+        "tipo": "criacao",
+        "sucesso": 1,
+        "message_id": null,
+        "erro": null,
+        "tentativas": 1
+    }
+]

@@ -200,7 +200,7 @@ $logs_notificacao = array_slice($logs_notificacao, 0, 50);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Histórico de Notificações por Celular</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/app-mobile.css">
     <style>
         body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
         .container { max-width: 1200px; margin: 20px auto; background: white; padding: 30px; border-radius: 10px; }
@@ -275,7 +275,7 @@ $logs_notificacao = array_slice($logs_notificacao, 0, 50);
         }
     </style>
 </head>
-<body>
+<body data-user-type="<?php echo htmlspecialchars($_SESSION['usuario_tipo'] ?? 'admin'); ?>">
 <div class="container">
     <a href="admin_local.php" class="back-link">← Voltar para Admin</a>
     
@@ -569,6 +569,7 @@ $logs_notificacao = array_slice($logs_notificacao, 0, 50);
     </div>
 </div>
 <script src="js/theme-manager.js"></script>
+<script src="js/app-mobile.js"></script>
 </body>
 </html>
 

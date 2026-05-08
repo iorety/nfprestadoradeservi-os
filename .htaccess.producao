@@ -26,10 +26,20 @@ RewriteCond %{QUERY_STRING} debug=1 [NC]
 RewriteRule ^ - [F,L]
 
 # ─── 3. Bloquear acesso direto a arquivos sensíveis ─────────────────────────
-<FilesMatch "\.(json|bat|sh|md|txt|log)$">
+<FilesMatch "\.(json|bat|sh|ps1|md|txt|log|env)$">
     Order allow,deny
     Deny from all
 </FilesMatch>
+
+# Bloquear .env explicitamente (com ou sem extensão)
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+<Files ".env.example">
+    Order allow,deny
+    Deny from all
+</Files>
 
 # ─── 4. Bloquear acesso à pasta data/ e includes/ ───────────────────────────
 RewriteRule ^data/ - [F,L]

@@ -8,18 +8,12 @@ if (isset($_SESSION['usuario_id'])) {
 }
 
 $erro = '';
-$mostrar_usuarios_teste = false;
 $csrf_token = obter_csrf_token();
 
 $max_tentativas_login = 5;
 $bloqueio_login_segundos = 900;
 $agora_login = time();
 $bloqueado_ate = intval($_SESSION['login_lock_until'] ?? 0);
-
-$app_env = strtolower((string)getenv('APP_ENV'));
-if (in_array($app_env, ['local', 'dev', 'development', 'debug'], true)) {
-    $mostrar_usuarios_teste = true;
-}
 
 if ($bloqueado_ate > $agora_login) {
     $restante = $bloqueado_ate - $agora_login;
@@ -69,9 +63,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Nova Fase">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
     <title>Login - Solicitação de Serviços Nova⚡Fase</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/app-mobile.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -115,28 +115,77 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .login-header .logo {
-            width: 80px;
-            height: 80px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            position: relative;
+            margin: 0 auto 20px;
+            animation: logoFloat 4s ease-in-out infinite;
+        }
+
+        .logo-hex {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .logo-hex svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 8px 24px rgba(99, 102, 241, 0.25));
+        }
+
+        .logo-hex-icon {
+            position: absolute;
+            inset: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 32px;
-            backdrop-filter: blur(10px);
+            z-index: 2;
+        }
+
+        .logo-hex-icon i {
+            font-size: 36px;
+            color: #fbbf24;
+            filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.4));
+        }
+
+        .logo-hex-ring {
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: rgba(99, 102, 241, 0.4);
+            border-right-color: rgba(251, 191, 36, 0.3);
+            animation: ringRotate 8s linear infinite;
+        }
+
+        @keyframes ringRotate {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
         }
 
         .login-header h1 {
-            font-size: 28px;
-            font-weight: 600;
-            margin-bottom: 8px;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .login-header h1 .accent {
+            color: #fbbf24;
+            font-weight: 800;
         }
 
         .login-header p {
-            opacity: 0.9;
-            font-size: 16px;
+            font-size: 13px;
+            color: #a1a1aa;
             font-weight: 400;
+            letter-spacing: 1px;
         }
 
         .login-form {
@@ -244,6 +293,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             color: #f4f4f5;
         }
 
+        .form-group input[type="password"],
+        .form-group input.password-visible {
+            padding-right: 54px;
+        }
+
         .form-group input:focus {
             outline: none;
             border-color: #a1a1aa;
@@ -256,55 +310,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             border-color: #52525b;
         }
 
+        .password-wrapper {
+            position: relative;
+        }
+
         .password-toggle {
             position: absolute;
-            right: 16px;
-            top: 44px;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
             background: none;
             border: none;
             color: #a1a1aa;
             cursor: pointer;
-            padding: 4px;
-            border-radius: 4px;
-            transition: color 0.2s;
-        }
-
-        .password-toggle:hover {
-            color: #e4e4e7;
-        }
-
-        .form-options {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-        }
-
-        .remember-me {
+            width: 44px;
+            height: 44px;
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 14px;
-            color: #d4d4d8;
+            justify-content: center;
+            border-radius: 8px;
+            transition: color 0.2s, background 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            font-size: 18px;
         }
 
-        .remember-me input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            accent-color: #e4e4e7;
-        }
-
-        .forgot-password {
-            font-size: 14px;
+        .password-toggle:hover,
+        .password-toggle:active {
             color: #e4e4e7;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .forgot-password:hover {
-            color: #ffffff;
-            text-decoration: underline;
+            background: rgba(255, 255, 255, 0.06);
         }
 
         .login-btn {
@@ -358,24 +392,54 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             line-height: 1.5;
         }
 
+        @keyframes led-shine {
+            0%, 100% { box-shadow: 0 0 25px rgba(251,191,36,0.35), 0 4px 20px rgba(217,119,6,0.4); }
+            50% { box-shadow: 0 0 40px rgba(251,191,36,0.5), 0 4px 25px rgba(217,119,6,0.55), 0 0 80px rgba(251,191,36,0.15); }
+        }
+
         .public-entry-btn {
             display: inline-flex;
             width: 100%;
+            max-width: 420px;
             justify-content: center;
             align-items: center;
-            gap: 10px;
-            padding: 14px 16px;
-            border-radius: 12px;
-            background: #fff7ed;
-            color: #9a3412;
+            gap: 12px;
+            padding: 20px 30px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #fde68a, #fbbf24, #f59e0b, #d97706);
+            color: #451a03;
             text-decoration: none;
-            font-weight: 700;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 0.3px;
+            border: none;
+            cursor: pointer;
+            transition: all .3s ease;
+            box-shadow: 0 0 25px rgba(251,191,36,0.35), 0 4px 20px rgba(217,119,6,0.4);
+            animation: led-shine 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .public-entry-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.3) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .public-entry-btn i {
+            font-size: 22px;
+            filter: drop-shadow(0 0 6px rgba(69,26,3,0.3));
         }
 
         .public-entry-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 50px rgba(251,191,36,0.6), 0 0 80px rgba(245,158,11,0.2);
         }
 
         .public-entry-links {
@@ -547,24 +611,71 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         @media (max-width: 480px) {
-            .login-container {
-                margin: 20px;
-                max-width: none;
+            body {
+                padding: 10px;
             }
 
-            .login-header,
+            .login-container {
+                margin: 0;
+                max-width: none;
+                border-radius: 12px;
+            }
+
+            .login-header {
+                padding: 28px 20px 22px;
+            }
+
             .login-form {
-                padding: 30px 24px;
+                padding: 28px 20px;
             }
 
             .login-header h1 {
-                font-size: 24px;
+                font-size: 22px;
             }
 
-            .form-options {
-                flex-direction: column;
-                gap: 16px;
-                align-items: flex-start;
+            .login-header .logo {
+                width: 76px;
+                height: 76px;
+                margin-bottom: 14px;
+            }
+
+            .logo-hex-icon i {
+                font-size: 28px;
+            }
+
+            .logo-hex-ring {
+                inset: -4px;
+            }
+
+            .form-group input {
+                padding: 14px 16px;
+                font-size: 16px;
+                border-radius: 10px;
+            }
+
+            .form-group input[type="password"],
+            .form-group input.password-visible {
+                padding-right: 50px;
+            }
+
+            .form-group label {
+                font-size: 13px;
+                margin-bottom: 6px;
+            }
+
+            .login-btn {
+                padding: 14px;
+                font-size: 15px;
+                border-radius: 10px;
+            }
+
+            .access-tab-buttons {
+                gap: 8px;
+            }
+
+            .access-tab-btn {
+                padding: 10px 8px;
+                font-size: 12px;
             }
         }
 
@@ -602,13 +713,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </style>
 </head>
 <body>
+    <style>
+    .portal-back-btn {
+        position: fixed; top: 14px; left: 14px;
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 7px 15px;
+        background: rgba(10,10,10,0.55);
+        border: 1px solid rgba(255,215,0,0.28);
+        border-radius: 22px;
+        color: rgba(255,215,0,0.88);
+        text-decoration: none;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 12px; font-weight: 600; letter-spacing: .3px;
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        z-index: 9999;
+        transition: all .25s ease;
+    }
+    .portal-back-btn:hover {
+        background: rgba(255,215,0,0.12);
+        border-color: rgba(255,215,0,.55);
+        color: #FFD700;
+        text-decoration: none;
+        transform: translateX(-3px);
+    }
+    </style>
+    <a href="../" class="portal-back-btn" title="Voltar ao Portal Grupo N⚡F">&#8592;&nbsp;Portal</a>
+
     <div class="login-container">
         <div class="login-header">
             <div class="logo">
-                <i class="fas fa-tools"></i>
+                <div class="logo-hex">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#1e1b4b"/>
+                                <stop offset="50%" style="stop-color:#312e81"/>
+                                <stop offset="100%" style="stop-color:#1e1b4b"/>
+                            </linearGradient>
+                            <linearGradient id="hexStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6366f1;stop-opacity:0.6"/>
+                                <stop offset="50%" style="stop-color:#fbbf24;stop-opacity:0.8"/>
+                                <stop offset="100%" style="stop-color:#6366f1;stop-opacity:0.4"/>
+                            </linearGradient>
+                        </defs>
+                        <polygon points="50,3 93,25 93,75 50,97 7,75 7,25" fill="url(#hexGrad)" stroke="url(#hexStroke)" stroke-width="2"/>
+                        <polygon points="50,12 84,30 84,70 50,88 16,70 16,30" fill="none" stroke="rgba(99,102,241,0.15)" stroke-width="1"/>
+                    </svg>
+                </div>
+                <div class="logo-hex-icon"><i class="fas fa-bolt"></i></div>
+                <div class="logo-hex-ring"></div>
             </div>
-            <h1>Solicitação de Serviços Nova⚡Fase</h1>
-            <p>Gerencie seus serviços com eficiência</p>
+            <h1>Nova<span class="accent">⚡</span>Fase</h1>
+            <p>Solicitação de Serviços</p>
         </div>
 
         <div class="login-form">
@@ -628,108 +784,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
 
             <section class="access-panel" id="tab-cadastrado">
-                <div class="access-info-box">
-                    <h3>Informações para usuário cadastrado</h3>
-                    <ul>
-                        <li>Use email e senha já cadastrados no sistema.</li>
-                        <li>Clientes, prestadores e administradores entram por esta aba.</li>
-                        <li>Após login, você acessa sua área completa de chamados.</li>
-                    </ul>
-                </div>
-
-                <form method="POST" id="loginForm">
+                <form method="POST" id="loginForm" autocomplete="off">
                     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8'); ?>">
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required autofocus placeholder="seu@email.com">
+                        <input type="email" id="email" name="email" required autofocus placeholder="seu@email.com" autocomplete="off">
                     </div>
 
                     <div class="form-group">
                         <label for="senha">Senha</label>
-                        <input type="password" id="senha" name="senha" required placeholder="Digite sua senha">
-                        <button type="button" class="password-toggle" id="togglePassword" title="Mostrar senha">
-                            <i class="fas fa-eye"></i>
-                        </button>
-                    </div>
-
-                    <div class="form-options">
-                        <label class="remember-me">
-                            <input type="checkbox" id="remember" name="remember">
-                            Lembrar de mim
-                        </label>
-                        <a href="#" class="forgot-password" onclick="alert('Funcionalidade em desenvolvimento')">Esqueceu a senha?</a>
+                        <div class="password-wrapper">
+                            <input type="password" id="senha" name="senha" required placeholder="Digite sua senha" autocomplete="new-password">
+                            <button type="button" class="password-toggle" id="togglePassword" title="Mostrar senha" aria-label="Mostrar ou ocultar senha">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <button type="submit" class="login-btn" id="loginBtn">
                         <span class="btn-text">Entrar</span>
                     </button>
                 </form>
-
-                <?php if ($mostrar_usuarios_teste): ?>
-                    <div class="divider">
-                        <span>Usuários de Teste</span>
-                    </div>
-
-                    <div class="test-users">
-                        <h4><i class="fas fa-users"></i> Credenciais para Teste</h4>
-                        <div class="user-list">
-                            <div class="user-item">
-                                <span>admin@local.com / admin123</span>
-                                <span class="user-role admin">Admin</span>
-                            </div>
-                            <div class="user-item">
-                                <span>joao@local.com / joao123</span>
-                                <span class="user-role">Cliente</span>
-                            </div>
-                            <div class="user-item">
-                                <span>maria@local.com / maria123</span>
-                                <span class="user-role">Cliente</span>
-                            </div>
-                            <div class="user-item">
-                                <span>joao.tecnico@local.com / joao123</span>
-                                <span class="user-role provider">Prestador</span>
-                            </div>
-                            <div class="user-item">
-                                <span>maria.servicos@local.com / maria123</span>
-                                <span class="user-role provider">Prestador</span>
-                            </div>
-                            <div class="user-item">
-                                <span>carlos.construcao@local.com / carlos123</span>
-                                <span class="user-role provider">Prestador</span>
-                            </div>
-                        </div>
-                    </div>
-                <?php endif; ?>
             </section>
 
             <section class="access-panel" id="tab-publico">
-                <div class="access-info-box">
-                    <h3>Informações para acesso público</h3>
-                    <ul>
-                        <li>Não precisa ter conta para abrir chamado de iluminação pública.</li>
-                        <li>Você informa nome, telefone, endereço, rua e ponto do problema.</li>
-                        <li>Depois, acompanhe usando protocolo + telefone cadastrado.</li>
-                    </ul>
-                </div>
-
-                <div class="public-entry">
-                    <h3>Iluminação pública sem login</h3>
-                    <p>Use os botões abaixo para abrir uma solicitação pública ou acompanhar o andamento pelo protocolo.</p>
-                    <div class="public-entry-links">
-                        <a href="iluminacao_publica.php#cadastro-chamado" class="public-entry-btn">
-                            <i class="fas fa-lightbulb"></i>
-                            Solicitar manutenção em iluminação pública
-                        </a>
-                        <a href="consulta_protocolo_publico.php" class="public-entry-btn">
-                            <i class="fas fa-search-location"></i>
-                            Consultar protocolo público
-                        </a>
-                    </div>
-                    <div class="public-tab-actions">
-                        <button type="button" class="switch-tab-link" data-tab-target="cadastrado">
-                            Tenho cadastro e quero entrar
-                        </button>
-                    </div>
+                <div class="public-entry" style="text-align:center; padding:30px 20px;">
+                    <a href="iluminacao_publica.php" class="public-entry-btn">
+                        <i class="fas fa-lightbulb"></i>
+                        Solicitar Reparo de Iluminação Pública
+                    </a>
                 </div>
             </section>
         </div>
@@ -761,21 +844,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         });
 
         // Toggle password visibility
-        document.getElementById('togglePassword').addEventListener('click', function() {
+        document.getElementById('togglePassword').addEventListener('click', function(e) {
+            e.preventDefault();
             const passwordInput = document.getElementById('senha');
             const icon = this.querySelector('i');
 
             if (passwordInput.type === 'password') {
                 passwordInput.type = 'text';
+                passwordInput.classList.add('password-visible');
                 icon.classList.remove('fa-eye');
                 icon.classList.add('fa-eye-slash');
                 this.title = 'Ocultar senha';
             } else {
                 passwordInput.type = 'password';
+                passwordInput.classList.remove('password-visible');
                 icon.classList.remove('fa-eye-slash');
                 icon.classList.add('fa-eye');
                 this.title = 'Mostrar senha';
             }
+            passwordInput.focus();
         });
 
         // Form validation and loading state
@@ -799,36 +886,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             btn.innerHTML = '<span class="loading">Entrando...</span>';
         });
 
-        // Remember me functionality
+        // Clear any previously saved login data from localStorage
         document.addEventListener('DOMContentLoaded', function() {
-            const rememberCheckbox = document.getElementById('remember');
-            const emailInput = document.getElementById('email');
+            localStorage.removeItem('rememberedEmail');
+            localStorage.removeItem('rememberedPassword');
 
-            // Load saved email if exists
-            const savedEmail = localStorage.getItem('rememberedEmail');
-            if (savedEmail) {
-                emailInput.value = savedEmail;
-                rememberCheckbox.checked = true;
-            }
-
-            // Save email when form is submitted
-            document.getElementById('loginForm').addEventListener('submit', function() {
-                if (rememberCheckbox.checked) {
-                    localStorage.setItem('rememberedEmail', emailInput.value);
-                } else {
-                    localStorage.removeItem('rememberedEmail');
-                }
-            });
+            // Clear any browser-autofilled values after a short delay
+            setTimeout(function() {
+                const emailInput = document.getElementById('email');
+                const senhaInput = document.getElementById('senha');
+                if (emailInput && !emailInput.dataset.userTyped) emailInput.value = '';
+                if (senhaInput && !senhaInput.dataset.userTyped) senhaInput.value = '';
+            }, 100);
         });
 
-        // Enhanced UX features
-        document.querySelectorAll('input').forEach(input => {
-            input.addEventListener('focus', function() {
-                this.parentElement.classList.add('focused');
-            });
-
-            input.addEventListener('blur', function() {
-                this.parentElement.classList.remove('focused');
+        // Track user interaction to not clear typed values
+        document.querySelectorAll('#email, #senha').forEach(function(input) {
+            input.addEventListener('input', function() {
+                this.dataset.userTyped = 'true';
             });
         });
 
@@ -839,6 +914,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         });
     </script>
+    <script src="js/pwa-install.js"></script>
+    <script src="js/app-mobile.js"></script>
 </body>
 </html>
 

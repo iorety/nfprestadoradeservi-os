@@ -406,9 +406,15 @@ $url_sla_concluido = url_index_com_filtros($estado_filtros, ['sla' => 'concluido
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Nova Fase">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
     <title>Solicitação de Serviços Nova⚡Fase</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/app-mobile.css">
     <style>
         .password-modal {
             display: none;
@@ -501,13 +507,13 @@ $url_sla_concluido = url_index_com_filtros($estado_filtros, ['sla' => 'concluido
         }
     </style>
 </head>
-<body>
+<body data-user-type="<?php echo htmlspecialchars($_SESSION['usuario_tipo'] ?? 'usuario'); ?>">
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
     <div class="container">
         <!-- Header -->
         <header class="header" role="banner">
             <div class="header-content">
-                <h1>Solicitação de Serviços Nova⚡Fase</h1>
+                <h1><div class="header-logo"><div class="header-logo-bg"><span class="header-logo-nf">NF</span></div><div class="header-logo-bolt">⚡</div><div class="header-logo-line"></div></div> <span class="title-nova">Nova</span><span class="title-fase">Fase</span></h1>
                 <nav class="user-info" role="navigation" aria-label="Menu do usuário">
                     <span class="user-name" aria-label="Usuário logado: <?php echo htmlspecialchars($usuario_nome); ?>">
                         👤 <?php echo htmlspecialchars($usuario_nome); ?>
@@ -551,6 +557,18 @@ $url_sla_concluido = url_index_com_filtros($estado_filtros, ['sla' => 'concluido
                             </a>
                             <a href="notificacoes_celular_admin.php" class="quick-action-btn" data-tooltip="Acompanhar histórico e status das notificações de celular">
                                 📱 Notificações
+                            </a>
+                            <a href="relatorios_avancados.php" class="quick-action-btn" data-tooltip="Relatórios com gráficos, filtros por período e exportação CSV/PDF">
+                                📊 Relatórios
+                            </a>
+                            <a href="gestao_equipes.php" class="quick-action-btn" data-tooltip="Gestão de equipes, atribuição de chamados e controle de SLA">
+                                👥 Equipes
+                            </a>
+                            <a href="agenda_manutencao.php" class="quick-action-btn" data-tooltip="Calendário de manutenções preventivas e programadas">
+                                📅 Agenda
+                            </a>
+                            <a href="painel_publico.php" class="quick-action-btn" data-tooltip="Painel público com status dos serviços em tempo real">
+                                🌐 Painel Público
                             </a>
                         <?php endif; ?>
                         <?php if (eh_prestador()): ?>
@@ -1096,6 +1114,8 @@ $url_sla_concluido = url_index_com_filtros($estado_filtros, ['sla' => 'concluido
             showInfo('Use os filtros laterais para encontrar chamados específicos. Clique nos cards para ver detalhes completos.');
         }
     </script>
+    <script src="js/pwa-install.js"></script>
+    <script src="js/app-mobile.js"></script>
 </body>
 </html>
 

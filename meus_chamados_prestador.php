@@ -1,5 +1,7 @@
 ﻿<?php
 require_once 'includes/auth_local.php';
+require_once 'includes/notificacoes_publico.php';
+require_once 'includes/notificacoes_whatsapp_clientes.php';
 
 verificar_login();
 
@@ -38,6 +40,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $notificacao_id = intval($_POST['notificacao_id']);
         if (aceitar_chamado_prestador($notificacao_id, $prestador_id)) {
             $sucesso = "✅ Chamado aceito! Você pode agora iniciá-lo.";
+            
+            // Notificar cliente via WhatsApp
+            try {
+                $notifs = carregar_notificacoes_prestadores();
+                $chamado_id_aceito = null;
+                foreach ($notifs as $n) {
+                    if (intval($n['id'] ?? 0) === $notificacao_id) {
+                        $chamado_id_aceito = intval($n['chamado_id'] ?? 0);
+                        break;
+                    }
+                }
+                if ($chamado_id_aceito) {
+                    $chamado_aceito = obter_chamado($chamado_id_aceito);
+                    if ($chamado_aceito && !empty($chamado_aceito['solicitante_publico']['telefone'])) {
+                        $tel = $chamado_aceito['solicitante_publico']['telefone'];
+                        $nome = $chamado_aceito['solicitante_publico']['nome'] ?? 'Cliente';
+                        $msg = construir_mensagem_notificacao('aceite', [
+                            'protocolo' => $chamado_id_aceito,
+                            'prestador_nome' => $_SESSION['usuario_nome'] ?? 'Profissional'
+                        ]);
+                        enviar_notificacao_whatsapp_cliente($tel, $msg, $nome, $chamado_id_aceito);
+                    }
+                }
+            } catch (\Throwable $e) {
+                error_log('Erro notificação aceite prestador: ' . $e->getMessage());
+            }
         } else {
             $erro = "Erro ao aceitar chamado.";
         }
@@ -106,6 +134,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (adicionar_fotos_antes_depois($chamado_id, $foto_antes, $foto_depois)) {
                 if (finalizar_chamado_prestador($chamado_id, $prestador_id)) {
                     $sucesso = "✅ Serviço finalizado e fotos comprimidas/anexadas com sucesso!";
+                    
+                    // Notificar cliente via WhatsApp
+                    try {
+                        $chamado_final = obter_chamado($chamado_id);
+                        if ($chamado_final && !empty($chamado_final['solicitante_publico']['telefone'])) {
+                            $tel = $chamado_final['solicitante_publico']['telefone'];
+                            $nome = $chamado_final['solicitante_publico']['nome'] ?? 'Cliente';
+                            $msg = construir_mensagem_notificacao('concluido', [
+                                'protocolo' => $chamado_id
+                            ]);
+                            enviar_notificacao_whatsapp_cliente($tel, $msg, $nome, $chamado_id);
+                        }
+                    } catch (\Throwable $e) {
+                        error_log('Erro notificação finalização prestador: ' . $e->getMessage());
+                    }
                 } else {
                     $erro = "Erro ao finalizar chamado.";
                 }
@@ -144,10 +187,13 @@ $meus_chamados = obter_chamados_prestador($prestador_id);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
     <title>Meus Chamados - Prestador</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dark-mode.css">
-    <link rel="stylesheet" href="css/notificacoes_realtime.css">
+    <link rel="stylesheet" href="css/app-mobile.css">
     <link rel="stylesheet" href="css/melhorias-notificacoes.css">
     <style>
         .container-prestador {
@@ -656,9 +702,121 @@ $meus_chamados = obter_chamados_prestador($prestador_id);
             color: #e5e7eb;
             border: 1px solid rgba(129, 140, 248, 0.25);
         }
+
+        /* === Mobile Responsivo === */
+        @media (max-width: 768px) {
+            .container-prestador {
+                padding: 12px 8px;
+            }
+
+            .notificacoes-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .notificacao-card {
+                padding: 14px;
+            }
+
+            .foto-grupo {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .preview-container {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .modal-content {
+                padding: 16px;
+                width: 95%;
+                max-height: 90vh;
+            }
+
+            .modal-header h2 {
+                font-size: 18px;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .modal-actions button {
+                min-height: 48px;
+                font-size: 14px;
+            }
+
+            .imagens-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 8px;
+            }
+
+            .nav-buttons {
+                flex-wrap: wrap;
+            }
+
+            .nav-buttons a,
+            .nav-buttons button {
+                flex: 1 1 auto;
+                min-height: 44px;
+                text-align: center;
+                font-size: 13px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn-aceitar,
+            .btn-recusar {
+                min-height: 48px;
+                font-size: 15px;
+            }
+
+            .chamado-card {
+                padding: 14px;
+            }
+
+            .detalhe-item {
+                padding: 10px;
+            }
+
+            .detalhe-label {
+                font-size: 12px;
+            }
+
+            .detalhe-valor {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .foto-input {
+                padding: 12px;
+                font-size: 13px;
+            }
+
+            .form-fotos {
+                padding: 12px;
+            }
+
+            .password-input-wrap input {
+                padding-right: 40px;
+            }
+
+            .password-toggle {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+                right: 6px;
+            }
+        }
     </style>
 </head>
 <body data-prestador-id="<?php echo $prestador_id; ?>"
+    data-user-type="<?php echo htmlspecialchars($_SESSION['usuario_tipo'] ?? 'prestador'); ?>"
     data-texto-obrigatorio="Você DEVE anexar ambas as fotos (ANTES e DEPOIS) para finalizar o serviço!"
     data-texto-confirmar="Tem certeza que deseja recusar este chamado?"
 >
@@ -730,7 +888,7 @@ $meus_chamados = obter_chamados_prestador($prestador_id);
     <div class="container">
         <header class="header">
             <div class="header-content">
-                <h1>📋 Solicitação de Serviços Nova⚡Fase</h1>
+                <h1><div class="header-logo"><div class="header-logo-bg"><span class="header-logo-nf">NF</span></div><div class="header-logo-bolt">⚡</div><div class="header-logo-line"></div></div> <span class="title-nova">Nova</span><span class="title-fase">Fase</span></h1>
                 <div class="user-info">
                     <span><?php echo htmlspecialchars($usuario_nome); ?> (Prestador)</span>
                     <a href="logout_local.php" class="btn-logout">Sair</a>
@@ -1193,6 +1351,8 @@ $meus_chamados = obter_chamados_prestador($prestador_id);
             }
         }
     </script>
+    <script src="js/pwa-install.js"></script>
+    <script src="js/app-mobile.js"></script>
 </body>
 </html>
 

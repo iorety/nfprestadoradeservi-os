@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Grupo NF — Soluções em Climatização, Energia Solar, Elétrica e Manutenção Industrial em Mato Grosso.">
+<title>NF Soluções em Serviços</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --blue:    #1b6b9e;
+  --blue-d:  #0d4f7a;
+  --blue-l:  #e8f4fd;
+  --gold:    #FFD700;
+  --gold-d:  #c9a200;
+  --green:   #25D366;
+  --gray:    #f5f7fa;
+  --text:    #1a1a2e;
+  --muted:   #6b7280;
+  --radius:  16px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text); background: #fff;
+  overflow-x: hidden;
+}
+a { text-decoration: none; }
+img { max-width: 100%; }
+
+/* ─── NAVBAR ─── */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 40px; height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(255,255,255,0);
+  border-bottom: 1px solid transparent;
+  transition: background .35s, border-color .35s, box-shadow .35s;
+}
+.navbar.scrolled {
+  background: rgba(255,255,255,.97);
+  border-color: #eee;
+  box-shadow: 0 4px 24px rgba(0,0,0,.06);
+  backdrop-filter: blur(12px);
+}
+.nav-logo {
+  font-weight: 900; font-size: 1.25rem; color: #fff; letter-spacing: -.5px;
+  display: flex; align-items: center; gap: 8px; transition: color .35s;
+}
+.navbar.scrolled .nav-logo { color: var(--blue-d); }
+.nav-logo .bolt { color: var(--gold); }
+.nav-links {
+  display: flex; align-items: center; gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,.8); font-size: .88rem; font-weight: 600;
+  transition: color .25s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; left: 0; bottom: -3px;
+  height: 2px; width: 0; background: var(--gold);
+  transition: width .25s;
+}
+.nav-links a:hover { color: #fff; }
+.nav-links a:hover::after { width: 100%; }
+.navbar.scrolled .nav-links a { color: var(--muted); }
+.navbar.scrolled .nav-links a:hover { color: var(--blue); }
+.nav-cta {
+  background: var(--gold); color: #000 !important; font-weight: 700 !important;
+  padding: 9px 22px; border-radius: 10px;
+  transition: transform .2s, box-shadow .2s !important;
+}
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,215,0,.35); }
+.nav-cta::after { display: none !important; }
+.nav-burger {
+  display: none; background: none; border: none; cursor: pointer;
+  color: #fff; font-size: 1.5rem; transition: color .35s;
+}
+.navbar.scrolled .nav-burger { color: var(--text); }
+.nav-mobile {
+  display: none; position: fixed; top: 68px; left: 0; right: 0;
+  background: #fff; padding: 20px 30px 30px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.12);
+  flex-direction: column; gap: 16px; z-index: 999;
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile a { color: var(--text); font-weight: 600; font-size: .95rem; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+.nav-mobile a:last-child { border: none; background: var(--gold); color: #000; text-align: center; border-radius: 10px; padding: 12px; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  background:
+    linear-gradient(160deg, #0a3d6b 0%, #1b6b9e 45%, #1e8fbf 75%, #2ba8d8 100%);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center;
+  padding: 72px 24px 40px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+/* Marca d'água */
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: url('assets/logo.png') center/contain no-repeat;
+  opacity: .08;
+  pointer-events: none;
+}
+/* Círculos decorativos */
+.hero-circle-1 {
+  position: absolute; width: 500px; height: 500px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.06);
+  top: -100px; right: -100px;
+}
+.hero-circle-2 {
+  position: absolute; width: 300px; height: 300px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.06);
+  bottom: -50px; left: -80px;
+}
+.hero-content { position: relative; z-index: 1; max-width: 760px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+  color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: 1.8px;
+  text-transform: uppercase; padding: 7px 20px; border-radius: 30px;
+  margin-bottom: 10px;
+}
+.hero-badge i { color: var(--gold); }
+.hero h1 {
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+  font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 14px;
+}
+.hero h1 em { color: var(--gold); font-style: normal; }
+.hero p {
+  color: rgba(255,255,255,.75); font-size: .93rem; line-height: 1.6;
+  max-width: 580px; margin: 0 auto 18px;
+}
+.hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-primary-hero {
+  background: var(--gold); color: #000; font-weight: 700;
+  padding: 12px 28px; border-radius: 12px; font-size: .9rem;
+  box-shadow: 0 8px 32px rgba(255,215,0,.3);
+  transition: all .3s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary-hero:hover { transform: translateY(-3px); box-shadow: 0 14px 42px rgba(255,215,0,.42); color: #000; }
+.btn-outline-hero {
+  background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.3);
+  color: #fff; font-weight: 600; padding: 12px 28px; border-radius: 12px;
+  font-size: .9rem; transition: all .3s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-outline-hero:hover { background: rgba(255,255,255,.2); color: #fff; }
+
+/* Stats */
+.hero-stats {
+  display: flex; gap: 36px; justify-content: center; margin-top: 24px;
+  flex-wrap: wrap; position: relative; z-index: 1;
+  border-top: 1px solid rgba(255,255,255,.12); padding-top: 20px;
+}
+.hero-stat-num { font-size: 1.9rem; font-weight: 900; color: var(--gold); line-height: 1; }
+.hero-stat-label { font-size: .7rem; color: rgba(255,255,255,.5); margin-top: 4px; letter-spacing: .5px; font-weight: 500; }
+
+/* Wave bottom */
+.hero-wave { display: block; margin-top: -1px; }
+
+/* ─── FAIXA ÁREAS ─── */
+.areas-bar {
+  background: var(--gold);
+  padding: 16px 40px;
+}
+.areas-inner { display: flex; justify-content: center; gap: 44px; flex-wrap: wrap; }
+.area-item {
+  display: flex; align-items: center; gap: 9px;
+  font-size: .875rem; font-weight: 700; color: #000;
+}
+.area-item i { font-size: 1rem; }
+
+/* ─── SEÇÃO GENÉRICA ─── */
+.section { padding: 96px 24px; }
+.section-inner { max-width: 1060px; margin: 0 auto; }
+.section-pill {
+  display: inline-block; background: var(--blue-l); color: var(--blue);
+  font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: 5px 16px; border-radius: 20px; margin-bottom: 14px;
+}
+.section-title { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 900; color: var(--text); margin-bottom: 14px; }
+.section-sub { color: var(--muted); max-width: 500px; line-height: 1.75; font-size: .95rem; }
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-header .section-sub { margin: 0 auto; }
+
+/* ─── SERVIÇOS ─── */
+.serv-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px;
+}
+.serv-card {
+  border: 1.5px solid #eaeef3; border-radius: var(--radius); padding: 32px 26px;
+  transition: all .35s; position: relative; overflow: hidden; background: #fff;
+}
+.serv-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--sc, var(--blue)); transform: scaleX(0); transition: transform .3s;
+  transform-origin: left;
+}
+.serv-card:hover { border-color: transparent; box-shadow: 0 16px 48px rgba(0,0,0,.09); transform: translateY(-5px); }
+.serv-card:hover::before { transform: scaleX(1); }
+.serv-icon {
+  width: 56px; height: 56px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 20px; flex-shrink: 0;
+}
+.serv-name { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.serv-desc { font-size: .83rem; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+.serv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.serv-tag {
+  font-size: .72rem; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+  background: var(--blue-l); color: var(--blue);
+}
+
+/* ─── POR QUE ESCOLHER ─── */
+.porq-section { background: var(--gray); }
+.porq-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+}
+.porq-card {
+  background: #fff; border-radius: var(--radius); padding: 28px 24px;
+  border: 1.5px solid #eaeef3; transition: all .3s;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.porq-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,.07); transform: translateY(-3px); }
+.porq-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: var(--blue-l); color: var(--blue);
+  display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+}
+.porq-title { font-size: .95rem; font-weight: 700; color: var(--text); }
+.porq-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+/* ─── CTA BAND ─── */
+.cta-band {
+  background: linear-gradient(135deg, var(--blue-d) 0%, var(--blue) 100%);
+  padding: 80px 24px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+.cta-band::after {
+  content: '';
+  position: absolute;
+  width: 380px; height: 380px;
+  left: 50%; top: 50%; transform: translate(-50%,-50%);
+  background: url('assets/logo.png') center/contain no-repeat;
+  opacity: .06;
+  pointer-events: none;
+}
+.cta-band-inner { position: relative; z-index: 1; }
+.cta-band h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 900; color: #fff; margin-bottom: 14px; }
+.cta-band p { color: rgba(255,255,255,.7); margin-bottom: 36px; font-size: 1rem; line-height: 1.7; }
+.cta-band-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-cta-wa {
+  background: var(--green); color: #fff; font-weight: 700;
+  padding: 15px 34px; border-radius: 12px; font-size: .95rem;
+  display: inline-flex; align-items: center; gap: 10px;
+  box-shadow: 0 8px 30px rgba(37,211,102,.3); transition: all .3s;
+}
+.btn-cta-wa:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(37,211,102,.45); color: #fff; }
+.btn-cta-sys {
+  background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.3);
+  color: #fff; font-weight: 600; padding: 15px 34px; border-radius: 12px;
+  font-size: .95rem; display: inline-flex; align-items: center; gap: 10px;
+  transition: all .3s;
+}
+.btn-cta-sys:hover { background: rgba(255,255,255,.22); color: #fff; }
+
+/* ─── SISTEMAS ─── */
+.sistemas-section { background: #fff; }
+.sis-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
+}
+.sis-card { cursor: default; }
+.sis-full-desc { font-size: .78rem; color: var(--muted); line-height: 1.65; margin-top: 10px; }
+.sis-features { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.sis-feature-tag {
+  font-size: .7rem; font-weight: 600; padding: 3px 9px; border-radius: 20px;
+  background: var(--blue-l); color: var(--blue);
+}
+.sis-card {
+  background: #fff; border: 1.5px solid #eaeef3; border-radius: var(--radius);
+  padding: 20px 22px; display: flex; align-items: center; gap: 16px;
+  text-decoration: none; color: var(--text); transition: all .3s;
+  position: relative; overflow: hidden;
+}
+.sis-card::after {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--sc, var(--blue)); transform: scaleY(0); transition: transform .3s;
+  transform-origin: top;
+}
+.sis-card:hover { border-color: rgba(0,0,0,.08); box-shadow: 0 10px 36px rgba(0,0,0,.08); transform: translateX(4px); color: var(--text); }
+.sis-card:hover::after { transform: scaleY(1); }
+.sis-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0; }
+.sis-name { font-weight: 700; font-size: .92rem; margin-bottom: 2px; }
+.sis-desc { font-size: .75rem; color: var(--muted); }
+.sis-arrow { margin-left: auto; color: #d1d5db; font-size: .9rem; transition: all .3s; flex-shrink: 0; }
+.sis-card:hover .sis-arrow { color: var(--sc, var(--blue)); transform: translateX(3px); }
+.sis-status {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: .7rem; font-weight: 600; color: #10b981;
+  background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.2);
+  padding: 2px 8px; border-radius: 20px; margin-top: 4px;
+}
+.sis-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #10b981; animation: statusPulse 2s ease-in-out infinite; }
+@keyframes statusPulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+
+/* ─── FOOTER ─── */
+.footer { background: #0f172a; color: rgba(255,255,255,.55); padding: 72px 24px 0; }
+.footer-grid {
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px;
+  max-width: 1060px; margin: 0 auto; padding-bottom: 56px;
+}
+.footer-logo { font-weight: 900; font-size: 1.4rem; color: #fff; margin-bottom: 14px; }
+.footer-logo .bolt { color: var(--gold); }
+.footer-desc { font-size: .83rem; line-height: 1.75; margin-bottom: 24px; }
+.footer-wa {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(37,211,102,.1); border: 1px solid rgba(37,211,102,.2);
+  color: var(--green); padding: 10px 20px; border-radius: 10px;
+  font-size: .82rem; font-weight: 600; transition: all .3s;
+}
+.footer-wa:hover { background: rgba(37,211,102,.18); transform: translateY(-2px); color: var(--green); }
+.footer-col-title { font-size: .72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; margin-bottom: 18px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { color: rgba(255,255,255,.45); font-size: .83rem; transition: color .2s; }
+.footer-links a:hover { color: #fff; }
+.footer-contact-item { display: flex; align-items: center; gap: 10px; font-size: .83rem; margin-bottom: 12px; }
+.footer-contact-item i { color: var(--gold); width: 16px; text-align: center; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.07);
+  padding: 20px 0; text-align: center; font-size: .75rem;
+  max-width: 1060px; margin: 0 auto;
+}
+
+/* ─── BOTÃO FLUTUANTE WHATSAPP ─── */
+.whatsapp-fab {
+  position: fixed; bottom: 28px; right: 28px; z-index: 900;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--green); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; box-shadow: 0 8px 28px rgba(37,211,102,.45);
+  transition: all .3s; animation: fabPulse 2.5s ease-in-out infinite;
+}
+.whatsapp-fab:hover { transform: scale(1.1); box-shadow: 0 12px 36px rgba(37,211,102,.6); color: #fff; }
+@keyframes fabPulse {
+  0%,100% { box-shadow: 0 8px 28px rgba(37,211,102,.45), 0 0 0 0 rgba(37,211,102,.3); }
+  50% { box-shadow: 0 8px 28px rgba(37,211,102,.45), 0 0 0 12px rgba(37,211,102,0); }
+}
+.whatsapp-fab-tooltip {
+  position: absolute; right: 70px; top: 50%; transform: translateY(-50%);
+  background: #0f172a; color: #fff; font-size: .78rem; font-weight: 600;
+  padding: 6px 14px; border-radius: 8px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.whatsapp-fab:hover .whatsapp-fab-tooltip { opacity: 1; }
+
+/* ─── ANIMAÇÕES SCROLL ─── */
+.fade-up {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.fade-up-delay-1 { transition-delay: .1s; }
+.fade-up-delay-2 { transition-delay: .2s; }
+.fade-up-delay-3 { transition-delay: .3s; }
+.fade-up-delay-4 { transition-delay: .4s; }
+
+/* ─── RESPONSIVO ─── */
+@media(max-width: 900px) {
+  .navbar { padding: 0 20px; }
+  .nav-links { display: none; }
+  .nav-burger { display: block; }
+  .hero { padding: 100px 20px 60px; }
+  .hero-stats { gap: 28px; padding-top: 28px; margin-top: 40px; }
+  .hero-stat-num { font-size: 1.8rem; }
+  .areas-bar { padding: 14px 20px; }
+  .areas-inner { gap: 20px; }
+  .section { padding: 64px 20px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+}
+@media(max-width: 600px) {
+  .hero h1 { font-size: 2.2rem; }
+  .hero-stats { gap: 20px; }
+  .hero-stat-num { font-size: 1.6rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .areas-inner { gap: 14px; }
+  .area-item { font-size: .78rem; }
+  .whatsapp-fab { bottom: 20px; right: 20px; width: 52px; height: 52px; font-size: 1.35rem; }
+}
+
+/* ─── PASTAS PORTFÓLIO ─── */
+.folder-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 20px;
+}
+.folder-card {
+  background: #fff; border-radius: 18px; overflow: hidden;
+  border: 1.5px solid #eaeef3; cursor: pointer;
+  transition: all .3s; box-shadow: 0 2px 12px rgba(0,0,0,.05);
+}
+.folder-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.1); border-color: transparent; }
+.folder-thumbs {
+  position: relative; height: 160px; background: #e8edf3; overflow: hidden;
+}
+.folder-thumbs .thumb {
+  position: absolute; width: 80%; height: 90%;
+  object-fit: cover; border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  transition: transform .3s;
+}
+.folder-thumbs .thumb-3 { left: 6%; top: 8%; transform: rotate(-6deg); z-index: 1; }
+.folder-thumbs .thumb-2 { left: 10%; top: 5%; transform: rotate(-2deg); z-index: 2; }
+.folder-thumbs .thumb-1 { left: 14%; top: 3%; transform: rotate(2deg); z-index: 3; }
+.folder-card:hover .thumb-3 { transform: rotate(-9deg) translateX(-6px); }
+.folder-card:hover .thumb-2 { transform: rotate(-3deg); }
+.folder-card:hover .thumb-1 { transform: rotate(4deg) translateX(6px); }
+.folder-thumbs-empty {
+  display: flex; align-items: center; justify-content: center;
+}
+.thumb-empty {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: rgba(0,0,0,.06); display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; color: rgba(0,0,0,.2);
+}
+.folder-info {
+  padding: 16px; display: flex; align-items: center; gap: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+.folder-icon {
+  width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1rem;
+}
+.folder-name { font-size: .88rem; font-weight: 700; color: var(--text); }
+.folder-count { font-size: .72rem; color: var(--muted); margin-top: 2px; }
+/* Modal de pasta */
+.folder-modal {
+  display: none; position: fixed; inset: 0; z-index: 1500;
+  background: rgba(0,0,0,.85); align-items: center; justify-content: center;
+  padding: 16px; backdrop-filter: blur(4px);
+}
+.folder-modal.open { display: flex; animation: fmIn .22s ease; }
+@keyframes fmIn { from { opacity:0; transform:scale(.97); } to { opacity:1; transform:scale(1); } }
+.folder-modal-box {
+  background: #0f172a; border-radius: 20px; width: 100%; max-width: 960px;
+  max-height: 92vh; display: flex; flex-direction: column;
+  box-shadow: 0 40px 100px rgba(0,0,0,.6); border: 1px solid #1e293b;
+}
+.folder-modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px; border-bottom: 1px solid #1e293b; flex-shrink: 0;
+}
+.folder-modal-title { font-weight: 800; font-size: 1rem; color: #e2e8f0; display:flex; align-items:center; gap:10px; }
+.folder-modal-count { font-size: .72rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; background: rgba(255,255,255,.07); color: #64748b; }
+.folder-modal-close {
+  width:36px; height:36px; border-radius:10px; background:rgba(255,255,255,.06);
+  border: 1px solid #2d3748; font-size: 1.1rem; cursor: pointer;
+  color: #94a3b8; line-height: 1; display:flex; align-items:center; justify-content:center;
+  transition: all .2s;
+}
+.folder-modal-close:hover { background:rgba(255,255,255,.12); color:#e2e8f0; }
+.folder-modal-scroll {
+  overflow-y: auto; padding: 20px 24px; flex: 1;
+  scrollbar-width: thin; scrollbar-color: #2d3748 transparent;
+}
+.folder-modal-scroll::-webkit-scrollbar { width: 6px; }
+.folder-modal-scroll::-webkit-scrollbar-track { background: transparent; }
+.folder-modal-scroll::-webkit-scrollbar-thumb { background: #2d3748; border-radius: 3px; }
+.folder-modal-grid {
+  columns: 3; column-gap: 12px;
+}
+.folder-modal-img {
+  break-inside: avoid; border-radius: 10px; overflow: hidden; cursor: pointer;
+  margin-bottom: 12px; position: relative; display: block;
+  transition: transform .25s, box-shadow .25s;
+}
+.folder-modal-img img { width: 100%; display: block; transition: transform .35s; }
+.folder-modal-img::after {
+  content: '\f00e'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; color: #fff;
+  background: rgba(0,0,0,0); transition: background .25s;
+  opacity: 0;
+}
+.folder-modal-img:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+.folder-modal-img:hover img { transform: scale(1.04); }
+.folder-modal-img:hover::after { background: rgba(0,0,0,.35); opacity: 1; }
+.folder-modal-empty {
+  text-align: center; padding: 56px 20px;
+  color: #475569; font-size: .9rem;
+}
+.folder-modal-empty i { font-size: 2.8rem; display: block; margin-bottom: 14px; opacity: .25; }
+@media(max-width:700px) { .folder-modal-grid { columns: 2; } }
+@media(max-width:420px) { .folder-modal-grid { columns: 1; } }
+@media(max-width:900px) { .folder-grid { grid-template-columns: repeat(2,1fr); } }
+@media(max-width:480px) { .folder-grid { grid-template-columns: repeat(2,1fr); gap: 12px; } .folder-thumbs { height: 120px; } }
+
+/* ─── GERENCIADOR DE ARQUIVOS ─── */
+/* Barra de ferramentas */
+.mgr-toolbar {
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:12px 16px; border-bottom:1px solid #1e293b; background:#0b1220;
+}
+.mgr-search {
+  flex:1; min-width:160px; position:relative;
+}
+.mgr-search input {
+  width:100%; box-sizing:border-box;
+  padding:9px 12px 9px 34px; font-size:.82rem;
+  background:#0f172a; border:1px solid #2d3748; border-radius:9px;
+  color:#e2e8f0; outline:none; transition:border-color .2s;
+}
+.mgr-search input::placeholder { color:#475569; }
+.mgr-search input:focus { border-color:#3b82f6; }
+.mgr-search i {
+  position:absolute; left:12px; top:50%; transform:translateY(-50%);
+  color:#475569; font-size:.85rem; pointer-events:none;
+}
+.mgr-tool-group { display:flex; gap:4px; background:#0f172a; border:1px solid #2d3748; border-radius:9px; padding:3px; }
+.mgr-tool-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:6px 11px; font-size:.76rem; font-weight:600;
+  background:transparent; border:none; border-radius:7px;
+  color:#94a3b8; cursor:pointer; transition:all .15s; white-space:nowrap;
+}
+.mgr-tool-btn:hover { color:#e2e8f0; background:rgba(255,255,255,.04); }
+.mgr-tool-btn.active { background:#3b82f6; color:#fff; }
+.mgr-sort-select {
+  padding:9px 12px; font-size:.8rem; font-weight:600;
+  background:#0f172a; border:1px solid #2d3748; border-radius:9px;
+  color:#cbd5e1; outline:none; cursor:pointer;
+}
+
+/* Barra de seleção em massa */
+.mgr-selbar {
+  display:none; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:10px 16px; background:rgba(59,130,246,.08); border-bottom:1px solid rgba(59,130,246,.25);
+  font-size:.82rem; color:#cbd5e1;
+}
+.mgr-selbar.show { display:flex; }
+.mgr-selbar .mgr-sel-info { font-weight:600; color:#60a5fa; }
+.mgr-selbar button {
+  margin-left:auto; display:inline-flex; align-items:center; gap:6px;
+  padding:7px 14px; font-size:.78rem; font-weight:700;
+  background:rgba(239,68,68,.15); border:1px solid #ef4444; color:#f87171;
+  border-radius:8px; cursor:pointer; transition:all .2s;
+}
+.mgr-selbar button:hover { background:#ef4444; color:#fff; }
+.mgr-selbar .mgr-sel-clear {
+  margin-left:0;
+  background:rgba(255,255,255,.06); border:1px solid #2d3748; color:#94a3b8;
+}
+.mgr-selbar .mgr-sel-clear:hover { background:rgba(255,255,255,.12); color:#e2e8f0; }
+
+/* Lista (modo padrão) */
+.mgr-item {
+  display:flex; align-items:center; gap:12px;
+  padding:10px 12px; border-radius:10px; margin-bottom:6px;
+  background:#0f172a; border:1px solid #1e293b; transition:all .2s;
+  position:relative;
+}
+.mgr-item:hover { border-color:#2d3748; background:#111c30; }
+.mgr-item.selected { border-color:#3b82f6; background:rgba(59,130,246,.08); }
+.mgr-check {
+  width:18px; height:18px; flex-shrink:0; cursor:pointer;
+  accent-color:#3b82f6;
+}
+.mgr-thumb {
+  width:56px; height:56px; border-radius:8px; object-fit:cover; flex-shrink:0;
+  cursor:zoom-in; transition:transform .2s; background:#1e293b;
+}
+.mgr-thumb:hover { transform:scale(1.06); }
+.mgr-info { flex:1; min-width:0; }
+.mgr-name {
+  font-size:.82rem; font-weight:600; color:#e2e8f0;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer;
+  transition:color .2s;
+}
+.mgr-name:hover { color:#60a5fa; }
+.mgr-meta {
+  font-size:.7rem; color:#64748b; margin-top:3px;
+  display:flex; gap:10px; flex-wrap:wrap;
+}
+.mgr-meta span { display:inline-flex; align-items:center; gap:4px; }
+.mgr-meta i { font-size:.7rem; opacity:.7; }
+.mgr-input {
+  font-size:.82rem; padding:6px 10px; background:#1e293b;
+  border:1px solid #3b82f6; border-radius:7px; color:#e2e8f0;
+  width:100%; box-sizing:border-box; outline:none; display:none; margin-top:4px;
+}
+.mgr-actions { display:flex; gap:6px; flex-shrink:0; }
+.mgr-btn {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:7px 11px; min-height:32px;
+  border-radius:8px; border:1px solid #2d3748;
+  background:rgba(255,255,255,.04); color:#94a3b8; font-size:.74rem; font-weight:600;
+  cursor:pointer; transition:all .15s;
+}
+.mgr-btn i { font-size:.85rem; }
+.mgr-btn:hover { background:rgba(255,255,255,.1); color:#e2e8f0; border-color:#3b82f6; }
+.mgr-btn.del:hover { background:rgba(239,68,68,.15); border-color:#ef4444; color:#f87171; }
+.mgr-btn.save { background:rgba(59,130,246,.15); border-color:#3b82f6; color:#60a5fa; }
+.mgr-btn.save:hover { background:#3b82f6; color:#fff; }
+
+/* Modo grade */
+.mgr-list.grid {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+  gap:12px; padding:4px;
+}
+.mgr-list.grid .mgr-item {
+  flex-direction:column; align-items:stretch; padding:0;
+  margin-bottom:0; overflow:hidden;
+}
+.mgr-list.grid .mgr-check {
+  position:absolute; top:8px; left:8px; z-index:2;
+  background:rgba(15,23,42,.85); padding:1px; border-radius:4px;
+}
+.mgr-list.grid .mgr-thumb {
+  width:100%; height:130px; border-radius:0;
+}
+.mgr-list.grid .mgr-info { padding:8px 10px 4px; }
+.mgr-list.grid .mgr-name { font-size:.76rem; }
+.mgr-list.grid .mgr-meta { font-size:.66rem; gap:6px; }
+.mgr-list.grid .mgr-actions {
+  padding:6px 8px 10px; gap:4px; justify-content:space-between;
+}
+.mgr-list.grid .mgr-btn { flex:1; justify-content:center; padding:6px 4px; font-size:.68rem; }
+.mgr-list.grid .mgr-btn span { display:none; }
+.mgr-list.grid .mgr-btn i { font-size:.95rem; }
+
+/* Estado vazio amigável */
+.mgr-empty-box {
+  padding:48px 24px; text-align:center; color:#64748b;
+}
+.mgr-empty-box i.bi { font-size:3rem; display:block; margin-bottom:14px; opacity:.35; color:#475569; }
+.mgr-empty-box .mgr-empty-title { font-size:1rem; font-weight:700; color:#cbd5e1; margin-bottom:6px; }
+.mgr-empty-box .mgr-empty-sub { font-size:.82rem; line-height:1.55; max-width:320px; margin:0 auto; }
+
+/* Dica de ajuda */
+.mgr-help {
+  font-size:.72rem; color:#64748b; padding:10px 16px;
+  border-top:1px solid #1e293b; background:#0b1220;
+  display:flex; align-items:center; gap:8px; flex-shrink:0;
+}
+.mgr-help i { color:#3b82f6; }
+
+@media(max-width:560px) {
+  .mgr-toolbar { padding:10px; gap:8px; }
+  .mgr-tool-btn span { display:none; }
+  .mgr-list.grid { grid-template-columns:repeat(2, 1fr); }
+  .mgr-btn span { display:none; }
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* ─── GALERIA ─── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.gallery-item {
+  position: relative; border-radius: 14px; overflow: hidden;
+  aspect-ratio: 9/14; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,.1);
+  transition: transform .3s, box-shadow .3s;
+}
+.gallery-item:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,.18); }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-overlay {
+  position: absolute; inset: 0; background: rgba(0,0,0,.35);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .3s;
+  color: #fff; font-size: 1.8rem;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.btn-portfolio-pdf {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #dc2626; color: #fff; font-weight: 700;
+  padding: 14px 32px; border-radius: 12px; font-size: .92rem;
+  box-shadow: 0 6px 24px rgba(220,38,38,.25); transition: all .3s;
+}
+.btn-portfolio-pdf:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(220,38,38,.38); color: #fff; }
+/* Lightbox */
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,.92); align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox-content { position: relative; max-width: 90vw; max-height: 90vh; text-align: center; }
+.lightbox-content img { max-width: 100%; max-height: 82vh; border-radius: 10px; display: block; margin: 0 auto; }
+.lightbox-content p { color: rgba(255,255,255,.6); font-size: .83rem; margin-top: 12px; }
+.lightbox-close {
+  position: fixed; top: 18px; right: 24px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: #fff; font-size: 1.8rem; line-height: 1;
+  width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: .85; transition: all .2s; z-index: 2010;
+}
+.lightbox-close:hover { opacity: 1; background: rgba(255,255,255,.2); }
+.lb-nav {
+  position: fixed; top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); color: #fff;
+  font-size: 2.2rem; line-height: 1; width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all .2s; z-index: 2010;
+}
+.lb-nav:hover { background: rgba(255,255,255,.25); }
+.lb-prev { left: 16px; }
+.lb-next { right: 16px; }
+.lb-nav[hidden] { display: none; }
+.lb-counter { color: rgba(255,255,255,.45); font-size: .78rem; margin-top: 10px; }
+@media(max-width:900px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+@media(max-width:480px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+
+/* ─── CORES DOS CARDS ─── */
+.ic-cyan  { background: linear-gradient(135deg, #06b6d4, #0284c7); color: #fff; }
+.ic-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+.ic-blue  { background: linear-gradient(135deg, #1b6b9e, #0d4f7a); color: #fff; }
+.ic-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+.ic-gold  { background: linear-gradient(135deg, #FFD700, #FFC107); color: #000; }
+.ic-purple{ background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
+.ic-indigo{ background: linear-gradient(135deg, #6366f1, #4338ca); color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar" id="navbar">
+  <a href="#home" class="nav-logo">
+    <img src="assets/logo.png" alt="Nova Fase" style="height:48px;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#diferenciais">Diferenciais</a></li>
+    <li><a href="#contato" class="nav-cta">Orçamento Grátis</a></li>
+  </ul>
+  <button class="nav-burger" onclick="toggleMenu()" aria-label="Menu">
+    <i class="bi bi-list" id="burger-icon"></i>
+  </button>
+</nav>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="#servicos" onclick="closeMenu()">Serviços</a>
+  <a href="#portfolio" onclick="closeMenu()">Portfólio</a>
+  <a href="#diferenciais" onclick="closeMenu()">Diferenciais</a>
+  <a href="#contato" onclick="closeMenu()">Solicitar Orçamento</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="home">
+  <div class="hero-circle-1"></div>
+  <div class="hero-circle-2"></div>
+  <div class="hero-content">
+    <img src="assets/logo.png" alt="Nova Fase" class="hero-logo fade-up" style="height:180px;margin:0 auto 14px;display:block;">
+    <div class="hero-badge fade-up fade-up-delay-1">
+      <i class="bi bi-geo-alt-fill"></i> Mato Grosso, Brasil
+    </div>
+    <h1 class="fade-up fade-up-delay-2">
+      Soluções em<br><em>Prestação de Serviços</em><br>para o seu negócio
+    </h1>
+    <p class="fade-up fade-up-delay-3">
+      Especialistas em Prestação de Serviços de climatização, energia solar, elétrica e manutenção industrial.
+      Atendemos toda a região de Mato Grosso e outros estados do Brasil com qualidade e compromisso.
+    </p>
+    <div class="hero-btns fade-up fade-up-delay-4">
+      <a href="#contato" class="btn-primary-hero">
+        <i class="bi bi-whatsapp"></i> Solicitar Orçamento
+      </a>
+      <a href="#servicos" class="btn-outline-hero">
+        <i class="bi bi-arrow-down"></i> Ver Serviços
+      </a>
+    </div>
+  </div>
+    <div class="hero-stats fade-up">
+    <div>
+      <div class="hero-stat-num">+200</div>
+      <div class="hero-stat-label">Indústrias Atendidas</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">+5 anos</div>
+      <div class="hero-stat-label">de Experiência</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">4</div>
+      <div class="hero-stat-label">Áreas de Atuação</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">MT</div>
+      <div class="hero-stat-label">Cobertura Estadual</div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave de transição hero → faixa -->
+<svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" style="display:block;margin-top:-1px;background:#FFD700">
+  <path fill="#2ba8d8" d="M0,30 C360,60 1080,0 1440,30 L1440,0 L0,0 Z"/>
+</svg>
+
+<!-- ─── FAIXA ÁREAS ─── -->
+<div class="areas-bar">
+  <div class="areas-inner">
+    <div class="area-item"><i class="fas fa-snowflake"></i> Ar Condicionado</div>
+    <div class="area-item"><i class="fas fa-solar-panel"></i> Energia Solar</div>
+    <div class="area-item"><i class="fas fa-bolt"></i> Elétrica</div>
+    <div class="area-item"><i class="fas fa-industry"></i> Manutenção Industrial</div>
+  </div>
+</div>
+
+<!-- ─── SERVIÇOS ─── -->
+<section class="section" id="servicos">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-pill fade-up">O que fazemos</div>
+      <h2 class="section-title fade-up fade-up-delay-1">Nossos Serviços</h2>
+      <p class="section-sub fade-up fade-up-delay-2">Atendemos desde residências até grandes indústrias com equipe técnica qualificada e garantia em todos os serviços.</p>
+    </div>
+    <div class="serv-grid">
+      <div class="serv-card fade-up fade-up-delay-1" style="--sc:#06b6d4">
+        <div class="serv-icon ic-cyan"><i class="fas fa-snowflake"></i></div>
+        <div class="serv-name">Climatização & Refrigeração</div>
+        <div class="serv-desc">Instalação, manutenção preventiva e corretiva de sistemas de ar-condicionado residenciais, comerciais e industriais.</div>
+        <div class="serv-tags">
+          <span class="serv-tag">Instalação</span>
+          <span class="serv-tag">PMOC</span>
+          <span class="serv-tag">Higienização</span>
+          <span class="serv-tag">Contratos</span>
+        </div>
+      </div>
+      <div class="serv-card fade-up fade-up-delay-2" style="--sc:#f59e0b">
+        <div class="serv-icon ic-amber"><i class="fas fa-solar-panel"></i></div>
+        <div class="serv-name">Energia Solar Fotovoltaica</div>
+        <div class="serv-desc">Projeto, instalação e monitoramento de sistemas on-grid e off-grid. Reduza até 95% da sua conta de energia elétrica.</div>
+        <div class="serv-tags">
+          <span class="serv-tag">On-grid</span>
+          <span class="serv-tag">Off-grid</span>
+          <span class="serv-tag">Financiamento</span>
+          <span class="serv-tag">Monitoramento</span>
+        </div>
+      </div>
+      <div class="serv-card fade-up fade-up-delay-3" style="--sc:#1b6b9e">
+        <div class="serv-icon ic-blue"><i class="fas fa-bolt"></i></div>
+        <div class="serv-name">Elétrica Industrial & Predial</div>
+        <div class="serv-desc">Instalações elétricas, SPDA (para-raios), quadros de distribuição, automação industrial e laudos técnicos.</div>
+        <div class="serv-tags">
+          <span class="serv-tag">SPDA</span>
+          <span class="serv-tag">Quadros</span>
+          <span class="serv-tag">Automação</span>
+          <span class="serv-tag">Laudos</span>
+        </div>
+      </div>
+      <div class="serv-card fade-up fade-up-delay-4" style="--sc:#10b981">
+        <div class="serv-icon ic-green"><i class="fas fa-industry"></i></div>
+        <div class="serv-name">Manutenção Industrial</div>
+        <div class="serv-desc">Manutenção preventiva e corretiva de bombas, compressores, motores elétricos, caldeiras e equipamentos de processo.</div>
+        <div class="serv-tags">
+          <span class="serv-tag">Preventiva</span>
+          <span class="serv-tag">Corretiva</span>
+          <span class="serv-tag">Compressores</span>
+          <span class="serv-tag">Caldeiras</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── POR QUE ESCOLHER ─── -->
+<section class="section porq-section" id="diferenciais">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-pill fade-up">Por que nos escolher</div>
+      <h2 class="section-title fade-up fade-up-delay-1">Nossos Diferenciais</h2>
+      <p class="section-sub fade-up fade-up-delay-2">Comprometimento com qualidade e satisfação do cliente em cada serviço prestado.</p>
+    </div>
+    <div class="porq-grid">
+      <div class="porq-card fade-up fade-up-delay-1">
+        <div class="porq-icon"><i class="bi bi-patch-check-fill"></i></div>
+        <div class="porq-title">Equipe Certificada</div>
+        <div class="porq-desc">Técnicos com formação e certificações nas áreas de elétrica, climatização e energia solar.</div>
+      </div>
+      <div class="porq-card fade-up fade-up-delay-2">
+        <div class="porq-icon"><i class="bi bi-shield-check"></i></div>
+        <div class="porq-title">Garantia nos Serviços</div>
+        <div class="porq-desc">Todos os serviços realizados têm garantia formal, com suporte pós-atendimento incluído.</div>
+      </div>
+      <div class="porq-card fade-up fade-up-delay-3">
+        <div class="porq-icon"><i class="bi bi-clock-fill"></i></div>
+        <div class="porq-title">Atendimento Ágil</div>
+        <div class="porq-desc">Resposta rápida para emergências e agendamento flexível para manutenções programadas.</div>
+      </div>
+      <div class="porq-card fade-up fade-up-delay-4">
+        <div class="porq-icon"><i class="bi bi-file-earmark-check-fill"></i></div>
+        <div class="porq-title">Contratos de Manutenção</div>
+        <div class="porq-desc">Planos mensais e anuais de manutenção preventiva para equipamentos e instalações.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PORTFÓLIO ─── -->
+<section class="section" id="portfolio" style="background:#f5f7fa;">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-pill fade-up">Nossos Projetos</div>
+      <h2 class="section-title fade-up fade-up-delay-1">Portfólio de Serviços</h2>
+      <p class="section-sub fade-up fade-up-delay-2">Clique em uma categoria para ver os trabalhos realizados em campo pela equipe Nova Fase.</p>
+    </div>
+
+    <!-- PASTAS -->
+    <div class="folder-grid">
+
+      <div class="folder-card fade-up fade-up-delay-1" onclick="openFolder('manutencao')">
+        <div class="folder-thumbs" id="folder-thumbs-manutencao">
+          <div class="thumb-empty"><i class="fas fa-industry"></i></div>
+        </div>
+        <div class="folder-info">
+          <div class="folder-icon" style="background:linear-gradient(135deg,#10b981,#059669)"><i class="fas fa-industry"></i></div>
+          <div>
+            <div class="folder-name">Manutenção Industrial</div>
+            <div class="folder-count" id="folder-count-manutencao">...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="folder-card fade-up fade-up-delay-2" onclick="openFolder('eletrica')">
+        <div class="folder-thumbs folder-thumbs-empty" id="folder-thumbs-eletrica">
+          <div class="thumb-empty"><i class="fas fa-bolt"></i></div>
+        </div>
+        <div class="folder-info">
+          <div class="folder-icon" style="background:linear-gradient(135deg,#1b6b9e,#0d4f7a)"><i class="fas fa-bolt"></i></div>
+          <div>
+            <div class="folder-name">Elétrica Industrial</div>
+            <div class="folder-count" id="folder-count-eletrica">Em breve</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="folder-card fade-up fade-up-delay-3" onclick="openFolder('solar')">
+        <div class="folder-thumbs folder-thumbs-empty" id="folder-thumbs-solar">
+          <div class="thumb-empty"><i class="fas fa-solar-panel"></i></div>
+        </div>
+        <div class="folder-info">
+          <div class="folder-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)"><i class="fas fa-solar-panel"></i></div>
+          <div>
+            <div class="folder-name">Energia Solar</div>
+            <div class="folder-count" id="folder-count-solar">Em breve</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="folder-card fade-up fade-up-delay-4" onclick="openFolder('climatizacao')">
+        <div class="folder-thumbs folder-thumbs-empty" id="folder-thumbs-climatizacao">
+          <div class="thumb-empty"><i class="fas fa-snowflake"></i></div>
+        </div>
+        <div class="folder-info">
+          <div class="folder-icon" style="background:linear-gradient(135deg,#06b6d4,#0284c7)"><i class="fas fa-snowflake"></i></div>
+          <div>
+            <div class="folder-name">Climatização</div>
+            <div class="folder-count" id="folder-count-climatizacao">Em breve</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:44px;" class="fade-up fade-up-delay-2">
+      <a href="assets/portfolio/portfolio.pdf" target="_blank" class="btn-portfolio-pdf">
+        <i class="bi bi-file-earmark-pdf-fill"></i> Ver Portfólio Completo (PDF)
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Modal de pasta -->
+<div class="folder-modal" id="folder-modal" onclick="closeFolder()">
+  <div class="folder-modal-box" onclick="event.stopPropagation()">
+    <div class="folder-modal-header">
+      <div class="folder-modal-title">
+        <i class="bi bi-images" style="color:#3b82f6;"></i>
+        <span id="folder-modal-title"></span>
+        <span class="folder-modal-count" id="folder-modal-count"></span>
+      </div>
+      <button class="folder-modal-close" onclick="closeFolder()"><i class="bi bi-x"></i></button>
+    </div>
+    <div class="folder-modal-scroll">
+      <div class="folder-modal-grid" id="folder-modal-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()" title="Fechar">×</button>
+  <button class="lb-nav lb-prev" id="lb-prev" onclick="event.stopPropagation();lbNav(-1)" title="Anterior">&#8249;</button>
+  <div class="lightbox-content" onclick="event.stopPropagation()">
+    <img id="lightbox-img" src="" alt="" style="transition:opacity .15s;">
+    <p id="lightbox-caption"></p>
+    <div id="lb-counter" class="lb-counter"></div>
+  </div>
+  <button class="lb-nav lb-next" id="lb-next" onclick="event.stopPropagation();lbNav(1)" title="Próxima">&#8250;</button>
+</div>
+
+<!-- ─── CTA BAND ─── -->
+<div class="cta-band" id="contato">
+  <div class="cta-band-inner">
+    <h2 class="fade-up">Pronto para começar?</h2>
+    <p class="fade-up fade-up-delay-1">Entre em contato e receba um orçamento gratuito.<br>Atendemos toda a região de Mato Grosso e outros estados do Brasil.</p>
+    <div class="cta-band-btns fade-up fade-up-delay-2">
+      <a href="https://wa.me/5566984200403" class="btn-cta-wa">
+        <i class="bi bi-whatsapp"></i> WhatsApp — (66) 98420-0403
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <img src="assets/logo.png" alt="Nova Fase" style="height:64px;margin-bottom:16px;display:block;">
+      <p class="footer-desc">Especialistas em Prestação de Serviços de climatização, energia solar, elétrica e manutenção industrial. Atendemos toda a região de Mato Grosso e outros estados do Brasil com qualidade e compromisso.</p>
+      <a href="https://wa.me/5566984200403" class="footer-wa">
+        <i class="bi bi-whatsapp"></i> (66) 98420-0403
+      </a>
+    </div>
+    <div>
+      <div class="footer-col-title">Serviços</div>
+      <ul class="footer-links">
+        <li><a href="#servicos">Climatização</a></li>
+        <li><a href="#servicos">Energia Solar</a></li>
+        <li><a href="#servicos">Elétrica Industrial</a></li>
+        <li><a href="#servicos">Manutenção Industrial</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Empresa</div>
+      <ul class="footer-links">
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#contato">Orçamento</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contato</div>
+      <div class="footer-contact-item">
+        <i class="bi bi-whatsapp"></i>
+        <span>(66) 98420-0403</span>
+      </div>
+      <div class="footer-contact-item">
+        <i class="bi bi-geo-alt"></i>
+        <span>Mato Grosso, Brasil</span>
+      </div>
+      <div class="footer-contact-item">
+        <i class="bi bi-clock"></i>
+        <span>Seg–Sex, 7h às 18h</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Grupo NF · Todos os direitos reservados
+    <span style="margin-left:18px;opacity:.18;font-size:.7rem;"><a href="#sistemas" onclick="revealSistemas(event)" style="color:inherit;text-decoration:none;">· colaboradores</a></span>
+  </div>
+</footer>
+
+<!-- ─── ÁREA COLABORADORES (após footer, visível só após clique) ─── -->
+<section id="sistemas" style="display:none;background:#0f172a;padding:60px 24px;">
+  <div style="max-width:1060px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:36px;">
+      <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.35);font-size:1rem;"><i class="bi bi-shield-lock"></i></div>
+      <span style="font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);">Área de Colaboradores</span>
+    </div>
+    <div class="sis-grid">
+      <a href="fica_frio/" class="sis-card" style="--sc:#06b6d4;background:#1e293b;border-color:#2d3748;text-decoration:none;">
+        <div class="sis-icon ic-cyan"><i class="fas fa-snowflake"></i></div>
+        <div class="flex-grow-1">
+          <div class="sis-name" style="color:#e2e8f0;">Fica Frio</div>
+          <div class="sis-desc" style="color:#94a3b8;">Climatização & Refrigeração</div>
+          <div class="sis-status">Online</div>
+          <div class="sis-full-desc" style="color:#94a3b8;">Plataforma de gestão completa para serviços de ar-condicionado. Agendamentos, contratos, equipamentos e lembretes automáticos via WhatsApp.</div>
+          <div class="sis-features" style="margin-top:12px;">
+            <span class="sis-feature-tag">Agenda</span>
+            <span class="sis-feature-tag">Contratos</span>
+            <span class="sis-feature-tag">Equipamentos</span>
+            <span class="sis-feature-tag">WhatsApp</span>
+          </div>
+        </div>
+        <i class="bi bi-arrow-right sis-arrow"></i>
+      </a>
+      <a href="sistema_chamados/" class="sis-card" style="--sc:#10b981;background:#1e293b;border-color:#2d3748;text-decoration:none;">
+        <div class="sis-icon ic-green"><i class="fas fa-headset"></i></div>
+        <div class="flex-grow-1">
+          <div class="sis-name" style="color:#e2e8f0;">Solicitação de Serviços</div>
+          <div class="sis-desc" style="color:#94a3b8;">Chamados & Suporte Técnico</div>
+          <div class="sis-status">Online</div>
+          <div class="sis-full-desc" style="color:#94a3b8;">Portal de abertura e acompanhamento de chamados técnicos com notificações a cada atualização e gestão por equipe interna.</div>
+          <div class="sis-features" style="margin-top:12px;">
+            <span class="sis-feature-tag">Chamados</span>
+            <span class="sis-feature-tag">Notificações</span>
+            <span class="sis-feature-tag">Prestadores</span>
+            <span class="sis-feature-tag">Relatórios</span>
+          </div>
+        </div>
+        <i class="bi bi-arrow-right sis-arrow"></i>
+      </a>
+      <a href="so_um_servicinho/" class="sis-card" style="--sc:#8b5cf6;background:#1e293b;border-color:#2d3748;text-decoration:none;">
+        <div class="sis-icon ic-purple"><i class="fas fa-wrench"></i></div>
+        <div class="flex-grow-1">
+          <div class="sis-name" style="color:#e2e8f0;">Só Um Servicinho</div>
+          <div class="sis-desc" style="color:#94a3b8;">Gestão de Serviços Avulsos</div>
+          <div class="sis-status">Online</div>
+          <div class="sis-full-desc" style="color:#94a3b8;">Ordens de serviço rápidas e avulsas com cadastro de clientes, prestadores, controle de status e histórico de execução.</div>
+          <div class="sis-features" style="margin-top:12px;">
+            <span class="sis-feature-tag">Ordens de Serviço</span>
+            <span class="sis-feature-tag">Clientes</span>
+            <span class="sis-feature-tag">Prestadores</span>
+            <span class="sis-feature-tag">Histórico</span>
+          </div>
+        </div>
+        <i class="bi bi-arrow-right sis-arrow"></i>
+      </a>
+      <div class="sis-card" onclick="openUploadModal()" style="--sc:#f59e0b;background:#1e293b;border-color:#2d3748;cursor:pointer;">
+        <div class="sis-icon" style="background:rgba(245,158,11,.12);color:#f59e0b;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0;"><i class="bi bi-folder2-open"></i></div>
+        <div class="flex-grow-1">
+          <div class="sis-name" style="color:#e2e8f0;">Arquivos & Portfólio</div>
+          <div class="sis-desc" style="color:#94a3b8;">Upload de Fotos por Categoria</div>
+          <div class="sis-full-desc" style="color:#94a3b8;margin-top:8px;">Faça upload de fotos organizadas por categoria de serviço para exibir no portfólio público do site.</div>
+          <div class="sis-features" style="margin-top:12px;">
+            <span class="sis-feature-tag">Fotos</span>
+            <span class="sis-feature-tag">Categorias</span>
+            <span class="sis-feature-tag">Portfólio</span>
+          </div>
+        </div>
+        <i class="bi bi-cloud-upload sis-arrow" style="color:#f59e0b;opacity:.6;"></i>
+      </div>
+      <a href="controle_servicos_despesas_nova_fase/" class="sis-card" style="--sc:#3b82f6;background:#1e293b;border-color:#2d3748;text-decoration:none;">
+        <div class="sis-icon" style="background:rgba(59,130,246,.12);color:#3b82f6;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0;"><i class="bi bi-bar-chart-line"></i></div>
+        <div class="flex-grow-1">
+          <div class="sis-name" style="color:#e2e8f0;">Controle de Serviços</div>
+          <div class="sis-desc" style="color:#94a3b8;">Financeiro & Despesas</div>
+          <div class="sis-status">Online</div>
+          <div class="sis-full-desc" style="color:#94a3b8;">Painel financeiro integrado para controle de receitas, despesas e custos por serviço. Relatórios gerenciais e visão consolidada por período.</div>
+          <div class="sis-features" style="margin-top:12px;">
+            <span class="sis-feature-tag">Financeiro</span>
+            <span class="sis-feature-tag">Despesas</span>
+            <span class="sis-feature-tag">Relatórios</span>
+            <span class="sis-feature-tag">Dashboard</span>
+          </div>
+        </div>
+        <i class="bi bi-arrow-right sis-arrow"></i>
+      </a>
+      <a href="central_arquivos_nf/" class="sis-card" style="--sc:#14b8a6;background:#1e293b;border-color:#2d3748;text-decoration:none;">
+        <div class="sis-icon" style="background:rgba(20,184,166,.12);color:#14b8a6;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0;"><i class="bi bi-archive"></i></div>
+        <div class="flex-grow-1">
+          <div class="sis-name" style="color:#e2e8f0;">Central de Arquivos</div>
+          <div class="sis-desc" style="color:#94a3b8;">Documentos & Registros</div>
+          <div class="sis-status">Online</div>
+          <div class="sis-full-desc" style="color:#94a3b8;">Repositório centralizado de documentos técnicos, contratos, laudos e registros de serviços. Acesso rápido por categoria e filtro por cliente ou período.</div>
+          <div class="sis-features" style="margin-top:12px;">
+            <span class="sis-feature-tag">Documentos</span>
+            <span class="sis-feature-tag">Contratos</span>
+            <span class="sis-feature-tag">Laudos</span>
+            <span class="sis-feature-tag">Registros</span>
+          </div>
+        </div>
+        <i class="bi bi-arrow-right sis-arrow"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MODAL UPLOAD PORTFÓLIO ─── -->
+<div id="upload-modal" style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#1e293b;border:1px solid #2d3748;border-radius:20px;width:100%;max-width:480px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.5);">
+    <!-- Header -->
+    <div style="padding:20px 24px;border-bottom:1px solid #2d3748;display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <i class="bi bi-cloud-upload" style="color:#3b82f6;font-size:1.2rem;"></i>
+        <span style="font-weight:700;color:#e2e8f0;">Upload de Fotos — Portfólio</span>
+      </div>
+      <button onclick="closeUploadModal()" style="background:none;border:none;color:#64748b;font-size:1.5rem;cursor:pointer;line-height:1;">×</button>
+    </div>
+    <!-- Step 1: login -->
+    <div id="upload-step-login" style="padding:28px 24px;overflow-y:auto;">
+      <p style="color:#94a3b8;font-size:.85rem;margin-bottom:20px;">Informe as credenciais para fazer upload de fotos no portfólio.</p>
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:.78rem;color:#94a3b8;margin-bottom:6px;">Usuário</label>
+        <input id="up-user" type="text" placeholder="usuário" style="width:100%;padding:10px 12px;background:#0f172a;border:1px solid #2d3748;border-radius:8px;color:#e2e8f0;font-size:.9rem;box-sizing:border-box;outline:none;">
+      </div>
+      <div style="margin-bottom:20px;">
+        <label style="display:block;font-size:.78rem;color:#94a3b8;margin-bottom:6px;">Senha</label>
+        <input id="up-pass" type="password" placeholder="••••••" style="width:100%;padding:10px 12px;background:#0f172a;border:1px solid #2d3748;border-radius:8px;color:#e2e8f0;font-size:.9rem;box-sizing:border-box;outline:none;">
+      </div>
+      <div id="upload-login-err" style="display:none;color:#f87171;font-size:.8rem;margin-bottom:14px;">Usuário ou senha incorretos.</div>
+      <button onclick="uploadLogin()" style="width:100%;background:#3b82f6;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:700;font-size:.95rem;cursor:pointer;">Entrar</button>
+    </div>
+    <!-- Step 2: upload -->
+    <div id="upload-step-form" style="display:none;padding:28px 24px;overflow-y:auto;">
+      <p style="color:#94a3b8;font-size:.82rem;margin-bottom:16px;">Selecione a área de serviço e as fotos correspondentes.</p>
+      <div style="margin-bottom:16px;">
+        <label style="display:block;font-size:.78rem;color:#94a3b8;margin-bottom:8px;">Área / Tipo de Serviço</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px;" id="up-folder-grid">
+          <label id="fl-manutencao" onclick="selectFolder('manutencao')" style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0f172a;border:2px solid #3b82f6;border-radius:10px;cursor:pointer;transition:all .2s;">
+            <i class="bi bi-tools" style="color:#3b82f6;font-size:1rem;"></i>
+            <div><div style="color:#e2e8f0;font-size:.8rem;font-weight:600;">Manutenção</div><div style="color:#64748b;font-size:.68rem;">Industrial</div></div>
+          </label>
+          <label id="fl-eletrica" onclick="selectFolder('eletrica')" style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0f172a;border:2px solid #2d3748;border-radius:10px;cursor:pointer;transition:all .2s;">
+            <i class="bi bi-lightning-charge" style="color:#f59e0b;font-size:1rem;"></i>
+            <div><div style="color:#e2e8f0;font-size:.8rem;font-weight:600;">Elétrica</div><div style="color:#64748b;font-size:.68rem;">Industrial</div></div>
+          </label>
+          <label id="fl-solar" onclick="selectFolder('solar')" style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0f172a;border:2px solid #2d3748;border-radius:10px;cursor:pointer;transition:all .2s;">
+            <i class="bi bi-sun" style="color:#eab308;font-size:1rem;"></i>
+            <div><div style="color:#e2e8f0;font-size:.8rem;font-weight:600;">Energia Solar</div><div style="color:#64748b;font-size:.68rem;">On-grid / Off-grid</div></div>
+          </label>
+          <label id="fl-climatizacao" onclick="selectFolder('climatizacao')" style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0f172a;border:2px solid #2d3748;border-radius:10px;cursor:pointer;transition:all .2s;">
+            <i class="bi bi-wind" style="color:#06b6d4;font-size:1rem;"></i>
+            <div><div style="color:#e2e8f0;font-size:.8rem;font-weight:600;">Climatização</div><div style="color:#64748b;font-size:.68rem;">Ar-condicionado</div></div>
+          </label>
+          <label id="fl-outros" onclick="selectFolder('outros')" style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0f172a;border:2px solid #2d3748;border-radius:10px;cursor:pointer;transition:all .2s;grid-column:1/-1;">
+            <i class="bi bi-folder-plus" style="color:#8b5cf6;font-size:1rem;"></i>
+            <div><div style="color:#e2e8f0;font-size:.8rem;font-weight:600;">Outros Serviços</div><div style="color:#64748b;font-size:.68rem;">Serviços gerais / sem categoria específica</div></div>
+          </label>
+        </div>
+        <input type="hidden" id="up-folder" value="manutencao">
+      </div>
+      <div style="margin-bottom:16px;">
+        <label style="display:block;font-size:.78rem;color:#94a3b8;margin-bottom:6px;">Fotos (JPG/PNG, múltiplas)</label>
+        <input id="up-files" type="file" accept="image/jpeg,image/png,image/webp" multiple style="width:100%;padding:10px 12px;background:#0f172a;border:1px solid #2d3748;border-radius:8px;color:#94a3b8;font-size:.85rem;box-sizing:border-box;">
+      </div>
+      <div id="upload-progress" style="display:none;margin-bottom:14px;">
+        <div style="background:#2d3748;border-radius:6px;overflow:hidden;height:6px;">
+          <div id="upload-bar" style="height:6px;background:#3b82f6;width:0%;transition:width .3s;"></div>
+        </div>
+        <span id="upload-status" style="font-size:.75rem;color:#64748b;margin-top:6px;display:block;"></span>
+      </div>
+      <div id="upload-err" style="display:none;color:#f87171;font-size:.8rem;margin-bottom:12px;"></div>
+      <div id="upload-ok" style="display:none;color:#34d399;font-size:.8rem;margin-bottom:12px;"></div>
+      <div style="display:flex;gap:8px;">
+        <button onclick="openFolderManager()" style="flex:1;background:rgba(255,255,255,.06);color:#94a3b8;border:1px solid #2d3748;padding:11px;border-radius:10px;font-weight:600;font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;"><i class="bi bi-folder2-open"></i> Ver arquivos</button>
+        <button onclick="doUpload()" style="flex:2;background:#3b82f6;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:700;font-size:.95rem;cursor:pointer;">Enviar Fotos</button>
+      </div>
+    </div>
+    <!-- Step 3: gerenciar arquivos da pasta -->
+    <div id="upload-step-manage" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+      <!-- Cabeçalho -->
+      <div style="padding:14px 20px;border-bottom:1px solid #2d3748;display:flex;align-items:center;gap:10px;flex-shrink:0;">
+        <button onclick="closeManager()" title="Voltar" style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid #2d3748;color:#cbd5e1;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:.78rem;font-weight:600;"><i class="bi bi-arrow-left"></i> Voltar</button>
+        <div style="display:flex;flex-direction:column;line-height:1.2;min-width:0;">
+          <span style="font-size:.68rem;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Pasta</span>
+          <span style="font-weight:700;color:#e2e8f0;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><i class="bi bi-folder2-open" style="color:#3b82f6;margin-right:5px;"></i><span id="mgr-folder-name">—</span></span>
+        </div>
+        <span id="mgr-count" style="margin-left:auto;font-size:.72rem;font-weight:600;color:#94a3b8;background:#0f172a;border:1px solid #2d3748;padding:5px 12px;border-radius:20px;white-space:nowrap;">—</span>
+      </div>
+
+      <!-- Barra de ferramentas: busca + ordenar + visualização -->
+      <div class="mgr-toolbar">
+        <div class="mgr-search">
+          <i class="bi bi-search"></i>
+          <input id="mgr-search-input" type="text" placeholder="Buscar por nome do arquivo..." oninput="renderMgrFiles()">
+        </div>
+        <select id="mgr-sort" class="mgr-sort-select" onchange="renderMgrFiles()" title="Ordenar arquivos">
+          <option value="date_desc">Mais recentes primeiro</option>
+          <option value="date_asc">Mais antigos primeiro</option>
+          <option value="name_asc">Nome (A → Z)</option>
+          <option value="name_desc">Nome (Z → A)</option>
+          <option value="size_desc">Tamanho (maior)</option>
+          <option value="size_asc">Tamanho (menor)</option>
+        </select>
+        <div class="mgr-tool-group" role="tablist" aria-label="Modo de visualização">
+          <button id="mgr-view-list" class="mgr-tool-btn active" onclick="setMgrView('list')" title="Visualizar em lista"><i class="bi bi-list-ul"></i><span>Lista</span></button>
+          <button id="mgr-view-grid" class="mgr-tool-btn" onclick="setMgrView('grid')" title="Visualizar em grade"><i class="bi bi-grid-3x3-gap-fill"></i><span>Grade</span></button>
+        </div>
+      </div>
+
+      <!-- Barra de seleção (aparece quando há itens marcados) -->
+      <div id="mgr-selbar" class="mgr-selbar">
+        <span class="mgr-sel-info"><i class="bi bi-check2-square"></i> <span id="mgr-sel-count">0</span> selecionado(s)</span>
+        <button class="mgr-sel-clear" onclick="clearMgrSelection()"><i class="bi bi-x-lg"></i> Limpar</button>
+        <button onclick="deleteSelected()"><i class="bi bi-trash3"></i> Excluir selecionados</button>
+      </div>
+
+      <!-- Conteúdo -->
+      <div id="mgr-loading" style="padding:48px 24px;text-align:center;color:#64748b;font-size:.85rem;">
+        <i class="bi bi-arrow-repeat" style="font-size:1.6rem;display:block;margin-bottom:10px;animation:spin 1s linear infinite;"></i>
+        Carregando arquivos...
+      </div>
+      <div id="mgr-list" class="mgr-list" style="overflow-y:auto;flex:1;padding:12px 16px;scrollbar-width:thin;scrollbar-color:#2d3748 transparent;display:none;"></div>
+      <div id="mgr-empty" class="mgr-empty-box" style="display:none;"></div>
+
+      <!-- Dica para usuários iniciantes -->
+      <div class="mgr-help">
+        <i class="bi bi-lightbulb"></i>
+        <span>Dica: clique no nome para renomear, na miniatura para ampliar, ou marque várias para excluir de uma vez.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FAB WHATSAPP ─── -->
+<a href="https://wa.me/5566984200403" class="whatsapp-fab" title="Fale conosco" target="_blank">
+  <i class="bi bi-whatsapp"></i>
+  <span class="whatsapp-fab-tooltip">Fale conosco</span>
+</a>
+
+<script>
+// Dados das pastas
+const folderData = {
+  manutencao: { title: 'Manutenção Industrial', images: [] },
+  eletrica:   { title: 'Elétrica Industrial', images: [] },
+  solar:      { title: 'Energia Solar', images: [] },
+  climatizacao: { title: 'Climatização', images: [] },
+  outros:     { title: 'Outros Serviços', images: [] },
+};
+
+// Carrega contadores e miniaturas das pastas dinamicamente
+function loadFolderCards() {
+  const folders = ['manutencao', 'eletrica', 'solar', 'climatizacao'];
+  folders.forEach(folder => {
+    fetch('portfolio_list.php?folder=' + folder + '&_=' + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        const countEl = document.getElementById('folder-count-' + folder);
+        const thumbEl = document.getElementById('folder-thumbs-' + folder);
+        if (!data.ok) return;
+        const n = data.images.length;
+        if (countEl) countEl.textContent = n > 0 ? n + (n === 1 ? ' foto' : ' fotos') : 'Em breve';
+        if (thumbEl && n > 0) {
+          // Mostra até 3 miniaturas reais da pasta
+          const picks = data.images.slice(0, 3);
+          thumbEl.className = 'folder-thumbs'; // remove -empty class
+          thumbEl.innerHTML = picks.reverse().map((img, i) =>
+            `<img src="${img.src}" class="thumb thumb-${i+1}" loading="lazy">`
+          ).join('');
+        }
+      })
+      .catch(() => {}); // silencioso se offline
+  });
+}
+document.addEventListener('DOMContentLoaded', loadFolderCards);
+
+function openFolder(id) {
+  const meta = folderData[id];
+  if (!meta) return;
+  const modal = document.getElementById('folder-modal');
+  const grid  = document.getElementById('folder-modal-grid');
+  document.getElementById('folder-modal-title').textContent = meta.title;
+  document.getElementById('folder-modal-count').textContent = '';
+  grid.innerHTML = '<div class="folder-modal-empty"><i class="bi bi-arrow-repeat" style="animation:spin 1s linear infinite;display:inline-block;font-size:2rem;"></i><br>Carregando fotos...</div>';
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  fetch('portfolio_list.php?folder=' + encodeURIComponent(id))
+    .then(r => r.json())
+    .then(data => {
+      if (!data.ok || data.images.length === 0) {
+        const fixed = meta.images || [];
+        if (fixed.length === 0) {
+          grid.innerHTML = '<div class="folder-modal-empty"><i class="bi bi-images"></i>Fotos em breve. Estamos organizando o material desta categoria.</div>';
+          document.getElementById('folder-modal-count').textContent = '0 fotos';
+        } else {
+          renderFolderImages(grid, fixed);
+        }
+      } else {
+        renderFolderImages(grid, data.images);
+      }
+    })
+    .catch(() => {
+      const fixed = meta.images || [];
+      if (fixed.length === 0) {
+        grid.innerHTML = '<div class="folder-modal-empty"><i class="bi bi-images"></i>Fotos em breve.</div>';
+      } else {
+        renderFolderImages(grid, fixed);
+      }
+    });
+}
+let _gallery = [], _mgrGallery = [];
+function renderFolderImages(grid, images) {
+  _gallery = images;
+  document.getElementById('folder-modal-count').textContent = images.length + (images.length === 1 ? ' foto' : ' fotos');
+  grid.innerHTML = images.map((img, i) =>
+    `<div class="folder-modal-img" onclick="openLightboxAt(${i})">
+       <img src="${img.src}" alt="" loading="lazy">
+     </div>`
+  ).join('');
+}
+function openLightboxAt(i) { openLightbox(_gallery, i); }
+function closeFolder() {
+  document.getElementById('folder-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+// animação de spin para loading
+const _spinStyle = document.createElement('style');
+_spinStyle.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
+document.head.appendChild(_spinStyle);
+
+// Lightbox com navegação
+let _lbImages = [], _lbIdx = 0;
+function openLightbox(images, index) {
+  if (typeof images === 'string') {
+    _lbImages = [{ src: images, caption: index || '' }]; _lbIdx = 0;
+  } else {
+    _lbImages = images; _lbIdx = typeof index === 'number' ? index : 0;
+  }
+  _lbShow();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function _lbShow() {
+  const cur = _lbImages[_lbIdx] || {};
+  const img = document.getElementById('lightbox-img');
+  img.style.opacity = '0';
+  img.src = cur.src || '';
+  img.onload = () => { img.style.opacity = '1'; };
+  document.getElementById('lightbox-caption').textContent = cur.caption || '';
+  document.getElementById('lb-counter').textContent = _lbImages.length > 1 ? (_lbIdx + 1) + ' / ' + _lbImages.length : '';
+  const multi = _lbImages.length > 1;
+  document.getElementById('lb-prev').hidden = !multi;
+  document.getElementById('lb-next').hidden = !multi;
+}
+function lbNav(dir) {
+  _lbIdx = (_lbIdx + dir + _lbImages.length) % _lbImages.length;
+  _lbShow();
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeLightbox(); closeFolder(); }
+  if (document.getElementById('lightbox').classList.contains('open')) {
+    if (e.key === 'ArrowLeft')  lbNav(-1);
+    if (e.key === 'ArrowRight') lbNav(1);
+  }
+});
+
+// Revelar área de colaboradores
+function revealSistemas(e) {
+  e.preventDefault();
+  const sec = document.getElementById('sistemas');
+  sec.style.display = 'block';
+  setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+}
+
+// ─── Upload Portfólio ───
+const UPLOAD_USER = 'nfserviços';
+const UPLOAD_PASS = '@Ricakaue120687';
+let uploadAuthed = false;
+
+function openUploadModal() {
+  document.getElementById('upload-modal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  if (!uploadAuthed) {
+    document.getElementById('upload-step-login').style.display = 'block';
+    document.getElementById('upload-step-form').style.display = 'none';
+  }
+}
+function closeUploadModal() {
+  document.getElementById('upload-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+function selectFolder(id) {
+  document.getElementById('up-folder').value = id;
+  const colors = { manutencao:'#3b82f6', eletrica:'#f59e0b', solar:'#eab308', climatizacao:'#06b6d4', outros:'#8b5cf6' };
+  ['manutencao','eletrica','solar','climatizacao','outros'].forEach(k => {
+    const el = document.getElementById('fl-'+k);
+    if (el) el.style.borderColor = k === id ? colors[k] : '#2d3748';
+  });
+}
+function uploadLogin() {
+  const u = document.getElementById('up-user').value.trim();
+  const p = document.getElementById('up-pass').value;
+  if (u === UPLOAD_USER && p === UPLOAD_PASS) {
+    uploadAuthed = true;
+    document.getElementById('upload-login-err').style.display = 'none';
+    document.getElementById('upload-step-login').style.display = 'none';
+    document.getElementById('upload-step-form').style.display = 'block';
+  } else {
+    document.getElementById('upload-login-err').style.display = 'block';
+  }
+}
+function doUpload() {
+  const folder = document.getElementById('up-folder').value;
+  const files = document.getElementById('up-files').files;
+  const errEl = document.getElementById('upload-err');
+  const okEl = document.getElementById('upload-ok');
+  errEl.style.display = 'none'; okEl.style.display = 'none';
+  if (!files.length) { errEl.textContent = 'Selecione ao menos uma foto.'; errEl.style.display = 'block'; return; }
+  const fd = new FormData();
+  fd.append('folder', folder);
+  for (const f of files) fd.append('fotos[]', f);
+  document.getElementById('upload-progress').style.display = 'block';
+  const bar = document.getElementById('upload-bar');
+  const status = document.getElementById('upload-status');
+  const xhr = new XMLHttpRequest();
+  xhr.upload.onprogress = e => {
+    if (e.lengthComputable) { bar.style.width = Math.round(e.loaded/e.total*100)+'%'; }
+  };
+  xhr.onload = () => {
+    document.getElementById('upload-progress').style.display = 'none';
+    try {
+      const res = JSON.parse(xhr.responseText);
+      if (res.ok) {
+        okEl.textContent = `✓ ${res.count} foto(s) enviada(s) com sucesso!`;
+        okEl.style.display = 'block';
+        document.getElementById('up-files').value = '';
+      } else {
+        errEl.textContent = res.error || 'Erro ao enviar.';
+        errEl.style.display = 'block';
+      }
+    } catch(e) { errEl.textContent = 'Erro inesperado no servidor.'; errEl.style.display = 'block'; }
+  };
+  xhr.onerror = () => { errEl.textContent = 'Falha de conexão.'; errEl.style.display = 'block'; document.getElementById('upload-progress').style.display = 'none'; };
+  xhr.open('POST', 'upload_portfolio.php');
+  xhr.send(fd);
+}
+
+// ─── Gerenciador de arquivos da pasta ───
+let _mgrFiles    = [];   // arquivos carregados (originais)
+let _mgrFolder   = '';   // pasta atual
+let _mgrView     = 'list';
+let _mgrSelected = new Set();
+
+function openFolderManager() {
+  const folder = document.getElementById('up-folder').value;
+  const folderNames = { manutencao:'Manutenção Industrial', eletrica:'Elétrica Industrial', solar:'Energia Solar', climatizacao:'Climatização', outros:'Outros Serviços' };
+  document.getElementById('mgr-folder-name').textContent = folderNames[folder] || folder;
+  document.getElementById('upload-step-form').style.display = 'none';
+  const step = document.getElementById('upload-step-manage');
+  step.style.display = 'flex';
+  // reset estado
+  _mgrSelected.clear();
+  const si = document.getElementById('mgr-search-input'); if (si) si.value = '';
+  updateSelBar();
+  loadManagerFiles(folder);
+}
+
+function closeManager() {
+  document.getElementById('upload-step-manage').style.display = 'none';
+  document.getElementById('upload-step-form').style.display = 'block';
+}
+
+function setMgrView(view) {
+  _mgrView = view;
+  document.getElementById('mgr-view-list').classList.toggle('active', view === 'list');
+  document.getElementById('mgr-view-grid').classList.toggle('active', view === 'grid');
+  renderMgrFiles();
+}
+
+function loadManagerFiles(folder) {
+  _mgrFolder = folder;
+  document.getElementById('mgr-loading').style.display = 'block';
+  document.getElementById('mgr-list').style.display = 'none';
+  document.getElementById('mgr-empty').style.display = 'none';
+  document.getElementById('mgr-count').textContent = '—';
+
+  const fd = new FormData();
+  fd.append('action', 'list');
+  fd.append('folder', folder);
+  fd.append('user', UPLOAD_USER);
+  fd.append('pass', UPLOAD_PASS);
+
+  fetch('portfolio_manage.php', { method:'POST', body: fd })
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById('mgr-loading').style.display = 'none';
+      if (!data.ok) {
+        showMgrEmpty('exclamation-triangle', 'Não foi possível carregar', data.error || 'Tente novamente em alguns instantes.');
+        document.getElementById('mgr-count').textContent = 'erro';
+        return;
+      }
+      _mgrFiles = data.files || [];
+      _mgrSelected.clear();
+      updateSelBar();
+      renderMgrFiles();
+    })
+    .catch(() => {
+      document.getElementById('mgr-loading').style.display = 'none';
+      showMgrEmpty('wifi-off', 'Falha de conexão', 'Verifique sua internet e tente novamente.');
+    });
+}
+
+function showMgrEmpty(icon, title, sub) {
+  const el = document.getElementById('mgr-empty');
+  el.style.display = 'block';
+  el.innerHTML = `<i class="bi bi-${icon}"></i><div class="mgr-empty-title">${title}</div><div class="mgr-empty-sub">${sub}</div>`;
+  document.getElementById('mgr-list').style.display = 'none';
+}
+
+function renderMgrFiles() {
+  const list  = document.getElementById('mgr-list');
+  const empty = document.getElementById('mgr-empty');
+  const search = (document.getElementById('mgr-search-input')?.value || '').trim().toLowerCase();
+  const sort   = document.getElementById('mgr-sort')?.value || 'date_desc';
+
+  // Filtra
+  let files = _mgrFiles.filter(f => !search || f.name.toLowerCase().includes(search));
+
+  // Ordena
+  files.sort((a, b) => {
+    switch (sort) {
+      case 'name_asc':  return a.name.localeCompare(b.name, 'pt-BR');
+      case 'name_desc': return b.name.localeCompare(a.name, 'pt-BR');
+      case 'size_asc':  return (a.size||0) - (b.size||0);
+      case 'size_desc': return (b.size||0) - (a.size||0);
+      case 'date_asc':  return (a.mtime||0) - (b.mtime||0);
+      case 'date_desc':
+      default:          return (b.mtime||0) - (a.mtime||0);
+    }
+  });
+
+  // Contador
+  const total = _mgrFiles.length;
+  const count = files.length;
+  document.getElementById('mgr-count').textContent =
+    search && count !== total
+      ? `${count} de ${total} arquivo${total === 1 ? '' : 's'}`
+      : `${total} arquivo${total === 1 ? '' : 's'}`;
+
+  // Estado vazio
+  if (count === 0) {
+    list.style.display = 'none';
+    if (total === 0) {
+      showMgrEmpty('cloud-arrow-up', 'Pasta vazia', 'Volte e envie suas primeiras fotos para começar.');
+    } else {
+      showMgrEmpty('search', 'Nada encontrado', `Nenhum arquivo com "${search}". Tente outro termo.`);
+    }
+    return;
+  }
+  empty.style.display = 'none';
+  list.style.display = '';
+  list.className = 'mgr-list' + (_mgrView === 'grid' ? ' grid' : '');
+
+  // Render
+  list.innerHTML = files.map((f, idx) => {
+    const safe = CSS.escape(f.name);
+    const checked = _mgrSelected.has(f.name) ? 'checked' : '';
+    const selectedCls = _mgrSelected.has(f.name) ? ' selected' : '';
+    return `
+      <div class="mgr-item${selectedCls}" id="mgr-${safe}" data-name="${escAttr(f.name)}">
+        <input type="checkbox" class="mgr-check" ${checked} onchange="toggleSelect('${escAttr(f.name)}', this.checked)" title="Selecionar">
+        <img class="mgr-thumb" src="${f.src}" alt="" onclick="openLightbox(buildMgrGallery(),${idx})" loading="lazy">
+        <div class="mgr-info">
+          <div class="mgr-name" title="Clique para renomear" onclick="startRename('${_mgrFolder}','${escAttr(f.name)}')">${escHtml(f.name)}</div>
+          <input class="mgr-input" id="inp-${safe}" type="text" value="${escAttr(f.name.replace(/\.[^.]+$/, ''))}" onkeydown="if(event.key==='Enter')saveRename('${_mgrFolder}','${escAttr(f.name)}');if(event.key==='Escape')cancelRename('${escAttr(f.name)}')">
+          <div class="mgr-meta">
+            <span><i class="bi bi-hdd"></i> ${f.size} KB</span>
+            <span><i class="bi bi-calendar3"></i> ${f.date}</span>
+          </div>
+        </div>
+        <div class="mgr-actions">
+          <button class="mgr-btn save" id="save-${safe}" style="display:none;" title="Salvar novo nome" onclick="saveRename('${_mgrFolder}','${escAttr(f.name)}')"><i class="bi bi-check-lg"></i><span>Salvar</span></button>
+          <button class="mgr-btn" title="Renomear arquivo" onclick="startRename('${_mgrFolder}','${escAttr(f.name)}')"><i class="bi bi-pencil"></i><span>Renomear</span></button>
+          <button class="mgr-btn del" title="Excluir arquivo" onclick="deleteFile('${_mgrFolder}','${escAttr(f.name)}')"><i class="bi bi-trash3"></i><span>Excluir</span></button>
+        </div>
+      </div>`;
+  }).join('');
+
+  // Atualiza galeria global do lightbox
+  _mgrGallery = files.map(f => ({ src: f.src, caption: f.name }));
+}
+
+function buildMgrGallery() { return _mgrGallery; }
+function escHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escAttr(s){ return String(s).replace(/['"\\]/g, '\\$&'); }
+
+// ─── Seleção em massa ───
+function toggleSelect(name, checked) {
+  if (checked) _mgrSelected.add(name); else _mgrSelected.delete(name);
+  const item = document.querySelector(`.mgr-item[data-name="${CSS.escape(name)}"]`);
+  if (item) item.classList.toggle('selected', checked);
+  updateSelBar();
+}
+function clearMgrSelection() {
+  _mgrSelected.clear();
+  document.querySelectorAll('.mgr-check').forEach(c => c.checked = false);
+  document.querySelectorAll('.mgr-item.selected').forEach(i => i.classList.remove('selected'));
+  updateSelBar();
+}
+function updateSelBar() {
+  const bar = document.getElementById('mgr-selbar');
+  if (!bar) return;
+  const n = _mgrSelected.size;
+  document.getElementById('mgr-sel-count').textContent = n;
+  bar.classList.toggle('show', n > 0);
+}
+function deleteSelected() {
+  const names = Array.from(_mgrSelected);
+  if (!names.length) return;
+  if (!confirm(`Excluir ${names.length} arquivo(s) selecionado(s)?\nEsta ação não pode ser desfeita.`)) return;
+  // executa em sequência simples
+  let i = 0;
+  const next = () => {
+    if (i >= names.length) {
+      _mgrSelected.clear();
+      updateSelBar();
+      loadManagerFiles(_mgrFolder);
+      return;
+    }
+    const name = names[i++];
+    const fd = new FormData();
+    fd.append('action', 'delete');
+    fd.append('folder', _mgrFolder);
+    fd.append('name',   name);
+    fd.append('user', UPLOAD_USER);
+    fd.append('pass', UPLOAD_PASS);
+    fetch('portfolio_manage.php', { method:'POST', body: fd }).finally(next);
+  };
+  next();
+}
+
+function startRename(folder, name) {
+  const inp  = document.getElementById('inp-' + CSS.escape(name));
+  const save = document.getElementById('save-' + CSS.escape(name));
+  inp.style.display = 'block';
+  if (save) save.style.display = 'flex';
+  inp.focus(); inp.select();
+}
+
+function cancelRename(name) {
+  const inp  = document.getElementById('inp-' + CSS.escape(name));
+  const save = document.getElementById('save-' + CSS.escape(name));
+  if (inp)  inp.style.display  = 'none';
+  if (save) save.style.display = 'none';
+}
+
+function saveRename(folder, oldName) {
+  const inp = document.getElementById('inp-' + CSS.escape(oldName));
+  const newBase = (inp ? inp.value.trim() : '') || oldName.replace(/\.[^.]+$/, '');
+  const fd = new FormData();
+  fd.append('action',   'rename');
+  fd.append('folder',   folder);
+  fd.append('old_name', oldName);
+  fd.append('new_name', newBase);
+  fd.append('user', UPLOAD_USER);
+  fd.append('pass', UPLOAD_PASS);
+  fetch('portfolio_manage.php', { method:'POST', body: fd })
+    .then(r => r.json())
+    .then(data => {
+      if (data.ok) { loadManagerFiles(folder); }
+      else { alert('Erro: ' + (data.error || 'falha ao renomear')); }
+    });
+}
+
+function deleteFile(folder, name) {
+  if (!confirm('Excluir "' + name + '"?\nEsta ação não pode ser desfeita.')) return;
+  const fd = new FormData();
+  fd.append('action', 'delete');
+  fd.append('folder', folder);
+  fd.append('name',   name);
+  fd.append('user', UPLOAD_USER);
+  fd.append('pass', UPLOAD_PASS);
+  fetch('portfolio_manage.php', { method:'POST', body: fd })
+    .then(r => r.json())
+    .then(data => {
+      if (data.ok) { loadManagerFiles(folder); }
+      else { alert('Erro: ' + (data.error || 'falha ao excluir')); }
+    });
+}
+
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Mobile menu
+function toggleMenu() {
+  const m = document.getElementById('nav-mobile');
+  const icon = document.getElementById('burger-icon');
+  const open = m.classList.toggle('open');
+  icon.className = open ? 'bi bi-x' : 'bi bi-list';
+}
+function closeMenu() {
+  document.getElementById('nav-mobile').classList.remove('open');
+  document.getElementById('burger-icon').className = 'bi bi-list';
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Activa hero imediatamente
+document.querySelectorAll('.hero .fade-up').forEach((el, i) => {
+  setTimeout(() => el.classList.add('visible'), 100 + i * 120);
+});
+</script>
+</body>
+</html>

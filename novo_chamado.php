@@ -235,9 +235,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
     <title>Novo Chamado</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/app-mobile.css">
     <style>
         .image-upload-container {
             margin-top: 20px;
@@ -391,6 +395,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 padding-bottom: 90px;
             }
 
+            .categoria-shortcuts {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 8px;
+            }
+
+            .categoria-shortcut {
+                padding: 10px;
+                font-size: 13px;
+                min-height: 44px;
+            }
+
+            .image-upload-container {
+                padding: 14px;
+            }
+
+            .preview-grid {
+                grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+                gap: 8px;
+            }
+
+            .preview-grid img {
+                height: 90px;
+            }
+
             .mobile-compose-bar {
                 position: fixed;
                 left: 0;
@@ -425,13 +453,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 background: linear-gradient(135deg, #6366f1, #ec4899);
             }
         }
+
+        @media (max-width: 480px) {
+            .categoria-shortcuts {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .categoria-shortcut {
+                font-size: 12px;
+                padding: 8px;
+            }
+        }
     </style>
 </head>
-<body>
+<body data-user-type="<?php echo htmlspecialchars($_SESSION['usuario_tipo'] ?? 'usuario'); ?>">
     <div class="container">
         <header class="header">
             <div class="header-content">
-                <h1>📋 Solicitação de Serviços Nova⚡Fase</h1>
+                <h1><div class="header-logo"><div class="header-logo-bg"><span class="header-logo-nf">NF</span></div><div class="header-logo-bolt">⚡</div><div class="header-logo-line"></div></div> <span class="title-nova">Nova</span><span class="title-fase">Fase</span></h1>
                 <div class="user-info">
                     <span><?php echo htmlspecialchars($usuario_nome); ?></span>
                     <a href="logout_local.php" class="btn-logout">Sair</a>
@@ -1034,6 +1073,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     </script>
+    <script src="js/pwa-install.js"></script>
+    <script src="js/app-mobile.js"></script>
 </body>
 </html>
 

@@ -1,6 +1,9 @@
 <?php
 // Funções de autenticação local (sem banco de dados)
 
+// Carregar variáveis de ambiente
+require_once __DIR__ . '/env.php';
+
 if (session_status() !== PHP_SESSION_ACTIVE) {
     $is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (isset($_SERVER['SERVER_PORT']) && intval($_SERVER['SERVER_PORT']) === 443);

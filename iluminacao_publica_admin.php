@@ -1,11 +1,127 @@
 <?php
 require_once 'includes/auth_local.php';
+require_once 'includes/email_local.php';
+require_once 'includes/notificacoes_publico.php';
+require_once 'includes/notificacoes_whatsapp_clientes.php';
 
 verificar_login();
 
 if (!eh_admin()) {
     header('Location: index.php');
     exit();
+}
+
+// ============================================
+// PROCESSAR AÇÕES (Aceitar/Finalizar)
+// ============================================
+
+$mensagem_acao = '';
+$tipo_mensagem = 'sucesso';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $acao = trim((string)($_POST['acao'] ?? ''));
+    $id_chamado = intval($_POST['id_chamado'] ?? 0);
+    
+    if ($id_chamado > 0) {
+        $chamado = obter_chamado($id_chamado);
+        
+        if ($acao === 'aceitar' && $chamado) {
+            // ACEITAR CHAMADO
+            $chamados = carregar_chamados();
+            foreach ($chamados as &$c) {
+                if (intval($c['id'] ?? 0) === $id_chamado) {
+                    $c['status'] = 'em_andamento';
+                    $c['data_aceite'] = date('Y-m-d H:i:s');
+                    $c['prestador_id'] = $_SESSION['usuario_id'] ?? null;
+                    $c['data_atualizacao'] = date('Y-m-d H:i:s');
+                    $chamado = $c;
+                    break;
+                }
+            }
+            salvar_chamados($chamados);
+            
+            // 📱 Enviar notificação de aceite
+            enviar_notificacao_publico($id_chamado, 'aceite', $chamado);
+            
+            // 📱 Enviar notificação WhatsApp ao CLIENTE
+            $telefone_cliente = $chamado['solicitante_publico']['telefone'] ?? '';
+            $nome_cliente = $chamado['solicitante_publico']['nome'] ?? 'Cliente';
+            if (!empty($telefone_cliente)) {
+                $mensagem_whatsapp = construir_mensagem_notificacao('aceite', [
+                    'protocolo' => $id_chamado,
+                    'prestador_nome' => $_SESSION['usuario_nome'] ?? 'Profissional'
+                ]);
+                $resultado_wpp = enviar_notificacao_whatsapp_cliente(
+                    $telefone_cliente,
+                    $mensagem_whatsapp,
+                    $nome_cliente,
+                    $id_chamado
+                );
+                
+                // Se fallback, notificar admin com link para contatar cliente
+                if (isset($resultado_wpp['tipo']) && $resultado_wpp['tipo'] === 'fallback_wame') {
+                    require_once 'includes/whatsapp_api.php';
+                    $api_wpp = new EvolutionWhatsAppAPI();
+                    $api_wpp->notificar_admin(
+                        "🚀 *Chamado #{$id_chamado} Aceito*\n\n" .
+                        "Cliente: {$nome_cliente}\n" .
+                        "Tel: {$telefone_cliente}\n\n" .
+                        "📱 Notificar cliente:\n" . $resultado_wpp['link']
+                    );
+                }
+            }
+            
+            $mensagem_acao = '✅ Chamado aceito! Notificação enviada ao solicitante.';
+            $tipo_mensagem = 'sucesso';
+            
+        } elseif ($acao === 'finalizar' && $chamado) {
+            // FINALIZAR CHAMADO
+            $chamados = carregar_chamados();
+            foreach ($chamados as &$c) {
+                if (intval($c['id'] ?? 0) === $id_chamado) {
+                    $c['status'] = 'resolvido';
+                    $c['data_conclusao'] = date('Y-m-d H:i:s');
+                    $c['data_atualizacao'] = date('Y-m-d H:i:s');
+                    $chamado = $c;
+                    break;
+                }
+            }
+            salvar_chamados($chamados);
+            
+            // 📱 Enviar notificação de conclusão
+            enviar_notificacao_publico($id_chamado, 'concluido', $chamado);
+            
+            // 📱 Enviar notificação WhatsApp ao CLIENTE
+            $telefone_cliente = $chamado['solicitante_publico']['telefone'] ?? '';
+            $nome_cliente = $chamado['solicitante_publico']['nome'] ?? 'Cliente';
+            if (!empty($telefone_cliente)) {
+                $mensagem_whatsapp = construir_mensagem_notificacao('concluido', [
+                    'protocolo' => $id_chamado
+                ]);
+                $resultado_wpp = enviar_notificacao_whatsapp_cliente(
+                    $telefone_cliente,
+                    $mensagem_whatsapp,
+                    $nome_cliente,
+                    $id_chamado
+                );
+                
+                // Se fallback, notificar admin com link para contatar cliente
+                if (isset($resultado_wpp['tipo']) && $resultado_wpp['tipo'] === 'fallback_wame') {
+                    require_once 'includes/whatsapp_api.php';
+                    $api_wpp = new EvolutionWhatsAppAPI();
+                    $api_wpp->notificar_admin(
+                        "✨ *Chamado #{$id_chamado} Finalizado*\n\n" .
+                        "Cliente: {$nome_cliente}\n" .
+                        "Tel: {$telefone_cliente}\n\n" .
+                        "📱 Notificar cliente:\n" . $resultado_wpp['link']
+                    );
+                }
+            }
+            
+            $mensagem_acao = '✨ Serviço finalizado! Notificação enviada ao solicitante.';
+            $tipo_mensagem = 'sucesso';
+        }
+    }
 }
 
 $usuario_nome = $_SESSION['usuario_nome'];
@@ -47,7 +163,7 @@ foreach (obter_chamados_publicos_iluminacao('todos') as $chamado) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel de Iluminação Pública - Solicitação de Serviços Nova⚡Fase</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/app-mobile.css">
     <style>
         .public-admin-wrap {
             max-width: 1360px;
@@ -225,19 +341,38 @@ foreach (obter_chamados_publicos_iluminacao('todos') as $chamado) {
         @media (max-width: 820px) {
             .public-admin-table-wrap {
                 overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
             }
 
             .public-admin-table {
                 min-width: 980px;
+                font-size: 12px;
+            }
+
+            .public-admin-table th,
+            .public-admin-table td {
+                padding: 8px;
+                white-space: nowrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .public-admin-metrics {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .public-admin-wrap {
+                padding: 12px 8px;
             }
         }
     </style>
 </head>
-<body>
+<body data-user-type="<?php echo htmlspecialchars($_SESSION['usuario_tipo'] ?? 'admin'); ?>">
     <div class="container">
         <header class="header">
             <div class="header-content">
-                <h1>Solicitação de Serviços Nova⚡Fase</h1>
+                <h1><div class="header-logo"><div class="header-logo-bg"><span class="header-logo-nf">NF</span></div><div class="header-logo-bolt">⚡</div><div class="header-logo-line"></div></div> <span class="title-nova">Nova</span><span class="title-fase">Fase</span></h1>
                 <div class="user-info">
                     <span class="user-name"><?php echo htmlspecialchars($usuario_nome); ?> (Admin)</span>
                     <button class="theme-toggle" onclick="event.preventDefault(); window.themeManager.toggle();" aria-label="Alternar tema">
@@ -249,6 +384,12 @@ foreach (obter_chamados_publicos_iluminacao('todos') as $chamado) {
         </header>
 
         <main class="public-admin-wrap">
+            <?php if (!empty($mensagem_acao)): ?>
+            <div class="alert alert-<?php echo $tipo_mensagem; ?>">
+                <?php echo htmlspecialchars($mensagem_acao); ?>
+            </div>
+            <?php endif; ?>
+            
             <div class="public-admin-top">
                 <section class="public-admin-hero">
                     <h2>Painel de Iluminação Pública</h2>
@@ -345,7 +486,34 @@ foreach (obter_chamados_publicos_iluminacao('todos') as $chamado) {
                                         <?php endif; ?>
                                     </td>
                                     <td><?php echo htmlspecialchars(formatarData($chamado['data_criacao'] ?? '')); ?></td>
-                                    <td><a href="ver_chamado.php?id=<?php echo intval($chamado['id'] ?? 0); ?>" class="btn-secondary">Ver detalhes</a></td>
+                                    <td>
+                                        <div class="acoes-chamado">
+                                            <a href="ver_chamado.php?id=<?php echo intval($chamado['id'] ?? 0); ?>" class="btn-secondary" title="Ver detalhes">
+                                                👁️ Ver
+                                            </a>
+                                            
+                                            <?php 
+                                                $status_atual = $chamado['status'] ?? 'aberto';
+                                                if ($status_atual === 'aberto'):
+                                            ?>
+                                                <form method="POST" style="display: inline;">
+                                                    <input type="hidden" name="acao" value="aceitar">
+                                                    <input type="hidden" name="id_chamado" value="<?php echo intval($chamado['id'] ?? 0); ?>">
+                                                    <button type="submit" class="btn-success" title="Aceitar e notificar">
+                                                        ✅ Aceitar
+                                                    </button>
+                                                </form>
+                                            <?php elseif ($status_atual === 'em_andamento'): ?>
+                                                <form method="POST" style="display: inline;">
+                                                    <input type="hidden" name="acao" value="finalizar">
+                                                    <input type="hidden" name="id_chamado" value="<?php echo intval($chamado['id'] ?? 0); ?>">
+                                                    <button type="submit" class="btn-success" title="Finalizar e notificar">
+                                                        ✨ Finalizar
+                                                    </button>
+                                                </form>
+                                            <?php endif; ?>
+                                        </div>
+                                    </td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>
@@ -356,5 +524,6 @@ foreach (obter_chamados_publicos_iluminacao('todos') as $chamado) {
     </div>
 
     <script src="js/theme-manager.js"></script>
+    <script src="js/app-mobile.js"></script>
 </body>
 </html>

@@ -1,0 +1,134 @@
+[
+    {
+        "timestamp": "2026-04-12 14:54:31",
+        "tipo": "whatsapp_client",
+        "numero": "11987654321",
+        "nome_cliente": "João da Silva",
+        "id_cliente": 1001,
+        "sucesso": 0,
+        "message_id": null,
+        "erro": "Evolution API não está acessível",
+        "tamanho_msg": 173
+    },
+    {
+        "timestamp": "2026-04-12 13:55:16",
+        "tipo": "whatsapp_client",
+        "numero": "11987654321",
+        "nome_cliente": "Cliente 1",
+        "id_cliente": 1001,
+        "sucesso": 1,
+        "message_id": "wamid_69db96340468c",
+        "erro": null,
+        "tamanho_msg": 103
+    },
+    {
+        "timestamp": "2026-04-12 12:55:16",
+        "tipo": "whatsapp_client",
+        "numero": "11987654322",
+        "nome_cliente": "Cliente 2",
+        "id_cliente": 1002,
+        "sucesso": 1,
+        "message_id": "wamid_69db9634047fa",
+        "erro": null,
+        "tamanho_msg": 108
+    },
+    {
+        "timestamp": "2026-04-12 11:55:16",
+        "tipo": "whatsapp_client",
+        "numero": "11987654323",
+        "nome_cliente": "Cliente 3",
+        "id_cliente": 1003,
+        "sucesso": 1,
+        "message_id": "wamid_69db9634048f8",
+        "erro": null,
+        "tamanho_msg": 56
+    },
+    {
+        "timestamp": "2026-04-12 10:55:16",
+        "tipo": "whatsapp_client",
+        "numero": "11987654324",
+        "nome_cliente": "Cliente 4",
+        "id_cliente": 1004,
+        "sucesso": 1,
+        "message_id": "wamid_69db963404a27",
+        "erro": null,
+        "tamanho_msg": 50
+    },
+    {
+        "timestamp": "2026-04-12 09:55:16",
+        "tipo": "whatsapp_client",
+        "numero": "11987654325",
+        "nome_cliente": "Cliente 5",
+        "id_cliente": 1005,
+        "sucesso": 1,
+        "message_id": "wamid_69db963404b84",
+        "erro": null,
+        "tamanho_msg": 53
+    },
+    {
+        "timestamp": "2026-04-12 15:03:03",
+        "tipo": "whatsapp_client",
+        "numero": "66984200403",
+        "nome_cliente": "Ricardo Soares",
+        "id_cliente": 122452,
+        "sucesso": 0,
+        "message_id": null,
+        "erro": "Evolution API não está acessível",
+        "tamanho_msg": 183
+    },
+    {
+        "timestamp": "2026-04-21 10:26:45",
+        "tipo": "whatsapp_client",
+        "numero": "5519988155184",
+        "nome_cliente": "Cliente Teste",
+        "id_cliente": 5,
+        "sucesso": 1,
+        "message_id": "wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjBEOEVENTlERkNCMTE0OUI2OQA=",
+        "erro": null,
+        "tamanho_msg": 181
+    },
+    {
+        "timestamp": "2026-04-21 10:29:03",
+        "tipo": "whatsapp_client",
+        "numero": "5519988155184",
+        "nome_cliente": "Cliente Teste",
+        "id_cliente": 7,
+        "sucesso": 1,
+        "message_id": "wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjUzMTA1RUVEOTk5QjRDQUZDQgA=",
+        "erro": null,
+        "tamanho_msg": 181
+    },
+    {
+        "timestamp": "2026-04-21 10:32:25",
+        "tipo": "whatsapp_client",
+        "numero": "5519988155184",
+        "nome_cliente": "Cliente Teste",
+        "id_cliente": 9,
+        "sucesso": 1,
+        "message_id": "wamid.HBgNNTUxOTk4ODE1NTE4NBUCABEYEjFFOUUzRUNGQTcwOTA3REREOQA=",
+        "erro": null,
+        "tamanho_msg": 181
+    },
+    {
+        "timestamp": "2026-05-02 23:35:13",
+        "tipo": "whatsapp_client",
+        "numero": "(66) 98420-0403",
+        "nome_cliente": "Ricardo soares",
+        "id_cliente": 10,
+        "sucesso": 1,
+        "message_id": "wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSNzk1MkZCQTcwRDE4Q0RGMzU4AA==",
+        "erro": null,
+        "tamanho_msg": 188
+    },
+    {
+        "timestamp": "2026-05-08 16:06:43",
+        "tipo": "whatsapp_client",
+        "numero": "66984200403",
+        "nome_cliente": "Ricardo Soares",
+        "id_cliente": 142834,
+        "sucesso": 1,
+        "message_id": "wamid.HBgMNTU2Njg0MjAwNDAzFQIAERgSMjhGQzM1RkZDMkQ5MkNFOTUyAA==",
+        "erro": null,
+        "tamanho_msg": 183
+    }
+]

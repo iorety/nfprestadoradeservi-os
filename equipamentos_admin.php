@@ -334,7 +334,7 @@ sort($setores_unicos);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro de Equipamentos</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/app-mobile.css">
     <style>
         .equip-page {
             max-width: 1400px;
@@ -608,13 +608,81 @@ sort($setores_unicos);
                 grid-template-columns: 1fr;
             }
         }
+
+        @media (max-width: 768px) {
+            .equip-table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                font-size: 12px;
+            }
+
+            .equip-table th,
+            .equip-table td {
+                padding: 7px 8px;
+                white-space: nowrap;
+            }
+
+            .equip-header-actions {
+                flex-direction: column;
+            }
+
+            .equip-header-actions a {
+                text-align: center;
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .equip-filtro {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .equip-filtro input,
+            .equip-filtro select,
+            .equip-filtro button {
+                width: 100%;
+                min-height: 44px;
+            }
+
+            .equip-card {
+                padding: 14px;
+            }
+
+            .equip-page {
+                padding: 12px 8px;
+            }
+
+            .equip-header h2 {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .equip-card h3 {
+                font-size: 16px;
+            }
+
+            .equip-form-grid label {
+                font-size: 13px;
+            }
+
+            .equip-form-grid input,
+            .equip-form-grid select,
+            .equip-form-grid textarea {
+                font-size: 16px;
+                padding: 10px;
+            }
+        }
     </style>
 </head>
-<body>
+<body data-user-type="<?php echo htmlspecialchars($_SESSION['usuario_tipo'] ?? 'admin'); ?>">
     <div class="container">
         <header class="header">
             <div class="header-content">
-                <h1>📋 Solicitação de Serviços Nova⚡Fase</h1>
+                <h1><div class="header-logo"><div class="header-logo-bg"><span class="header-logo-nf">NF</span></div><div class="header-logo-bolt">⚡</div><div class="header-logo-line"></div></div> <span class="title-nova">Nova</span><span class="title-fase">Fase</span></h1>
                 <div class="user-info">
                     <span><?php echo htmlspecialchars($usuario_nome); ?> (Admin)</span>
                     <a href="logout_local.php" class="btn-logout">Sair</a>
@@ -925,6 +993,7 @@ sort($setores_unicos);
             </div>
         </main>
     </div>
+    <script src="js/app-mobile.js"></script>
 </body>
 </html>
 
